@@ -11,7 +11,7 @@ function el(id){
  });}return elements.get(id);
 }
 let status=200, networkFail=false;const location={href:'https://aqd.test/cotizador',origin:'https://aqd.test',pathname:'/cotizador',search:'',hash:''};
-const doc={getElementById:el,createElement:()=>el(Math.random().toString()),querySelectorAll:()=>[],head:el('head'),body:el('body'),cookie:'',title:'QA Cotizador'};
+const doc={getElementById:el,createElement:()=>el(Math.random().toString()),querySelectorAll:()=>[],head:el('head'),body:el('body'),cookie:'hubspotutk=old-cookie',title:'QA Cotizador'};
 el('q-prefix').value='+56';const store={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
 const date=class extends Date{static now(){return +new Date('2026-12-12T15:00:00Z')}};
 function context(){return vm.createContext({document:doc,window:{location,aqdTrack:(e,x)=>events.push(e)},location,history:{replaceState(_a,_b,url){location.hash=url.includes('#')?'#'+url.split('#')[1]:''}},
@@ -28,7 +28,7 @@ const field=(post,name)=>post.body.fields.find(f=>f.name===name)?.value;
 (async()=>{
  let r=await flow('250','Concepción','piscina','qa@example.invalid');
  assert.equal(r.est.precio,1980000);assert.equal(r.crmSent,true);assert.equal(field(calls.at(-1),'aqd_estimacion_manual'),'1663866');
- assert.equal(field(calls.at(-1),'email'),'qa@example.invalid');assert.equal(field(calls.at(-1),'aqd_piscina'),'Sí');assert.match(r.wa,/1\.980\.000/);
+ assert.ok(!('hutk' in calls.at(-1).body.context));assert.equal(field(calls.at(-1),'email'),'qa@example.invalid');assert.equal(field(calls.at(-1),'aqd_piscina'),'Sí');assert.match(r.wa,/1\.980\.000/);
  assert.equal(el('frame3d').getAttribute('src'),null);el('det3d').open=true;el('det3d').handlers.toggle();assert.match(el('frame3d').getAttribute('src'),/fuente=piscina&plan=techo&aspersores=3/);el('det3d').open=false;
  r=await flow('250.5','Santa Juana','estanque','');assert.equal(r.est.aspersores,4);assert.equal(field(calls.at(-1),'aqd_estimacion_manual'),'2084034');assert.equal(field(calls.at(-1),'email'),undefined);
  assert.equal(field(calls.at(-1),'aqd_m2_construidos'),'250.5');

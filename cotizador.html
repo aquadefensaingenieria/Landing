@@ -201,6 +201,7 @@ body.aq-has-bar{padding-bottom:84px}
 .aq-foot .logo{justify-content:center;margin-bottom:10px}.aq-foot .logo-mark{width:24px;height:24px}.aq-foot small{font-size:.74rem;color:#8c8c8c}
 @media(min-width:720px){.aq-plans{grid-template-columns:1fr 1fr}.aq .opts{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:719px){.aq-tog{flex-wrap:wrap}.aq-tog .amt{order:3;width:100%;padding-left:57px;text-align:left;margin-top:-2px;display:flex;gap:6px;align-items:baseline}.aq-tog .amt em{display:inline}.aq-steps,.aq-trust{grid-template-columns:1fr}.aq-emp{flex-direction:column;align-items:stretch}.aq-ficha{gap:7px}.aq-ficha div{padding:12px 6px}}
+#totalCard{scroll-margin-top:88px}
 #crmNotice[hidden]{display:none}
 #retryLead:disabled{opacity:.65;cursor:wait}
 @media(max-width:430px){.aq-bar .tot b{font-size:.98rem;white-space:normal}.aq-bar .tot b em{display:block}.aq-bar .btn{max-width:50%;font-size:.72rem}.aq-bar .in{gap:8px}}
@@ -1174,15 +1175,15 @@ async function submitLead(l, est){
   track('cotizador_lead', { m2:l.m2, comuna:l.comuna, region:l.region, agua:l.agua, tiene_email:!!l.email });
   const { portalId, formId } = CONFIG.hubspot;
   if (!portalId || !formId) return false;
-  const hutk = document.cookie.match(/hubspotutk=([^;]+)/);
+  // No asociar el envío a una cookie de otra persona en un dispositivo compartido.
+  // Conservamos tracking y atribución de página/UTM por separado.
   const fields = Object.entries(HS_FIELD_MAP)
     .map(([name, get]) => ({ name, value: get(l) }))
     .filter(f => f.value !== "" && f.value !== null && f.value !== undefined)
     .map(f => ({ objectTypeId:'0-1', name:f.name, value:String(f.value) }));
   const payload = { fields, context: {
     pageUri: window.location.origin + window.location.pathname + window.location.search,
-    pageName: `${document.title} | Techo: ${l.m2===null?'por confirmar':l.m2+' m²'} | Agua: ${AGUA_TXT[l.agua]} | ${est.extranjero?'REFERENCIA CHILE, NO APLICA INSTALACIÓN | ':''}${est.aMedida?'COTIZAR A MEDIDA | ':est.sinM2?'SUPERFICIE POR CONFIRMAR | ':''}Sistema techo ${est.aspersores} aspersores | ${est.desde?'Desde ':''}Precio IVA incl.: ${est.precio}${est.promo?' (promo, antes '+est.antes+')':''}${fueraDeZona()?' | FUERA DE ZONA DIRECTA':''}`,
-    ...(hutk ? { hutk: hutk[1] } : {}) } };
+    pageName: `${document.title} | Techo: ${l.m2===null?'por confirmar':l.m2+' m²'} | Agua: ${AGUA_TXT[l.agua]} | ${est.extranjero?'REFERENCIA CHILE, NO APLICA INSTALACIÓN | ':''}${est.aMedida?'COTIZAR A MEDIDA | ':est.sinM2?'SUPERFICIE POR CONFIRMAR | ':''}Sistema techo ${est.aspersores} aspersores | ${est.desde?'Desde ':''}Precio IVA incl.: ${est.precio}${est.promo?' (promo, antes '+est.antes+')':''}${fueraDeZona()?' | FUERA DE ZONA DIRECTA':''}` } };
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 9000);
   try {
