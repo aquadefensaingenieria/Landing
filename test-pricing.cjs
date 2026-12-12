@@ -1,29 +1,28 @@
-const fs=require('node:fs');
-const vm=require('node:vm');
-const assert=require('node:assert/strict');
-const path=require('node:path');
-
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'cotizador.html'),'utf8');
-const start=html.indexOf('const PRICE_RULES =');
-const end=html.indexOf('/* Validación informativa de tramos históricos.');
-assert.ok(start>=0&&end>start,'bloque de precios debe existir');
-const code=html.slice(start,end);
-const ctx=vm.createContext({console:{warn(){},log(){}}});
-vm.runInContext(code,ctx);
-
-const expected={
-  100:{asistida_piscina:3193277,asistida_estanque:3781513,distancia_piscina:5042017,distancia_estanque:5630252},
-  150:{asistida_piscina:3445378,asistida_estanque:4285714,distancia_piscina:5378151,distancia_estanque:6134454},
-  200:{asistida_piscina:3697479,asistida_estanque:4789916,distancia_piscina:5546218,distancia_estanque:6638655},
-  300:{asistida_piscina:4033613,asistida_estanque:5798319,distancia_piscina:5966387,distancia_estanque:7647059}
-};
-for(const [m,row] of Object.entries(expected)){
-  const got=vm.runInContext(`CONFIG.PRECIOS_NETOS[${m}]`,ctx);
-  assert.deepEqual({...got},row,`precios netos ${m} m²`);
+const source=html.match(/<script>\s*([\s\S]*?)<\/script>\s*<\/body>/)[1];
+new vm.Script(source);
+const ctx=vm.createContext({lead:{m2:null,agua:'piscina',region:'Biobío'},Date,Math});
+vm.runInContext(source.slice(source.indexOf('const CONFIG ='),source.indexOf('/* Campos que hoy existen')),ctx);
+vm.runInContext(source.slice(source.indexOf('function promoVigente'),source.indexOf('/* ---------- HubSpot')),ctx);
+vm.runInContext(source.slice(source.indexOf('function parseM2'),source.indexOf("inM2.addEventListener('input'")),ctx);
+for(const [date,promo] of [['2026-12-12T12:00:00-03:00',true],['2026-12-31T23:59:59.999-03:00',true],['2027-01-01T00:00:00-03:00',false]]){
+ ctx.now=+new Date(date);
+ vm.runInContext('Date.now=()=>now',ctx);
+ for(const m2 of [null,1,59,60,150,249,250,250.5,251,399,400,400.5,401,1200]){
+  ctx.lead.m2=m2;const est=vm.runInContext('calcEstimate()',ctx),large=m2>250;
+  assert.equal(est.precio,large?(promo?2480000:3000000):(promo?1980000:2500000));
+  assert.equal(est.aspersores,large?4:3);
+  assert.equal(est.aMedida,m2>400);
+  assert.equal(est.desde,m2===null||m2>400);
+  assert.equal(est.sinM2,m2===null);
+  assert.equal(est.promo,promo);
+ }
 }
-assert.notEqual(expected[200].distancia_piscina,expected[300].distancia_piscina,'distancia piscina 200 y 300 no deben repetir');
-assert.notEqual(expected[200].distancia_estanque,expected[300].distancia_estanque,'distancia estanque 200 y 300 no deben repetir');
-assert.ok(!html.includes('id="q-pisos"'),'pisos eliminado');
-assert.ok(!html.includes('IVA incluido'),'la UI usa neto + IVA');
-assert.ok(html.includes('Tu propiedad requiere un diseño a medida.'),'caso >300 presente');
-console.log('Pricing/config regression checks passed.');
+for(const [input,expected] of [['',null],['-250',null],['250.5',250.5],['250,5',250.5],['1.000',1000],['1.000,5',1000.5],['0',null],['abc 250',null],['1e3',null],[' 150 ',150]]){
+ ctx.input=input;assert.equal(vm.runInContext('parseM2(input)',ctx),expected,input);
+}
+assert.ok(html.includes('lead.estTecho=Math.round(est.precio/IVA)'));
+assert.ok(html.includes('IVA e instalación incluidos'));
+assert.ok(html.includes('Sobre ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m²'));
+console.log('PASS: 42 escenarios de precios, 10 formatos de superficie y configuración IVA/CRM.');

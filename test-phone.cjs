@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 
 const html=fs.readFileSync(path.join(__dirname,'cotizador.html'),'utf8');
-const match=html.match(/function normalizePhone\(local,prefix\)\{[\s\S]*?\n\}/);
+const match=html.match(/function normalizePhone\(local,\s*prefix\)\s*\{[\s\S]*?\n\}/);
 assert.ok(match,'normalizePhone debe existir');
 const ctx=vm.createContext({});
 vm.runInContext(match[0],ctx);

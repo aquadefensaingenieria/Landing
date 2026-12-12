@@ -4,349 +4,210 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Cotiza aspersores contra incendios forestales | Aquadefensa</title>
-<meta name="description" content="Estima el costo de un sistema de aspersores para tu vivienda según los metros cuadrados de techo, la comuna y la disponibilidad de piscina.">
+<meta name="description" content="Mira al instante el precio de tu sistema de aspersores de techo contra incendios forestales, con motobomba a gasolina, instalado y probado.">
 <link rel="canonical" href="https://aquadefensa.cl/cotizador">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Aquadefensa">
 <meta property="og:url" content="https://aquadefensa.cl/cotizador">
 <meta property="og:title" content="Cotiza aspersores contra incendios forestales | Aquadefensa">
-<meta property="og:description" content="Estima el costo de un sistema de aspersores para tu vivienda según los metros cuadrados de techo, la comuna y la disponibilidad de piscina.">
+<meta property="og:description" content="Estima el precio de un sistema de aspersores de techo con motobomba, IVA e instalación incluidos, según tu vivienda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-
 <style>
-  /* Paleta y tipografia heredadas de styles.css (sitio original).
-     Se mapean los nombres propios del cotizador a las variables del sitio. */
-  :root{
-    --panel: var(--bg-card);
-    --panel-2: var(--bg-card-hover);
-    --border: var(--line);
-    --border-strong: var(--line-strong);
-    --ember-hover: var(--ember-glow);
-    --paper: var(--ink);
-    --muted: var(--ink-dim);
-    --muted-2: var(--ink-faint);
-    --error:#ff5a5a;
-  }
-  main .wrap{ max-width:560px; margin:0 auto; padding:0 18px; }
-  /* styles.css aplica white-space:nowrap a .btn; dentro del cotizador el texto
-     debe poder partirse o fuerza el ancho minimo de las columnas de planes. */
-  main .btn{ width:100%; white-space:normal; text-align:center; line-height:1.3; }
-  .plan-grid{ min-width:0; }
-  .plan-card{ min-width:0; }
-  .plan-cta{ padding:.95em 1em; font-size:.88rem; }
-  :focus-visible{ outline:2px solid var(--ember); outline-offset:3px; }
-
-  /* ---------- header focus ---------- */
-
-  /* ---------- botones ---------- */
-
-  /* ---------- wa float (oculto hasta resultados) ---------- */
-  .wa-float{ display:none; position:fixed; right:18px; bottom:18px; width:54px; height:54px; border-radius:50%; background:#25D366; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:60; }
-  .wa-float.visible{ display:flex; }
-  .wa-float svg{ width:28px; height:28px; }
-  .wa-pulse{ position:absolute; inset:-4px; border-radius:50%; border:2px solid #25D366; opacity:.6; animation:pulse 2.2s infinite; }
-  .wa-tooltip{ display:none; }
-  @keyframes pulse{ 0%{transform:scale(1); opacity:.6;} 100%{transform:scale(1.5); opacity:0;} }
-
-  /* ---------- hero compacto ---------- */
-  .page-hero{ padding:calc(104px + 2vw) 0 16px; text-align:center; }
-  .eyebrow{ font-size:11.5px; color:var(--ember); text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin-bottom:8px; }
-  .page-hero h1{ font-size:clamp(21px,5vw,27px); line-height:1.25; }
-  .pavesa-line{ color:var(--muted); font-size:13.5px; margin:10px auto 0; line-height:1.55; max-width:440px; }
-  .pavesa-line b{ color:var(--paper); font-weight:600; }
-
-  /* ---------- caja del cotizador ---------- */
-  .section{ padding:8px 0 48px; }
-  .quote-box{ background:var(--panel); border:1px solid var(--border); border-radius:18px; overflow:hidden; }
-  .quote-progress{ height:3px; background:var(--border); }
-  .quote-progress .bar{ height:100%; width:0%; background:var(--ember); transition:width .5s ease; }
-  .quote-body{ padding:24px 20px 26px; }
-  .q-view{ display:none; animation:rise .4s ease; }
-  .q-view.active{ display:block; }
-  @keyframes rise{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-
-  .q-meta{ font-size:11.5px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-bottom:16px; }
-
-  .field{ margin-bottom:18px; }
-  .field label{ display:block; font-size:12.5px; color:var(--muted); margin-bottom:7px; font-weight:600; }
-  input[type="number"], input[type="text"], input[type="tel"], input[type="email"]{
-    width:100%; background:var(--bg-soft); border:1px solid var(--border-strong); color:var(--paper);
-    border-radius:10px; padding:14px 15px; font-size:16px; font-family:'Open Sans',sans-serif;
-  }
-  input::placeholder{ color:var(--muted-2); }
-  .field.has-error input{ border-color:var(--error); }
-  .field.has-error .pool-grid .option-card{ border-color:var(--error); }
-  .err{ display:none; font-size:12px; color:var(--error); margin-top:6px; }
-  .field.has-error .err{ display:block; }
-  .field-hint{ font-size:11.5px; color:var(--muted-2); margin-top:6px; line-height:1.5; }
-  .comuna-input-wrap{ position:relative; }
-  .comuna-options{ display:none; position:absolute; top:100%; left:0; right:0; z-index:30; max-height:220px; overflow-y:auto; background:var(--panel); border:1px solid var(--border-strong); border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,.25); }
-  .comuna-options.visible{ display:block; }
-  .comuna-option{ display:block; width:100%; padding:10px 15px; border:0; background:none; color:var(--paper); text-align:left; font:inherit; cursor:pointer; }
-  .comuna-option:hover, .comuna-option.active{ background:var(--bg-soft); }
-
-  .m2-field{ display:flex; align-items:center; gap:12px; }
-  .m2-icon{ flex:none; width:48px; height:48px; background:var(--bg-soft); border:1px solid var(--border-strong); border-radius:10px; display:flex; align-items:center; justify-content:center; }
-  .m2-icon svg{ width:27px; height:27px; }
-  .m2-wrap{ position:relative; flex:1; }
-  .m2-wrap input{ padding-right:42px; }
-  .m2-suffix{ position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--muted); }
-  .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  .chip-btn{ background:var(--bg-soft); border:1px solid var(--border-strong); color:var(--muted); border-radius:20px; padding:7px 13px; font-size:12.5px; cursor:pointer; font-family:'Open Sans',sans-serif; transition:border-color .15s, color .15s; }
-  .chip-btn:hover{ border-color:var(--muted); color:var(--paper); }
-  .chip-btn.selected{ border-color:var(--ember); color:var(--ember); }
-
-  .pool-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .option-card{ background:var(--bg-soft); border:1.5px solid var(--border-strong); border-radius:12px; padding:20px 12px 16px; text-align:center; cursor:pointer; color:var(--paper); font-family:inherit; display:flex; flex-direction:column; align-items:center; gap:10px; transition:border-color .15s, background .15s; }
-  .option-card svg{ height:30px; width:auto; }
-  .option-card strong{ font-size:13.5px; font-family:'Montserrat',sans-serif; }
-  .option-card:hover{ border-color:var(--muted); }
-  .option-card.selected{ border-color:var(--ember); background:rgba(231,110,46,.08); }
-  .option-card.selected strong{ color:var(--ember); }
-
-  .tel-row{ display:flex; gap:8px; }
-  .tel-prefix{ flex:none; width:44px; background:var(--bg-soft); border:1px solid var(--border-strong); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--muted); }
-  .field.has-error .tel-prefix{ border-color:var(--error); }
-
-  .label-opt{ color:var(--muted); font-weight:400; font-size:0.88em; }
-
-  .divider{ height:1px; background:var(--border); margin:22px 0; }
-  .q-final-note{ font-size:11.5px; color:var(--muted-2); margin:12px 0 0; line-height:1.5; text-align:center; }
-
-  /* ---------- calculando ---------- */
-  .calc-view{ text-align:center; padding:30px 0 20px; }
-  .gauge{ width:84px; height:84px; margin:0 auto 18px; }
-  .gauge svg{ width:100%; height:100%; transform:rotate(-90deg); }
-  .gauge .track{ stroke:var(--border); stroke-width:6; fill:none; }
-  .gauge .fill{ stroke:var(--ember); stroke-width:6; fill:none; stroke-linecap:round; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
-
-  /* ---------- resultados ---------- */
-  .result-head{ text-align:center; margin-bottom:20px; }
-  .result-head h3{ font-size:19px; line-height:1.3; }
-  .plan-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
-  .plan-card{ background:var(--bg-soft); border:1.5px solid var(--border-strong); border-radius:14px; padding:22px 20px; position:relative; }
-  .plan-card.featured{ border-color:var(--ember); }
-  .plan-tag{ position:absolute; top:-10px; left:18px; background:var(--ember); color:#0A0A0A; font-size:10px; font-weight:800; letter-spacing:.04em; padding:3px 9px; border-radius:20px; text-transform:uppercase; font-family:'Montserrat',sans-serif; }
-  .plan-name{ font-size:13px; color:var(--muted); font-weight:600; }
-  .plan-desde{ font-size:11.5px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-top:10px; }
-  .plan-price{ font-family:'Montserrat',sans-serif; font-size:30px; font-weight:800; line-height:1.1; margin:2px 0 12px; }
-  .plan-desc{ font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:14px; }
-  .plan-incluye{ font-size:11px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-bottom:8px; }
-  .plan-benefits{ list-style:none; padding:0; margin:0 0 4px; display:flex; flex-direction:column; gap:7px; }
-  .plan-benefits li{ font-size:13px; display:flex; gap:8px; align-items:flex-start; line-height:1.4; }
-  .plan-benefits li svg{ width:13px; height:13px; flex:none; margin-top:2px; color:var(--ember); }
-  .plan-cta{ margin-top:16px; }
-  .plan-permetro{ font-size:12px; color:var(--muted); margin:-6px 0 12px; }
-  .iva-nota{ color:var(--muted-2); }
-  .iva-nota::before{ content:" · "; }
-
-  .fuente-banner{ display:flex; gap:11px; align-items:flex-start; background:var(--bg-soft); border:1px solid var(--border-strong); border-radius:12px; padding:14px 15px; margin-bottom:18px; font-size:12.5px; color:var(--muted); line-height:1.55; }
-  .fuente-banner b{ color:var(--paper); font-weight:600; }
-  .fuente-banner svg{ width:20px; height:20px; flex:none; color:var(--muted-2); margin-top:1px; }
-  .fuente-banner.ok{ border-color:rgba(231,110,46,.45); background:rgba(231,110,46,.06); }
-  .fuente-banner.ok svg{ color:var(--ember); }
-  .fuente-banner.warn{ border-color:rgba(255,180,80,.45); background:rgba(255,180,80,.07); }
-  .fuente-banner.warn svg{ color:#ffb450; }
-  .trust-line{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; color:var(--muted); margin-top:18px; text-align:center; line-height:1.5; }
-  .trust-line svg{ width:15px; height:15px; flex:none; color:var(--ember); }
-  .disclaimer{ font-size:11.5px; color:var(--muted-2); line-height:1.6; background:var(--bg-soft); border-left:2px solid var(--ember); padding:11px 13px; border-radius:0 8px 8px 0; margin-top:18px; }
-  .disclaimer b{ color:var(--muted); }
-  .no-eval{ text-align:center; padding:16px 0 8px; }
-  .no-eval .btn{ margin-top:18px; }
-
-  /* ---------- footer minimal ---------- */
-  .footer{ border-top:1px solid var(--border); padding:26px 0; margin-top:20px; text-align:center; }
-  .footer .logo{ justify-content:center; margin-bottom:10px; }
-  .footer .logo-mark{ width:24px; height:24px; }
-  .footer-copy{ font-size:11.5px; color:var(--muted-2); }
-
-  @media (min-width:600px){
-    .plan-grid{ grid-template-columns:1fr 1fr; }
-  }
-  /* ---------- neutraliza reglas del cotizador ANTIGUO que viven en styles.css ----------
-     styles.css define .quote-box como grid (rail 240px + cuerpo) y acota .field.
-     Como el v6 no declara esas propiedades, se colaban y descuadraban el formulario. */
-  .quote-box{ display:block; grid-template-columns:none; margin-top:0; }
-  .quote-body{ display:block; min-height:0; }
-  .field{ margin-top:0; max-width:none; }
-  .field label{ font-family:'Open Sans',sans-serif; }
-  .q-final-note{ max-width:none; }
-  .footer-copy{ margin-top:0; }
-
-  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
-
-  /* ===== Fondo fotográfico ===== */
-  body{ position:relative; }
-  body::before{
-    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:url('uploads/watermarked_img_4753846837089812974.jpg') center/cover no-repeat;
-    opacity:.85;
-  }
-  body::after{
-    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.45) 55%, rgba(10,10,10,.62) 100%);
-  }
-  body > *{ position:relative; z-index:1; }
-  .quote-box{ backdrop-filter:blur(10px); background:rgba(16,16,16,.88); }
-
-  /* ===== Alineación con el lenguaje visual del sitio ===== */
-  main .wrap{ max-width:960px; padding:0 var(--pad); }
-
-  .page-hero{ padding:calc(112px + 3vw) 0 clamp(18px,3vw,30px); }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:.6em;
-    font-family:'Montserrat',sans-serif; font-size:.72rem;
-    letter-spacing:.16em; margin-bottom:14px;
-  }
-  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--ember); }
-  .page-hero h1{
-    font-family:'Montserrat',sans-serif; font-weight:800; letter-spacing:-.02em;
-    font-size:clamp(2rem,5.4vw,3.4rem); line-height:1.06;
-  }
-  .pavesa-line{ font-size:clamp(1rem,1.5vw,1.12rem); max-width:620px; line-height:1.62; margin-top:16px; }
-
-  .section{ padding:0 0 clamp(44px,6vw,88px); }
-  .quote-box{
-    max-width:820px; margin-left:auto; margin-right:auto; border-radius:22px;
-    box-shadow:0 40px 90px -50px rgba(0,0,0,.75);
-  }
-  .quote-body{ padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) clamp(28px,4vw,40px); }
-  .quote-progress{ height:4px; }
-
-  .q-meta{ font-family:'Montserrat',sans-serif; font-size:.72rem; letter-spacing:.16em; margin-bottom:22px; }
-  .q-view h3, .result-head h3{
-    font-family:'Montserrat',sans-serif; font-weight:700; letter-spacing:-.01em;
-    font-size:clamp(1.35rem,2.6vw,1.9rem); line-height:1.18;
-  }
-  .field{ margin-bottom:22px; }
-  .field label{ font-size:.9rem; margin-bottom:9px; }
-  input[type="number"], input[type="text"], input[type="tel"], input[type="email"]{
-    font-size:1rem; padding:.9em 1em; border-radius:12px;
-  }
-  .field-hint, .q-final-note{ font-size:.8rem; }
-  .chip-btn{ font-size:.85rem; padding:9px 15px; }
-  .option-card{ padding:24px 14px 18px; border-radius:14px; }
-  .option-card strong{ font-size:.95rem; }
-  .option-card svg{ height:34px; }
-  .tel-prefix{ width:48px; font-size:1.05rem; }
-
-  .result-head{ margin-bottom:26px; }
-  .plan-card{ border-radius:16px; padding:26px 22px; }
-  .plan-name{ font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; }
-  .plan-price{ font-size:clamp(1.9rem,3.4vw,2.5rem); }
-  .plan-desc, .plan-benefits li{ font-size:.9rem; }
-  .plan-cta{ padding:1em 1.1em; font-size:.95rem; }
-  .fuente-banner{ font-size:.85rem; padding:16px 17px; border-radius:14px; }
-  .trust-line{ font-size:.85rem; }
-  .disclaimer{ font-size:.8rem; padding:14px 16px; }
-
-  @media (min-width:820px){
-    .plan-grid{ grid-template-columns:1fr 1fr; gap:20px; }
-  }
-
-  /* ===== Tarjetas de opción (piscina) ===== */
-  .pool-grid{ gap:14px; }
-  .option-card{
-    position:relative; display:flex; flex-direction:column; align-items:center; gap:8px;
-    padding:22px 14px 18px; color:var(--aqua, #5FB4E5);
-  }
-  .option-card .oc-art{ width:56px; height:40px; }
-  .option-card strong{ color:#F6F4F0; }
-  .option-card .oc-sub{
-    font-size:.72rem; letter-spacing:.02em; line-height:1.35;
-    color:var(--ink-faint); font-family:'Open Sans',sans-serif;
-  }
-  .option-card .oc-check{
-    position:absolute; top:10px; right:10px; width:20px; height:20px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    border:1.5px solid rgba(255,255,255,.22); color:transparent;
-    transition:all .2s ease;
-  }
-  .option-card .oc-check svg{ width:12px; height:12px; }
-  .option-card:hover .oc-check{ border-color:rgba(95,180,229,.6); }
-  .option-card.selected .oc-check{
-    background:#5FB4E5; border-color:#5FB4E5; color:#08131C;
-  }
-  .option-card.selected .oc-sub{ color:#B8DCF2; }
-
-  /* ===== Refuerzo gráfico y color ===== */
-  :root{ --aqua:#5FB4E5; --aqua-deep:#2E90D4; --aqua-wash:rgba(95,180,229,.14); }
-
-  .quote-box{
-    border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 40px 90px -50px rgba(0,0,0,.8), 0 0 0 1px rgba(231,110,46,.10) inset;
-  }
-  .quote-progress{ background:rgba(255,255,255,.08); }
-  .quote-progress .bar{ background:linear-gradient(90deg,var(--ember) 0%,#F0A03C 60%,var(--aqua) 100%); }
-
-  .q-meta{ color:var(--ember); }
-  .q-meta::after{
-    content:''; display:block; width:34px; height:2px; margin-top:8px;
-    background:linear-gradient(90deg,var(--ember),transparent);
-  }
-
-  input[type="number"], input[type="text"], input[type="tel"], input[type="email"]{
-    background:rgba(255,255,255,.04); transition:border-color .2s, box-shadow .2s, background .2s;
-  }
-  input[type="number"]:focus, input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus{
-    border-color:var(--aqua); background:rgba(95,180,229,.07);
-    box-shadow:0 0 0 3px rgba(95,180,229,.16); outline:none;
-  }
-
-  .chip-btn{ transition:all .18s ease; }
-  .chip-btn:hover{ border-color:var(--aqua); color:var(--aqua); }
-  .chip-btn.selected{
-    background:var(--aqua-wash); border-color:var(--aqua); color:#DCF0FB; font-weight:600;
-  }
-
-  .option-card{ transition:all .2s ease; }
-  .option-card:hover{ border-color:var(--aqua); transform:translateY(-2px); }
-  .option-card.selected{
-    border-color:var(--aqua); background:linear-gradient(160deg,rgba(95,180,229,.18),rgba(95,180,229,.05));
-    box-shadow:0 12px 28px -18px rgba(46,144,212,.8);
-  }
-  .option-card.selected strong{ color:#DCF0FB; }
-  .option-card.selected svg{ color:var(--aqua); }
-
-  .plan-card{
-    background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
-    transition:border-color .2s, transform .2s, box-shadow .2s;
-  }
-  .plan-card:hover{ transform:translateY(-3px); box-shadow:0 26px 52px -34px rgba(0,0,0,.9); }
-  .plan-card.featured{
-    background:linear-gradient(170deg,rgba(231,110,46,.14),rgba(255,255,255,.02));
-    box-shadow:0 24px 60px -38px rgba(231,110,46,.7);
-  }
-  .plan-name{ color:var(--aqua); }
-  .plan-price{ color:#fff; }
-  .plan-card.featured .plan-price{
-    background:linear-gradient(92deg,#F6A94A,var(--ember));
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  }
-  .plan-tag{ box-shadow:0 6px 16px -8px rgba(231,110,46,.9); }
-  .plan-benefits li svg{ color:var(--aqua); }
-
-  .fuente-banner{ background:linear-gradient(160deg,rgba(95,180,229,.09),rgba(255,255,255,.02)); border-color:rgba(95,180,229,.28); }
-  .fuente-banner svg{ color:var(--aqua); }
-  .trust-line svg{ color:var(--aqua); }
-  .disclaimer{ border-left-color:var(--aqua); }
-  .gauge .prog{ stroke:var(--ember); }
-
-  @media (max-width:520px){
-    .quote-box{ border-radius:18px; }
-    .page-hero h1{ font-size:clamp(1.7rem,7.6vw,2.1rem); }
-    main .btn{ min-height:48px; }
-    .option-card{ min-height:96px; }
-  }
+/* ===== Cotizador AQUADEFENSA v4 · configurador =====
+   Hereda variables y cabecera de styles.css; cada var lleva respaldo. */
+.aq{--e:var(--ember,#E84C22);--eg:var(--ember-glow,#FF7A4D);--tx:#fff;--dim:var(--ink-dim,#B9B9B9);--faint:var(--ink-faint,#8C8C8C);
+  --ln:rgba(255,255,255,.12);--ln2:rgba(255,255,255,.22);--card:rgba(255,255,255,.035);--aqua:#5FB4E5;--wa:#25D366;--err:#ff5a5a;
+  font-family:'Open Sans',system-ui,sans-serif;color:var(--tx)}
+.aq *{box-sizing:border-box}
+.aq .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.aq h1,.aq h2,.aq h3{font-family:'Montserrat',sans-serif;margin:0;letter-spacing:-.01em}
+.aq p{margin:0}
+.aq :focus-visible{outline:2px solid var(--e);outline-offset:3px}
+body{position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('uploads/watermarked_img_4753846837089812974.jpg') center/cover no-repeat;opacity:.85}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.45),rgba(10,10,10,.72))}
+body>*{position:relative;z-index:1}
+.aq .eyebrow{display:inline-flex;align-items:center;gap:.6em;font:700 .72rem 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--e)}
+.aq .eyebrow::before{content:'';width:24px;height:1px;background:var(--e)}
+.aq-hero{padding:calc(104px + 3vw) 0 22px;text-align:center}
+.aq-hero h1{font-weight:800;font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.08;margin-top:14px}
+.aq-hero p{color:var(--dim);font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.6;max-width:600px;margin:14px auto 0}
+.aq-hero p b{color:#fff;font-weight:600}
+.aq-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:16px;font-size:.8rem;color:var(--dim)}
+.aq-proof span{display:inline-flex;align-items:center;gap:6px}
+.aq-proof span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--e)}
+.aq-sec{padding:0 0 clamp(40px,6vw,80px)}
+.aq-box{scroll-margin-top:84px;background:rgba(14,14,14,.9);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;overflow:hidden;box-shadow:0 40px 90px -50px rgba(0,0,0,.8)}
+.aq-prog{height:4px;background:rgba(255,255,255,.08)}
+.aq-prog i{display:block;height:100%;width:0;background:var(--e);transition:width .5s ease}
+.aq-body{padding:clamp(20px,4vw,40px)}
+.aq-view{display:none;animation:aqRise .35s ease}.aq-view.on{display:block}
+.aq-step{display:none}.aq-step.on{display:block;animation:aqRise .35s ease}
+@keyframes aqRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.aq-stephead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font:700 .72rem 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--e)}
+.aq-stephead span:last-child{color:var(--faint);letter-spacing:.04em}
+/* botones */
+.aq .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:.9em 1.1em;border-radius:12px;border:2px solid transparent;font:800 .92rem 'Montserrat',sans-serif;letter-spacing:.02em;line-height:1.25;text-align:center;text-decoration:none;white-space:normal;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.aq .btn-primary{background:var(--e);color:#fff}
+.aq .btn-line{background:transparent;border-color:var(--ln2);color:#fff}
+.aq .btn-wa{background:transparent;border-color:var(--wa);color:#fff}
+.aq .btn svg{width:20px;height:20px;flex:none}
+.aq .btn-auto{width:auto}
+@media(hover:hover){.aq .btn-primary:hover{background:var(--eg);transform:translateY(-1px);box-shadow:0 14px 28px -14px rgba(232,76,34,.8)}.aq .btn-line:hover{border-color:var(--e)}.aq .btn-wa:hover{background:var(--wa)}}
+.aq .linkbtn{appearance:none;border:0;background:none;color:var(--e);font:600 .84rem 'Open Sans',sans-serif;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* campos */
+.aq .field{margin:0 0 22px;max-width:none}
+.aq .field>label,.aq .field>.lbl{display:block;font:600 .92rem 'Open Sans',sans-serif;color:#fff;margin-bottom:9px}
+.aq input[type=text],.aq input[type=tel],.aq input[type=email],.aq select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--ln2);color:#fff;border-radius:12px;padding:.9em 1em;font:400 1rem 'Open Sans',sans-serif;transition:border-color .2s,box-shadow .2s}
+.aq input::placeholder{color:var(--faint)}
+.aq input:focus,.aq select:focus{border-color:var(--e);box-shadow:0 0 0 3px rgba(232,76,34,.16);outline:none}
+.aq .hint{font-size:.8rem;color:var(--faint);margin-top:7px;line-height:1.5}
+.aq .err{display:none;font-size:.8rem;color:var(--err);margin-top:7px}
+.aq .field.ok input[type=tel]{border-color:#2E9E5B;box-shadow:0 0 0 3px rgba(46,158,91,.15)}.aq .field.ok label::after{content:" ✓";color:#2E9E5B;font-weight:700}
+.aq .field.bad .err{display:block}.aq .field.bad input,.aq .field.bad .opt{border-color:var(--err)}
+.aq .m2{position:relative}.aq .m2 input{padding-right:46px}.aq .m2 span{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:.9rem}
+.aq .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.aq .chip{background:rgba(255,255,255,.04);border:1px solid var(--ln2);color:var(--dim);border-radius:999px;padding:9px 16px;font:600 .86rem 'Open Sans',sans-serif;cursor:pointer;min-height:40px}
+.aq .chip.on{background:rgba(232,76,34,.12);border-color:var(--e);color:#fff}
+.aq .cwrap{position:relative}
+.aq .clist{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;max-height:220px;overflow-y:auto;background:#151515;border:1px solid var(--ln2);border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.aq .clist.on{display:block}
+.aq .clist button{display:block;width:100%;padding:11px 15px;border:0;background:none;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.aq .clist button:hover,.aq .clist button.act{background:rgba(255,255,255,.07)}
+.aq .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aq .opt{position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;background:rgba(255,255,255,.035);border:1.5px solid var(--ln2);border-radius:14px;padding:15px 14px;color:#fff;font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.aq .opt svg{width:26px;height:26px;color:var(--aqua);margin-bottom:3px}
+.aq .opt strong{font:700 .92rem 'Montserrat',sans-serif;line-height:1.25}
+.aq .opt small{font-size:.76rem;color:var(--faint);line-height:1.4}
+.aq .opt.on{border-color:var(--e);background:rgba(232,76,34,.09)}
+.aq .tel{display:flex;gap:8px}.aq .tel select{flex:none;width:108px;padding:0 10px;font-weight:600}
+.aq .opc{color:var(--faint);font-weight:400}
+.aq .legal{font-size:.78rem;color:var(--faint);line-height:1.5;text-align:center;margin-top:12px}
+.aq-emp{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--ln);border-radius:14px;background:var(--card);margin-bottom:22px}
+.aq-emp strong{display:block;font:700 .88rem 'Montserrat',sans-serif}.aq-emp p{font-size:.8rem;color:var(--dim);margin-top:3px}
+.aq-pre{border:1px solid rgba(232,76,34,.42);background:rgba(232,76,34,.07);border-radius:14px;padding:16px;margin-bottom:8px}
+.aq-pre strong{display:block;font:700 1rem 'Montserrat',sans-serif;line-height:1.35}
+.aq-pre ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.aq-pre li{font-size:.86rem;color:var(--dim);display:flex;gap:8px;line-height:1.45}.aq-pre li b{color:#fff;font-weight:600}
+.aq-pre li::before{content:'✓';color:var(--e);font-weight:800}
+.aq-s2h{margin:16px 0 20px}.aq-s2h h3{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.25}.aq-s2h p{font-size:.88rem;color:var(--dim);margin-top:6px;line-height:1.5}
+/* calculando */
+.aq-calc{text-align:center;padding:34px 0 24px}
+.aq-calc svg{width:84px;height:84px;transform:rotate(-90deg);margin-bottom:16px}
+.aq-calc .t{stroke:var(--ln);stroke-width:6;fill:none}.aq-calc .f{stroke:var(--e);stroke-width:6;fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.aq-calc h3{font-size:1.1rem}.aq-calc p{color:var(--dim);font-size:.86rem;margin-top:8px;min-height:1.4em}
+/* resultados */
+.aq-rhead{text-align:center;margin-bottom:6px}
+.aq-rhead h2{font-weight:800;font-size:clamp(1.35rem,2.8vw,1.9rem);line-height:1.18;margin-top:10px}
+.aq-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin-top:10px;font-size:.84rem;color:var(--dim)}
+.aq-ban{display:flex;gap:11px;align-items:flex-start;border:1px solid rgba(95,180,229,.55);background:rgba(95,180,229,.07);border-radius:14px;padding:14px 15px;margin:18px 0 0;font-size:.85rem;color:var(--dim);line-height:1.55}
+.aq-ban b{color:#fff;font-weight:600}.aq-ban svg{width:22px;height:22px;flex:none;color:var(--aqua);margin-top:1px}
+.aq-ban.zona{border-color:rgba(255,180,80,.5);background:rgba(255,180,80,.07)}.aq-ban.zona svg{color:#ffb450}
+.aq-h{margin:30px 0 14px}.aq-h h3{font-size:1.15rem;line-height:1.25;margin-top:8px}.aq-h p{font-size:.86rem;color:var(--dim);margin-top:6px;line-height:1.5}
+.aq-ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.aq-ficha div{border:1px solid var(--ln);border-radius:13px;padding:14px 12px;background:var(--card);text-align:center}
+.aq-ficha b{display:block;font:800 clamp(1.15rem,3.6vw,1.5rem) 'Montserrat',sans-serif;color:#fff;line-height:1.1}
+.aq-ficha span{display:block;font-size:.74rem;color:var(--dim);margin-top:6px;line-height:1.35}
+.aq-fnote{font-size:.76rem;color:var(--faint);text-align:center;margin-top:9px;line-height:1.5}
+.aq-plans{display:grid;gap:12px}
+.aq-plan{position:relative;text-align:left;width:100%;background:var(--card);border:2px solid var(--ln2);border-radius:16px;padding:20px 18px 18px;color:#fff;font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.aq-plan.on{border-color:var(--e);background:linear-gradient(170deg,rgba(232,76,34,.14),rgba(255,255,255,.02));box-shadow:0 22px 50px -34px rgba(232,76,34,.9)}
+.aq-plan .radio{position:absolute;top:18px;right:16px;width:22px;height:22px;border-radius:50%;border:2px solid var(--ln2);display:grid;place-items:center}
+.aq-plan.on .radio{border-color:var(--e)}.aq-plan.on .radio::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--e)}
+.aq-plan .tag{display:inline-block;background:var(--e);color:#fff;font:800 .64rem 'Montserrat',sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
+.aq-plan .tag{max-width:calc(100% - 36px);line-height:1.35}
+.aq-plan .tag.soft{background:transparent;border:1px solid var(--ln2);color:var(--dim)}
+.aq-plan .nm{font:800 1.08rem 'Montserrat',sans-serif;padding-right:34px;line-height:1.2}
+.aq-plan .ds{font-size:.86rem;color:var(--dim);line-height:1.5;margin-top:6px}
+.aq-plan .pr{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:12px}
+.aq-plan .pr b{font:800 clamp(1.6rem,5.6vw,2.1rem) 'Montserrat',sans-serif;line-height:1}
+.aq-plan .pr span{font-size:.84rem;color:var(--dim);font-weight:700}
+.aq-plan .delta{font-size:.8rem;color:var(--e);font-weight:700;margin-top:6px}
+.aq-plan ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.aq-plan li{font-size:.84rem;line-height:1.4;display:flex;gap:8px}.aq-plan li::before{content:'✓';color:var(--e);font-weight:800}
+.aq-plan li.no{color:var(--faint)}.aq-plan li.no::before{content:'–';color:var(--faint)}
+.aq-inc{border:1px solid var(--ln);border-radius:14px;padding:18px;margin-top:12px;background:var(--card)}
+.aq-inc h4{font:700 .78rem 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.aq-inc ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.aq-inc li{font-size:.88rem;line-height:1.4;display:flex;gap:9px}.aq-inc li::before{content:'✓';color:var(--e);font-weight:800}
+.aq-tog{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--ln2);border-radius:14px;padding:16px 15px;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px;transition:border-color .15s,background .15s}
+.aq-tog.on{border-color:var(--e);background:rgba(232,76,34,.08)}
+.aq-tog .sw{flex:none;width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.16);position:relative;margin-top:2px;transition:background .15s}
+.aq-tog .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.aq-tog.on .sw{background:var(--e)}.aq-tog.on .sw::after{transform:translateX(18px)}
+.aq-tog .tx{flex:1;min-width:0}
+.aq-tog strong{display:block;font:700 .95rem 'Montserrat',sans-serif;line-height:1.25}
+.aq-tog small{display:block;font-size:.82rem;color:var(--dim);line-height:1.45;margin-top:4px}
+.aq-tog .amt{flex:none;font:800 .9rem 'Montserrat',sans-serif;white-space:nowrap;text-align:right;margin-top:2px}
+.aq-tog .amt em{display:block;font:600 .7rem 'Open Sans',sans-serif;color:var(--faint);font-style:normal}
+.aq-extra{font-size:.8rem;color:var(--faint);margin-top:12px;line-height:1.5}
+.aq-total{border:1px solid rgba(232,76,34,.5);border-radius:18px;padding:22px 18px;margin-top:28px;background:linear-gradient(170deg,rgba(232,76,34,.12),rgba(255,255,255,.02))}
+.aq-total h3{font-size:1.05rem}
+.aq-lines{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.aq-lines li{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--dim);line-height:1.35}
+.aq-lines li b{color:#fff;font-weight:600;white-space:nowrap}
+.aq-tt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--ln2);margin-top:14px;padding-top:14px}
+.aq-tt span{font:700 .78rem 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.aq-tt b{font:800 clamp(1.7rem,6vw,2.3rem) 'Montserrat',sans-serif;line-height:1;white-space:nowrap}
+.aq-tt b small{font:700 .8rem 'Open Sans',sans-serif;color:var(--dim)}
+.aq-iva{text-align:right;font-size:.8rem;color:var(--faint);margin-top:6px}
+.aq-antes{text-align:right;font-size:.95rem;color:var(--dim);margin-top:14px}.aq-antes s{color:var(--faint)}
+.aq-ref{text-align:right;font:600 .9rem 'Open Sans',sans-serif;color:#fff;margin-top:8px}
+.aq-ahorro{text-align:right;font:700 .9rem 'Montserrat',sans-serif;color:var(--e);margin-top:4px}
+.aq-cond{display:grid;gap:8px;margin:16px 0 18px;padding:0;list-style:none}
+.aq-cond li{font-size:.84rem;color:var(--dim);display:flex;gap:9px;line-height:1.45}.aq-cond li svg{width:17px;height:17px;flex:none;color:var(--e);margin-top:2px}.aq-cond li b{color:#fff;font-weight:600}
+.aq-total .btn+.btn{margin-top:10px}
+.aq-down{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;width:max-content;padding:10px 18px;border-radius:999px;background:var(--e);color:#fff;font:700 .9rem 'Montserrat',sans-serif;text-decoration:none}
+.aq-down span{display:inline-block;animation:aqBounce 1.4s ease-in-out infinite}
+@keyframes aqBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.aq-micro{text-align:center;font-size:.8rem;color:var(--dim);margin-top:12px;line-height:1.5}
+.aq-3d{border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin-top:28px;background:var(--card)}
+.aq-3d summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:16px;font:700 .95rem 'Montserrat',sans-serif}
+.aq-3d summary::-webkit-details-marker{display:none}
+.aq-3d summary i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--e);display:grid;place-items:center;font-style:normal;font-size:.85rem;color:#fff}
+.aq-3d summary small{display:block;font:400 .8rem 'Open Sans',sans-serif;color:var(--dim);margin-top:2px}
+.aq-3d iframe{display:block;width:100%;height:min(78vh,620px);border:0;background:#F2F3F4}
+.aq-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.aq-steps div{border:1px solid var(--ln);border-radius:13px;padding:14px;background:var(--card)}
+.aq-steps i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--e);font:800 .9rem 'Montserrat',sans-serif;font-style:normal;margin-bottom:10px}
+.aq-steps strong{display:block;font-size:.86rem;line-height:1.3}.aq-steps span{display:block;font-size:.78rem;color:var(--dim);line-height:1.45;margin-top:4px}
+.aq-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.aq-trust div{border:1px solid var(--ln);border-radius:13px;padding:16px 12px;text-align:center;background:var(--card)}
+.aq-trust b{display:block;font:800 1.3rem 'Montserrat',sans-serif;color:var(--e)}
+.aq-trust p{font-size:.78rem;color:var(--dim);line-height:1.45;margin-top:7px}.aq-trust small{display:block;font-size:.68rem;color:var(--faint);margin-top:6px}
+.aq-more{border:1px solid var(--ln);border-radius:16px;padding:20px 18px;margin-top:28px;background:var(--card)}
+.aq-more h3{font-size:1.05rem}.aq-more p{font-size:.86rem;color:var(--dim);line-height:1.55;margin:8px 0 14px}
+.aq-felipe{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.84rem;color:var(--dim);margin-top:22px;text-align:center;line-height:1.5}
+.aq-felipe svg{width:18px;height:18px;flex:none;color:var(--e)}
+.aq-disc{font-size:.78rem;color:var(--faint);line-height:1.6;border-left:2px solid var(--e);padding:11px 13px;margin-top:18px;background:rgba(255,255,255,.03);border-radius:0 8px 8px 0}
+.aq-custom{border:1px solid rgba(232,76,34,.45);background:rgba(232,76,34,.07);border-radius:16px;padding:22px 18px;text-align:center;margin-top:20px}
+.aq-custom h3{color:var(--e);font-size:1.15rem}.aq-custom p{font-size:.88rem;color:var(--dim);line-height:1.6;margin-top:8px}
+.aq-custom-top{margin:0 0 18px;text-align:left}.aq-ref-medida{color:var(--e)}
+.aq-custom .ref{font:800 clamp(1.8rem,6vw,2.4rem) 'Montserrat',sans-serif;margin:14px 0 16px}.aq-custom .ref small{font:700 .84rem 'Open Sans',sans-serif;color:var(--dim)}
+/* barra fija */
+.aq-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border-top:1px solid var(--ln2);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.aq-bar.on{display:block}
+.aq-bar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.aq-bar .tot{flex:1;min-width:0}.aq-bar .tot small{display:block;font-size:.7rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aq-bar .tot b{display:block;font:800 1.15rem 'Montserrat',sans-serif;line-height:1.15;white-space:nowrap}.aq-bar .tot b em{font:700 .7rem 'Open Sans',sans-serif;color:var(--dim);font-style:normal}
+.aq-bar .btn{width:auto;min-height:46px;padding:.7em 1em;font-size:.82rem}
+body.aq-has-bar{padding-bottom:84px}
+.wa-float{display:none!important}
+.aq-foot{border-top:1px solid rgba(255,255,255,.12);padding:26px 0;text-align:center}
+.aq-foot .logo{justify-content:center;margin-bottom:10px}.aq-foot .logo-mark{width:24px;height:24px}.aq-foot small{font-size:.74rem;color:#8c8c8c}
+@media(min-width:720px){.aq-plans{grid-template-columns:1fr 1fr}.aq .opts{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:719px){.aq-tog{flex-wrap:wrap}.aq-tog .amt{order:3;width:100%;padding-left:57px;text-align:left;margin-top:-2px;display:flex;gap:6px;align-items:baseline}.aq-tog .amt em{display:inline}.aq-steps,.aq-trust{grid-template-columns:1fr}.aq-emp{flex-direction:column;align-items:stretch}.aq-ficha{gap:7px}.aq-ficha div{padding:12px 6px}}
+#crmNotice[hidden]{display:none}
+#retryLead:disabled{opacity:.65;cursor:wait}
+@media(max-width:430px){.aq-bar .tot b{font-size:.98rem;white-space:normal}.aq-bar .tot b em{display:block}.aq-bar .btn{max-width:50%;font-size:.72rem}.aq-bar .in{gap:8px}}
+@media(prefers-reduced-motion:reduce){.aq *{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
-<link rel="stylesheet" href="cotizador-experiencia.css">
 </head>
 <body>
-<template id="explainer-template"><section class="result-explainer"><span class="eyebrow">Qué estás cotizando</span><h2>Así llega el agua a tu casa</h2><p>Reserva → bomba → red → aspersores de techo y muros. Las dos alternativas comparten este recorrido; cambia cómo se activa el sistema.</p><details><summary><span class="animation-play" aria-hidden="true">▶</span><span>Ver la animación del sistema</span><span class="animation-chevron" aria-hidden="true">⌄</span></summary><iframe title="Animación interactiva del sistema Aquadefensa" loading="lazy" sandbox="allow-scripts" src="animacion-sistema.html"></iframe></details><p class="source-note">El esquema muestra un estanque. Si tu piscina es técnicamente apta, puede cumplir la función de reserva.</p></section></template>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <clipPath id="flameClip" clipPathUnits="userSpaceOnUse">
@@ -657,301 +518,194 @@
   <a href="/contacto">Contacto</a>
 </nav>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/56988154096?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20AQUADEFENSA" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <span class="wa-pulse" aria-hidden="true"></span>
-  <span class="wa-tooltip">Escríbenos por WhatsApp</span>
-  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <path d="M16 4C9.4 4 4 9.3 4 15.8c0 2.4.7 4.6 1.9 6.5L4 28l6-1.8c1.8 1 3.9 1.6 6 1.6 6.6 0 12-5.3 12-11.9C28 9.3 22.6 4 16 4z" fill="#fff"/>
-    <path d="M12.3 10.9c-.3-.7-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.3 2.5 4 6.2 5.5 3 1.2 3.7 1 4.3.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.7-.5-.3-.2-2.1-1-2.4-1.2-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.4-.2.2-.4.3-.8.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.4-.2-.4 0-.5.1-.7.2-.2.4-.4.6-.6.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7z" fill="var(--ember)"/>
-  </svg>
-</a>
+<main id="top" class="aq">
 
-<main id="top">
-
-<section class="page-hero">
+<section class="aq-hero">
   <div class="wrap">
     <div class="eyebrow">Cotizador · 1 minuto</div>
-    <h1>¿Cuánto cuesta proteger tu propiedad?</h1>
-    <p class="pavesa-line">La mayoría de las casas no se quema por las llamas: se quema por <b>pavesas</b> que llegan volando desde cientos de metros. Calcula cuánto cuesta defender la tuya.</p>
-    <p class="hero-note">Estimación inmediata · Sin compromiso</p>
+    <h1>Cotiza el sistema que defiende tu casa y mira cuánto cuesta</h1>
+    <p>La mayoría de las casas no se quema por las llamas: se quema por <b>pavesas</b> que llegan volando desde cientos de metros y caen sobre el techo.</p>
+    <div class="aq-proof"><span>Precio en pantalla al instante</span><span>Sin compromiso</span><span>Te responde un ingeniero</span></div>
   </div>
 </section>
 
-<section class="section">
+<section class="aq-sec">
   <div class="wrap">
-    <div class="quote-box" id="quoteBox">
-      <div class="quote-progress"><div class="bar" id="progressBar"></div></div>
-      <div class="quote-body">
+    <div class="aq-box" id="quoteBox">
+      <div class="aq-prog"><i id="progressBar"></i></div>
+      <div class="aq-body">
 
-        <!-- VISTA 1 — FORMULARIO EN 2 PASOS -->
-        <div class="q-view active" data-view="form">
-          <div class="business-quote">
-            <div class="business-copy">
-              <span class="business-icon-wrap"><svg class="business-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-4v16M12 10h7v11M8 12h1M8 16h1M15 13h1M15 17h1"/></svg></span>
-              <div>
-                <strong>¿Es una empresa, predio agrícola o edificio?</strong>
-                <p>Los proyectos industriales requieren una evaluación específica.</p>
-              </div>
-            </div>
-            <a class="btn btn-ghost btn-orange-outline wa-action" id="empresaCtaTop" target="_blank" rel="noopener"
-               href="https://wa.me/56988154096?text=Hola%20Felipe%2C%20quiero%20cotizar%20protecci%C3%B3n%20contra%20incendios%20para%20una%20empresa%20o%20instalaci%C3%B3n.">
-              <span class="wa-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.68 13.7L3 21l4.42-1.27A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.7 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.8c-.2.2-.1.4 0 .6.7 1.3 1.7 2.3 3 3 .2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.5 0 .5-.3 1.4-.8 1.9-.5.5-1.4.8-2.2.6-1.3-.3-3.3-1-5.2-2.7-1.5-1.4-2.5-3-2.8-4.3-.2-.9.1-1.8.6-2.6Z" fill="currentColor"/></svg></span><span>Cotizar por WhatsApp</span>
-            </a>
-          </div>
-          <div class="divider"></div>
-
-          <div class="form-step active" id="formStep1">
-            <div class="step-heading">
-              <div class="q-meta">Paso 1 de 2 · Tu propiedad</div>
-              <div class="step-count">1 / 2</div>
-            </div>
+        <!-- VISTA 1 · FORMULARIO -->
+        <div class="aq-view on" data-view="form">
+          <div class="aq-step on" id="formStep1">
+            <div class="aq-stephead"><span>Paso 1 de 2 · Tu propiedad</span><span>1 / 2</span></div>
 
             <div class="field" id="f-m2">
               <label for="q-m2">¿Cuántos m² de techo tiene la vivienda?</label>
-              <div class="m2-field">
-                <div class="m2-icon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48" fill="none" stroke="#E84C22" stroke-width="1.6">
-                    <rect x="8" y="9" width="32" height="30" rx="1.5"/>
-                    <path d="M8 23h14V9"/>
-                    <path d="M4 6l4 4M44 6l-4 4M4 42l4-4M44 42l-4-4" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="m2-wrap">
-                  <input type="text" inputmode="numeric" id="q-m2" placeholder="Ej: 180">
-                  <span class="m2-suffix">m²</span>
-                </div>
-              </div>
+              <div class="m2"><input type="text" inputmode="numeric" id="q-m2" placeholder="Ej: 150"><span>m²</span></div>
               <div class="chips" id="m2Chips">
-                <button type="button" class="chip-btn" data-m2="100">100</button>
-                <button type="button" class="chip-btn" data-m2="150">150</button>
-                <button type="button" class="chip-btn" data-m2="200">200</button>
-                <button type="button" class="chip-btn" data-m2="300">300</button>
+                <button type="button" class="chip" data-m2="100">100</button>
+                <button type="button" class="chip" data-m2="150">150</button>
+                <button type="button" class="chip" data-m2="200">200</button>
+                <button type="button" class="chip" data-m2="300">300</button>
               </div>
-              <div class="field-hint">Mide la casa vista desde arriba (largo × ancho), incluyendo aleros. Si tiene dos pisos, no los sumes.</div>
-              <span class="err">Ingresa una superficie mayor que cero, en m² enteros</span>
+              <div class="hint">Mide la casa vista desde arriba (largo × ancho), con aleros. Si tiene dos pisos, no los sumes. Si no sabes los m², puedes continuar.</div>
+              <span class="err">Ingresa m² válidos y mayores que cero (ej. 150 o 150,5), o deja el campo vacío si no lo sabes.</span>
             </div>
 
             <div class="field" id="f-comuna">
-              <label for="q-comuna">¿En qué comuna está ubicada?</label>
-              <div class="comuna-input-wrap">
-                <input type="text" id="q-comuna" placeholder="Escribe tu comuna" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="comunasList" aria-describedby="comunaHint">
-                <div id="comunasList" class="comuna-options" role="listbox"></div>
+              <label for="q-comuna">¿En qué comuna está?</label>
+              <div class="cwrap">
+                <input type="text" id="q-comuna" placeholder="Escribe tu comuna" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="comunasList">
+                <div id="comunasList" class="clist" role="listbox"></div>
               </div>
-              <p class="field-hint" id="comunaHint">Si tu comuna no aparece, escríbela y continúa.</p>
+              <div class="hint">Si no aparece, escríbela y continúa.</div>
               <span class="err">Escribe tu comuna para continuar.</span>
             </div>
 
-            <div class="field" id="f-piscina">
-              <label>¿Tiene piscina?</label>
-              <div class="pool-grid" data-group="piscina">
-                <button type="button" class="option-card" data-value="si">
-                  <span class="oc-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span>
-                  <svg class="oc-art" viewBox="0 0 56 40" fill="none">
-                    <rect x="4" y="9" width="48" height="26" rx="4" fill="currentColor" opacity=".10"/>
-                    <rect x="4" y="9" width="48" height="26" rx="4" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M4 20c5 3.4 8-3.4 13 0s8-3.4 13 0 8-3.4 13 0 8-3.4 9 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-                    <path d="M4 27c5 3.4 8-3.4 13 0s8-3.4 13 0 8-3.4 13 0 8-3.4 9 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
-                    <path d="M11 9V5h34v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
-                  </svg>
-                  <strong>Sí, tengo piscina</strong>
-                  <span class="oc-sub">Evaluamos usarla como reserva de agua</span>
+            <div class="field" id="f-agua">
+              <span class="lbl">¿De dónde puede tomar agua el sistema?</span>
+              <div class="opts" data-group="agua">
+                <button type="button" class="opt" data-value="piscina">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 12c2 1.4 3.2-1.4 5.2 0s3.2-1.4 5.2 0 3.2-1.4 5.2 0 1.6-.6 2.4-.4"/></svg>
+                  <strong>Tengo piscina</strong><small>Evaluamos usarla como reserva</small>
                 </button>
-                <button type="button" class="option-card" data-value="no">
-                  <span class="oc-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span>
-                  <svg class="oc-art" viewBox="0 0 56 40" fill="none">
-                    <rect x="4" y="9" width="48" height="26" rx="4" fill="currentColor" opacity=".06"/>
-                    <rect x="4" y="9" width="48" height="26" rx="4" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/>
-                    <path d="M14 17.5 42 26.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
-                    <path d="M11 12 45 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <strong>No tengo piscina</strong>
-                  <span class="oc-sub">Incluimos estanque de reserva</span>
+                <button type="button" class="opt" data-value="estanque">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/></svg>
+                  <strong>Tengo estanque</strong><small>Revisamos que alcance</small>
+                </button>
+                <button type="button" class="opt" data-value="ninguna">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.500 3-7 6-11z"/><path d="M5 5l14 14"/></svg>
+                  <strong>No tengo reserva</strong><small>Te mostramos el estanque</small>
+                </button>
+                <button type="button" class="opt" data-value="nose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.300a2.600 2.600 0 1 1 3.700 2.400c-.8.400-1.200 1-1.200 1.800M12 17h.01"/></svg>
+                  <strong>No estoy seguro</strong><small>Lo vemos en la evaluación</small>
                 </button>
               </div>
-              <span class="err">Selecciona una opción</span>
+              <span class="err">Selecciona una opción.</span>
             </div>
 
             <button class="btn btn-primary" id="btnContinuar">Continuar →</button>
           </div>
 
-          <div class="form-step" id="formStep2">
-            <div class="step-heading">
-              <div class="q-meta">Paso 2 de 2 · Tus datos</div>
-              <div class="step-count">2 / 2</div>
+          <div class="aq-step" id="formStep2">
+            <div class="aq-stephead"><span>Paso 2 de 2 · Tus datos</span><span>2 / 2</span></div>
+            <div class="aq-pre" id="partialResult"></div>
+            <button type="button" class="linkbtn" id="btnEditarDatos">← Editar datos</button>
+            <div class="aq-s2h">
+              <h3>¿A quién le mostramos el precio?</h3>
+              <p>Lo ves en pantalla ahora mismo y quedas en contacto directo con Felipe, el ingeniero a cargo.</p>
             </div>
-
-            <div class="partial-result" id="partialResult"></div>
-            <button type="button" class="edit-data" id="btnEditarDatos">← Editar datos</button>
-
-            <div class="step2-intro">
-              <span class="eyebrow">Tu estimación</span>
-              <h3>¿A quién le enviamos la estimación?</h3>
-              <p>Te la mostramos en pantalla y quedas en contacto directo con Felipe.</p>
-            </div>
-
             <div class="field" id="f-nombre">
               <label for="q-nombre">Tu nombre</label>
-              <input type="text" id="q-nombre" placeholder="Ej: Felipe" autocomplete="given-name">
-              <span class="err">Ingresa tu nombre</span>
+              <input type="text" id="q-nombre" placeholder="Ej: Carolina" autocomplete="given-name">
+              <span class="err">Ingresa tu nombre.</span>
             </div>
-
             <div class="field" id="f-tel">
               <label for="q-tel">Tu WhatsApp</label>
-              <div class="tel-row">
-                <select id="q-prefix" class="tel-prefix-select" aria-label="Código de país">
-                  <option value="+56" selected>🇨🇱 +56</option>
-                  <option value="+54">🇦🇷 +54</option>
-                  <option value="+51">🇵🇪 +51</option>
-                  <option value="+57">🇨🇴 +57</option>
-                  <option value="+52">🇲🇽 +52</option>
-                  <option value="+55">🇧🇷 +55</option>
-                  <option value="+598">🇺🇾 +598</option>
-                  <option value="+595">🇵🇾 +595</option>
-                  <option value="+591">🇧🇴 +591</option>
-                  <option value="+593">🇪🇨 +593</option>
-                  <option value="+34">🇪🇸 +34</option>
-                  <option value="+33">🇫🇷 +33</option>
-                  <option value="+1">🇺🇸 +1</option>
+              <div class="tel">
+                <select id="q-prefix" aria-label="Código de país">
+                  <option value="+56" selected>🇨🇱 +56</option><option value="+54">🇦🇷 +54</option><option value="+51">🇵🇪 +51</option><option value="+57">🇨🇴 +57</option><option value="+52">🇲🇽 +52</option><option value="+55">🇧🇷 +55</option><option value="+598">🇺🇾 +598</option><option value="+595">🇵🇾 +595</option><option value="+591">🇧🇴 +591</option><option value="+593">🇪🇨 +593</option><option value="+34">🇪🇸 +34</option><option value="+33">🇫🇷 +33</option><option value="+1">🇺🇸 +1</option>
                 </select>
-                <input type="tel" inputmode="tel" id="q-tel" name="phone" autocomplete="tel-national" placeholder="9 1234 5678" aria-describedby="telHint telError">
+                <input type="tel" inputmode="tel" id="q-tel" name="phone" autocomplete="tel-national" placeholder="9 1234 5678">
               </div>
-              <div class="field-hint" id="telHint">Te enviamos tu estimación por aquí.</div>
-              <span class="err" id="telError">Para Chile ingresa 9 dígitos comenzando en 9.</span>
+              <div class="hint">Solo para conversar sobre tu estimación.</div>
+              <span class="err">Revisa el número y el código de país. Para Chile, 9 dígitos comenzando en 9.</span>
             </div>
-
             <div class="field" id="f-email">
-              <label for="q-email">Email <span class="label-opt">(opcional)</span></label>
+              <label for="q-email">Email <span class="opc">(opcional)</span></label>
               <input type="email" id="q-email" placeholder="tu@email.com" autocomplete="email">
-              <div class="field-hint">Te enviamos una copia y la guía técnica.</div>
-              <span class="err">Revisa el formato del email</span>
+              <span class="err">Revisa el formato del email.</span>
             </div>
-
-            <button class="btn btn-primary" id="btnVerEstimacion">Ver mi estimación →</button>
-            <p class="q-final-note">Al continuar, aceptas que AQUADEFENSA te contacte por WhatsApp sobre tu estimación. Puedes pedir que no te escribamos cuando quieras. No vendemos ni cedemos tus datos a terceros.</p>
+            <button class="btn btn-primary" id="btnVerEstimacion">Ver mi precio →</button>
+            <p class="legal">Al continuar aceptas que AQUADEFENSA te contacte por WhatsApp sobre tu estimación. Puedes pedir que no te escribamos cuando quieras. No vendemos ni cedemos tus datos.</p>
           </div>
         </div>
 
-        <!-- VISTA 2 — CALCULANDO -->
-        <div class="q-view calc-view" data-view="calc">
-          <div class="gauge">
-            <svg viewBox="0 0 100 100">
-              <circle class="track" cx="50" cy="50" r="44"></circle>
-              <circle class="fill" id="gaugeFill" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"></circle>
-            </svg>
-          </div>
-          <h3 id="calcTitle" style="font-size:17px;">Calculando tu estimación…</h3>
+        <!-- VISTA 2 · CALCULANDO -->
+        <div class="aq-view aq-calc" data-view="calc">
+          <svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="44"/><circle class="f" id="gaugeFill" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+          <h3 id="calcTitle">Dimensionando tu sistema…</h3>
+          <p id="calcSub" role="status" aria-live="polite"></p>
         </div>
 
-        <!-- VISTA 3 — RESULTADOS -->
-        <div class="q-view" data-view="resultado">
-          <div class="result-head">
-            <div class="eyebrow">Tu estimación está lista</div>
-            <h2 id="resultTitle">Alternativas para tu propiedad</h2>
-          </div>
-          <div id="resultsBody"></div>
-        </div>
+        <!-- VISTA 3 · RESULTADO -->
+        <div class="aq-view" data-view="resultado"><div id="resultsBody"></div></div>
 
       </div>
     </div>
   </div>
 </section>
 
+<div class="aq-bar" id="aqBar"><div class="in">
+  <div class="tot"><small id="barLabel"></small><b id="barTotal"></b></div>
+  <a class="btn btn-primary" id="barCta" target="_blank" rel="noopener">Quiero avanzar por WhatsApp</a>
+</div></div>
+
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="logo">
-      <svg class="logo-mark" viewBox="0 0 48 48"><use href="#logo-mark-symbol"/></svg>
-      <span class="logo-text">AQUA<span class="tail">DEFENSA</span></span>
-    </div>
-    <div class="footer-copy">© 2026 AQUADEFENSA — Ingeniería contra incendios forestales · Chile</div>
+<footer class="aq-foot">
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 48 48"><use href="#logo-mark-symbol"/></svg>
+    <span class="logo-text">AQUA<span class="tail">DEFENSA</span></span>
   </div>
+  <small>© 2026 AQUADEFENSA — Ingeniería contra incendios forestales · Chile</small>
 </footer>
 
 <script src="main.js"></script>
-<script src="cotizador-experiencia.js"></script>
 <script>
 /* =====================================================================
-   CONFIG — fuente de verdad del cotizador.
-   Los precios netos se generan desde la fórmula vigente para conservar
-   exactamente los valores actuales; no se inventan nuevos precios.
+   CONFIG — lo único que hay que tocar para cambiar precios y reglas.
+   Versión con precio estándar del sistema de techo (IVA incluido).
+   Lo que sigue es la nota de la versión anterior, que calculaba por tramos:
+   Origen: Asistente de diseño v10.4 (catálogo r1, margen 22 %, motobomba
+   EGHP20, 2 maestros × 3 días, traslado y viáticos incluidos), vivienda
+   rectangular 1,5:1 con alero de 0,8 m. Redondeados hacia arriba a $10.000.
+   El flete del estanque ($180.000 costo) se cobra dentro del estanque,
+   no del sistema base: los totales CON estanque son los del diseñador.
    ===================================================================== */
-const PRICE_RULES = {
-  baseFija:3350000,
-  basePorM2:4500,
-  estanquePorM2:5500,
-  autonomia:1900000,
-  m2Minimo:100,
-  m2Maximo:300,
-  iva:0.19,
-  redondeo:100000,
-  rebajaFinal:800000
-};
-
-function roundUpCommercial(value){
-  return Math.ceil(value / PRICE_RULES.redondeo) * PRICE_RULES.redondeo;
-}
-
-function netPriceRow(area){
-  const a = Math.min(Math.max(area, PRICE_RULES.m2Minimo), PRICE_RULES.m2Maximo);
-  function net(piscina, distancia){
-    const reserva = piscina ? 0 : PRICE_RULES.estanquePorM2 * a;
-    const base = PRICE_RULES.baseFija + PRICE_RULES.basePorM2 * a + (distancia ? PRICE_RULES.autonomia : 0);
-    const bruto = roundUpCommercial(roundUpCommercial(base + reserva) * (1 + PRICE_RULES.iva)) - PRICE_RULES.rebajaFinal;
-    return Math.round(bruto / (1 + PRICE_RULES.iva));
-  }
-  return {
-    asistida_piscina: net(true,false),
-    asistida_estanque: net(false,false),
-    distancia_piscina: net(true,true),
-    distancia_estanque: net(false,true)
-  };
-}
-
-const PRECIOS_NETOS = {};
-for(let m2=PRICE_RULES.m2Minimo; m2<=PRICE_RULES.m2Maximo; m2++){
-  PRECIOS_NETOS[m2] = netPriceRow(m2);
-}
-
 const CONFIG = {
   WHATSAPP: "56988154096",
-  UMBRAL_DISENO_A_MEDIDA_M2: 300,
-  PRECIOS_NETOS,
-  pricing: PRICE_RULES,
-  hubspot: {
-    portalId: "51195038",
-    formId: "60aa1d36-6ccd-4722-a5c2-39f99c790aad",
-    trackingScript: true
-  }
+  ZONA_DIRECTA: ["Biobío"],
+  // Sistema de techo (solo aspersores de techo + motobomba). Precios estándar
+  // CON IVA e instalación incluidos. "antes" es el precio normal; "ahora" es
+  // el precio de promoción, que se muestra solo hasta PROMO.hasta.
+  // Aspersores de muro, de terraza, y estanque NO están
+  // incluidos: se cotizan aparte en la evaluación técnica.
+  SISTEMA_TECHO: [
+    { hasta: 250,      aspersores: 3, antes: 2500000, ahora: 1980000 },
+    { hasta: 400,      aspersores: 4, antes: 3000000, ahora: 2480000 }
+  ],
+  // Sobre este tamaño se muestra el precio de 4 aspersores como referencia ("desde"), con aviso de cotización a medida.
+  COTIZAR_A_MEDIDA_SOBRE_M2: 400,
+  PROMO: { hasta: "2027-01-01T00:00:00-03:00", texto: "Promoción hasta el 31 de diciembre" },
+  CONDICIONES: {
+    pago: "50% al aceptar y 50% contra entrega y prueba de funcionamiento",
+    garantia: "12 meses por defectos de instalación"
+  },
+  SISTEMA_3D: "sistema-3d.html",     // animación; se carga solo si la abren
+  hubspot: { portalId: "51195038", formId: "60aa1d36-6ccd-4722-a5c2-39f99c790aad", trackingScript: true }
 };
-// Alias para compatibilidad con utilidades existentes.
 const AQD_CONFIG = CONFIG;
+const IVA = 1.19;
 
-/* Validación informativa de tramos históricos. No corrige precios. */
-(function validateReferenceTramos(){
-  const tramos=[100,125,150,175,200,210,225,250,275,300];
-  const cols=['asistida_piscina','asistida_estanque','distancia_piscina','distancia_estanque'];
-  for(const col of cols){
-    for(let i=1;i<tramos.length;i++){
-      const prev=CONFIG.PRECIOS_NETOS[tramos[i-1]][col];
-      const curr=CONFIG.PRECIOS_NETOS[tramos[i]][col];
-      if(prev===curr) console.warn('[AQD] Precio repetido entre tramos',tramos[i-1],tramos[i],col,curr);
-    }
-  }
-})();
-
+/* Campos que hoy existen en el formulario de HubSpot. La API descarta en
+   silencio los que no estén definidos en el formulario, por eso el detalle
+   completo viaja además en pageName.
+   El campo aqd_estimacion_manual conserva el precio NETO histórico; el precio público con IVA viaja en pageName. No se ofrece sistema autónomo en este cotizador. */
 const HS_FIELD_MAP = {
   firstname: l => l.nombre,
-  phone:     l => l.telefono,
+  phone: l => l.telefono,
   aqd_email_contacto: l => l.email,
   email: l => l.email,
   codigo_de_referencia: l => l.codigoReferencia,
   aqd_m2_construidos: l => l.m2,
   aqd_comuna: l => l.comuna,
   aqd_region: l => l.region,
-  aqd_piscina: l => (l.piscina ? "Sí" : "No"),
-  aqd_estimacion_manual:   l => l.estimacionManual || "",
-  aqd_estimacion_autonoma: l => l.estimacionAutonoma || ""
+  aqd_piscina: l => (l.agua === 'piscina' ? "Sí" : "No"),
+  aqd_estimacion_manual: l => l.estTecho || "",
+  aqd_estimacion_autonoma: l => l.estFull || ""
 };
 
 /* Catálogo territorial: Biblioteca del Congreso Nacional, SIIT Mapoteca, 346 comunas. */
@@ -1341,474 +1095,404 @@ Object.entries(REGIONES).forEach(([region, comunas])=>{
   comunas.forEach(c=>{ if(!COMUNA_REGION[c]) COMUNA_REGION[c] = region; });
 });
 
-
-const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const SHIELD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const DROP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>`;
-const ENGINEERING_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M7 16l3-8 3 5 4-9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="16" r="1.5"/><circle cx="10" cy="8" r="1.5"/><circle cx="13" cy="13" r="1.5"/><circle cx="17" cy="4" r="1.5"/></svg>`;
-const POWER_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 5 13h6l-1 9 9-13h-6V2Z" stroke-linejoin="round"/></svg>`;
-const TEST_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5z"/><path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const WA_ICON = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.68 13.7L3 21l4.42-1.27A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.7 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.8c-.2.2-.1.4 0 .6.7 1.3 1.7 2.3 3 3 .2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.5 0 .5-.3 1.4-.8 1.9-.5.5-1.4.8-2.2.6-1.3-.3-3.3-1-5.2-2.7-1.5-1.4-2.5-3-2.8-4.3-.2-.9.1-1.8.6-2.6Z" fill="currentColor"/></svg>`;
-const PLUS_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
-const SPRINKLER_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v-6M8 19h8M9 13h6"/><path d="M5 10c1.5-2 3.2-3 5-3M19 10c-1.5-2-3.2-3-5-3M3 7c2-2.6 4.4-4 7-4M21 7c-2-2.6-4.4-4-7-4"/></svg>`;
-const FIRE_SHIELD_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="M12 8c1.6 1.6 2.4 2.8 2.4 4.1A2.4 2.4 0 1 1 9.6 12c0-1.1.7-2.2 2.4-4Z"/></svg>`;
-const HOSE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="2.5"/><path d="M16 12h3v5h2M19 17v3"/></svg>`;
-
-
-const lead = {
-  m2:null, comuna:"", region:"", piscina:null,
-  nombre:"", telefono:"", email:"",
-  codigoReferencia:"",
-  estimacionManual:null, estimacionAutonoma:null
+const AGUA_TXT = { piscina:'con piscina', estanque:'con estanque propio', ninguna:'sin reserva de agua', nose:'reserva por definir' };
+const IC = {
+  wa:`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.68 13.7L3 21l4.42-1.27A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.7 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.8c-.2.2-.1.4 0 .6.7 1.3 1.7 2.3 3 3 .2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.5 0 .5-.3 1.4-.8 1.9-.5.5-1.4.8-2.2.6-1.3-.3-3.3-1-5.2-2.7-1.5-1.4-2.5-3-2.8-4.3-.2-.9.1-1.8.6-2.600Z" fill="currentColor"/></svg>`,
+  drop:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>`,
+  pin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.500"/></svg>`,
+  ok:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.600-3 8.400-7 10-4-1.600-7-5.400-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 
-function nextReferenceCode(){
-  const key='aqd_reference_codes';
-  let used=[];
-  try{used=JSON.parse(sessionStorage.getItem(key)||'[]');}catch(_){used=[];}
-  if(!Array.isArray(used)) used=[];
-  if(used.length>=9000) throw new Error('No quedan códigos de referencia en esta sesión');
-  let code;
-  do{code='AQD-'+String(crypto.getRandomValues(new Uint32Array(1))[0]%9000+1000);}while(used.includes(code));
-  used.push(code);
-  sessionStorage.setItem(key,JSON.stringify(used));
-  return code;
-}
+const lead = { m2:null, comuna:"", region:"", agua:null, nombre:"", telefono:"", email:"", codigoReferencia:"", estTecho:null, estFull:null };
+const sel  = { estanque:false, extras:false, remota:false };
 
-/* ---------- analytics ---------- */
+/* ---------- utilidades ---------- */
+const $id = id => document.getElementById(id);
+function clp(n){ return "$" + Math.round(n).toLocaleString('es-CL'); }
+function num(n){ return Number(n).toLocaleString('es-CL',{maximumFractionDigits:3}); }
+function esc(v){ return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function waLink(msg, number = CONFIG.WHATSAPP){ return `https://wa.me/${number}?text=${encodeURIComponent(msg)}`; }
 function track(evt, data){
-  if(window.aqdTrack) window.aqdTrack(evt, data || {});
-  else {
-    (window.dataLayer = window.dataLayer || []).push(Object.assign({event:evt},data||{}));
-    if(window.console) console.log('[AQD]',evt,data||'');
-  }
+  if (window.aqdTrack) window.aqdTrack(evt, data || {});
+  else { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: evt }, data || {})); }
 }
 track('cotizador_view');
 
-/* ---------- tracking HubSpot ---------- */
+function nextReferenceCode(){
+  const key = 'aqd_reference_codes'; let used = [];
+  try { used = JSON.parse(sessionStorage.getItem(key) || '[]'); } catch(_) { used = []; }
+  if (!Array.isArray(used)) used = [];
+  let code;
+  do { code = 'AQD-' + String(crypto.getRandomValues(new Uint32Array(1))[0] % 9000 + 1000); } while (used.includes(code) && used.length < 9000);
+  used.push(code);
+  try { sessionStorage.setItem(key, JSON.stringify(used)); } catch(_) {}
+  return code;
+}
+
+function normalizePhone(local, prefix){
+  const raw = String(local || '').trim();
+  const pre = String(prefix || '+56').replace(/\D/g, '');
+  if (!/^[\d\s().+-]+$/.test(raw)) return '';
+  let digits = raw.replace(/\D/g, '');
+  if (pre === '56') {
+    if (digits.startsWith('56') && digits.length === 11) digits = digits.slice(2);
+    if (!/^9\d{8}$/.test(digits)) return '';
+    return '+56' + digits;
+  }
+  if (digits.startsWith(pre) && digits.length > pre.length + 6) digits = digits.slice(pre.length);
+  if (!/^\d{7,14}$/.test(digits)) return '';
+  const full = pre + digits;
+  return /^[1-9]\d{7,14}$/.test(full) ? '+' + full : '';
+}
+
+/* ---------- cálculo ---------- */
+const m2Txt = () => lead.m2 ? `${num(lead.m2)} m²` : 'm² por confirmar';
+const comunaTxt = () => lead.comuna || 'comuna por confirmar';
+function promoVigente(){ return Date.now() < new Date(CONFIG.PROMO.hasta).getTime(); }
+function calcEstimate(){
+  if (!lead.agua) lead.agua = 'nose';
+  const sinM2 = lead.m2 === null;
+  const aMedida = (lead.m2 || 0) > CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2;
+  const tramos = CONFIG.SISTEMA_TECHO;
+  const s = aMedida ? tramos[tramos.length - 1] : tramos.find(t => (lead.m2 || 0) <= t.hasta);
+  const promo = promoVigente();
+  return { estado:'OK', aMedida, sinM2, desde:aMedida || sinM2, extranjero:lead.region==='Extranjero', aspersores:s.aspersores, antes:s.antes, precio: promo ? s.ahora : s.antes, promo };
+}
+const fueraDeZona = () => !!lead.region && !CONFIG.ZONA_DIRECTA.includes(lead.region);
+
+/* ---------- HubSpot ---------- */
 (function loadHubSpotTracking(){
-  const {portalId,trackingScript}=CONFIG.hubspot;
-  if(!trackingScript||!portalId||document.getElementById('hs-script-loader')) return;
-  const sc=document.createElement('script');
-  sc.type='text/javascript'; sc.id='hs-script-loader'; sc.async=true; sc.defer=true;
-  sc.src=`//js.hs-scripts.com/${portalId}.js`;
+  const { portalId, trackingScript } = CONFIG.hubspot;
+  if (!trackingScript || !portalId || $id('hs-script-loader')) return;
+  const sc = document.createElement('script');
+  sc.type = 'text/javascript'; sc.id = 'hs-script-loader'; sc.async = true; sc.defer = true;
+  sc.src = `//js.hs-scripts.com/${portalId}.js`;
   document.head.appendChild(sc);
 })();
-
-function submitLead(l){
-  track('cotizador_lead',{m2:l.m2,comuna:l.comuna,region:l.region,piscina:l.piscina,tiene_email:!!l.email});
-  const {portalId,formId}=CONFIG.hubspot;
-  if(!portalId||!formId) return;
-  const hutkMatch=document.cookie.match(/hubspotutk=([^;]+)/);
-  const fields=Object.entries(HS_FIELD_MAP)
-    .map(([name,getter])=>({name,value:getter(l)}))
-    .filter(f=>f.value!==""&&f.value!==null&&f.value!==undefined)
-    .map(f=>({objectTypeId:'0-1',name:f.name,value:String(f.value)}));
-  const refArea=Math.min(Math.max(l.m2,PRICE_RULES.m2Minimo),CONFIG.UMBRAL_DISENO_A_MEDIDA_M2);
-  const payload={
-    fields,
-    context:{
-      pageUri:window.location.href,
-      pageName:`${document.title} | Techo: ${l.m2} m² | Piscina: ${l.piscina?'sí':'no'} | Superficie de referencia: ${refArea} m² | Montos netos referenciales`,
-      ...(hutkMatch?{hutk:hutkMatch[1]}:{})
+async function submitLead(l, est){
+  track('cotizador_lead', { m2:l.m2, comuna:l.comuna, region:l.region, agua:l.agua, tiene_email:!!l.email });
+  const { portalId, formId } = CONFIG.hubspot;
+  if (!portalId || !formId) return false;
+  const hutk = document.cookie.match(/hubspotutk=([^;]+)/);
+  const fields = Object.entries(HS_FIELD_MAP)
+    .map(([name, get]) => ({ name, value: get(l) }))
+    .filter(f => f.value !== "" && f.value !== null && f.value !== undefined)
+    .map(f => ({ objectTypeId:'0-1', name:f.name, value:String(f.value) }));
+  const payload = { fields, context: {
+    pageUri: window.location.origin + window.location.pathname + window.location.search,
+    pageName: `${document.title} | Techo: ${l.m2===null?'por confirmar':l.m2+' m²'} | Agua: ${AGUA_TXT[l.agua]} | ${est.extranjero?'REFERENCIA CHILE, NO APLICA INSTALACIÓN | ':''}${est.aMedida?'COTIZAR A MEDIDA | ':est.sinM2?'SUPERFICIE POR CONFIRMAR | ':''}Sistema techo ${est.aspersores} aspersores | ${est.desde?'Desde ':''}Precio IVA incl.: ${est.precio}${est.promo?' (promo, antes '+est.antes+')':''}${fueraDeZona()?' | FUERA DE ZONA DIRECTA':''}`,
+    ...(hutk ? { hutk: hutk[1] } : {}) } };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 9000);
+  try {
+    const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`, {
+      method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(payload), signal:controller.signal
+    });
+    if (!r.ok) {
+      const detail = await r.json().catch(() => ({}));
+      console.error('[AQD] HubSpot rechazó el envío', r.status, detail.errors?.map(e=>e.errorType) || []);
+      track('cotizador_lead_hubspot_error', { status:r.status });
+      return false;
     }
-  };
-  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
-  }).then(resp=>{if(!resp.ok)return resp.json().then(e=>Promise.reject(e));track('cotizador_lead_hubspot_ok');})
-    .catch(err=>console.error('[AQD] Error al enviar el lead a HubSpot:',err));
+    track('cotizador_lead_hubspot_ok'); return true;
+  } catch(err) {
+    console.error('[AQD] Error al enviar el lead a HubSpot:', err.name || 'Error');
+    track('cotizador_lead_hubspot_error', { status:'network' });
+    return false;
+  } finally { clearTimeout(timeout); }
 }
 
-/* ---------- helpers ---------- */
-function clp(n){return "$"+Math.round(n).toLocaleString('es-CL');}
-function waLink(msg,number=CONFIG.WHATSAPP){return `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;}
-function shareWaLink(msg){return `https://wa.me/?text=${encodeURIComponent(msg)}`;}
-
-function normalizePhone(local,prefix){
-  const raw=String(local||'').trim();
-  const pre=String(prefix||'+56').replace(/\D/g,'');
-  if(!/^[\d\s().+-]+$/.test(raw)) return '';
-  let digits=raw.replace(/\D/g,'');
-  if(pre==='56'){
-    if(digits.startsWith('56')&&digits.length===11) digits=digits.slice(2);
-    if(!/^9\d{8}$/.test(digits)) return '';
-    return '+56'+digits;
-  }
-  if(digits.startsWith(pre)&&digits.length>pre.length+6) digits=digits.slice(pre.length);
-  if(!/^\d{7,14}$/.test(digits)) return '';
-  const full=pre+digits;
-  return /^[1-9]\d{7,14}$/.test(full)?'+'+full:'';
-}
-
-/* No existe en el repositorio una regla técnica validada m²→aspersores/m³.
-   Dejamos la interfaz preparada y no inventamos resultados. */
-function calcSystemSizing(){
-  return {aspersores:null,reservaM3:null};
-}
-
-function calcEstimate(){
-  if(!Number.isSafeInteger(lead.m2)||lead.m2<=0||typeof lead.piscina!=='boolean') return {estado:'ENTRADA_INVALIDA'};
-  const area=Math.min(Math.max(lead.m2,PRICE_RULES.m2Minimo),CONFIG.UMBRAL_DISENO_A_MEDIDA_M2);
-  const row=CONFIG.PRECIOS_NETOS[area];
-  const piscina=lead.piscina===true;
-  return {
-    estado:'OK',
-    piscina,
-    area,
-    disenoMedida:lead.m2>CONFIG.UMBRAL_DISENO_A_MEDIDA_M2,
-    netoAsistida:piscina?row.asistida_piscina:row.asistida_estanque,
-    netoAutonoma:piscina?row.distancia_piscina:row.distancia_estanque,
-    referencia300:piscina?CONFIG.PRECIOS_NETOS[300].asistida_piscina:CONFIG.PRECIOS_NETOS[300].asistida_estanque
-  };
-}
-
-/* ---------- comunas ---------- */
-const COMUNAS=[...Object.keys(COMUNA_REGION).sort((a,b)=>a.localeCompare(b,'es')),'Estoy fuera de Chile'];
-function normalizeSearch(value){
-  return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-}
-
+/* ---------- formulario ---------- */
+const inM2=$id('q-m2'), inComuna=$id('q-comuna'), inNombre=$id('q-nombre'), inTel=$id('q-tel'), inPrefix=$id('q-prefix'), inEmail=$id('q-email');
+const progressBar=$id('progressBar'), step1=$id('formStep1'), step2=$id('formStep2'), bar=$id('aqBar');
+const COMUNAS = [...Object.keys(COMUNA_REGION).sort((a,b)=>a.localeCompare(b,'es')), 'Estoy fuera de Chile'];
+const norm = v => v.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const bad = id => $id(id).classList.add('bad'), good = id => $id(id).classList.remove('bad');
+function toBox(){ $id('quoteBox').scrollIntoView({ behavior:'smooth', block:'start' }); }
 function showView(name){
-  document.querySelectorAll('.q-view').forEach(v=>v.classList.toggle('active',v.dataset.view===name));
-  document.getElementById('quoteBox').scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.aq-view').forEach(v => v.classList.toggle('on', v.dataset.view === name));
+  const res = name === 'resultado';
+  bar.classList.toggle('on', res); document.body.classList.toggle('aq-has-bar', res);
+  toBox();
 }
-function clearError(id){document.getElementById(id).classList.remove('has-error');}
-function setError(id){document.getElementById(id).classList.add('has-error');}
-
-const inM2=document.getElementById('q-m2');
-const inComuna=document.getElementById('q-comuna');
-const inNombre=document.getElementById('q-nombre');
-const inTel=document.getElementById('q-tel');
-const inPrefix=document.getElementById('q-prefix');
-const inEmail=document.getElementById('q-email');
-const progressBar=document.getElementById('progressBar');
-const step1=document.getElementById('formStep1');
-const step2=document.getElementById('formStep2');
-
-function setStep(n){
-  step1.classList.toggle('active',n===1);
-  step2.classList.toggle('active',n===2);
-  progressBar.style.width=(n===1?'50%':'100%');
-}
+function setStep(n){ step1.classList.toggle('on', n===1); step2.classList.toggle('on', n===2); progressBar.style.width = n===1 ? '45%' : '80%'; }
 setStep(1);
 
-function syncChips(){
-  document.querySelectorAll('#m2Chips .chip-btn').forEach(c=>c.classList.toggle('selected',Number(c.dataset.m2)===lead.m2));
+function syncChips(){ document.querySelectorAll('#m2Chips .chip').forEach(c => c.classList.toggle('on', Number(c.dataset.m2) === lead.m2)); }
+function parseM2(v){
+  const raw=String(v).trim();
+  if (!raw) return null;
+  // Formato chileno: 1.000, 250,5; también acepta decimal con punto si no es separador de miles.
+  let normalized;
+  if (/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(raw)) normalized=raw.replace(/\./g,'').replace(',','.');
+  else if (/^\d+(?:[.,]\d+)?$/.test(raw)) normalized=raw.replace(',','.');
+  else return null;
+  const n=Number(normalized);
+  return Number.isFinite(n) && n>0 && n<=Number.MAX_SAFE_INTEGER ? n : null;
 }
+inM2.addEventListener('input', () => { lead.m2 = parseM2(inM2.value); syncChips(); good('f-m2'); });
+document.querySelectorAll('#m2Chips .chip').forEach(ch => ch.addEventListener('click', () => { lead.m2=Number(ch.dataset.m2); inM2.value=String(lead.m2); syncChips(); good('f-m2'); }));
 
-inM2.addEventListener('input',()=>{
-  lead.m2=/^\d+$/.test(inM2.value.trim())?Number(inM2.value.trim()):null;
-  syncChips();clearError('f-m2');
-});
-document.querySelectorAll('#m2Chips .chip-btn').forEach(chip=>{
-  chip.addEventListener('click',()=>{
-    lead.m2=Number(chip.dataset.m2);inM2.value=String(lead.m2);
-    syncChips();clearError('f-m2');
-  });
-});
-const comunaOptions=document.getElementById('comunasList');
-let activeComunaIndex=-1;
-function hideComunas(){
-  comunaOptions.classList.remove('visible');
-  inComuna.setAttribute('aria-expanded','false');
-  inComuna.removeAttribute('aria-activedescendant');
-  activeComunaIndex=-1;
-}
+const cList=$id('comunasList'); let cIdx=-1;
+function hideComunas(){ cList.classList.remove('on'); inComuna.setAttribute('aria-expanded','false'); inComuna.removeAttribute('aria-activedescendant'); cIdx=-1; }
 function syncComuna(){
-  const value=inComuna.value.trim();
-  const match=COMUNAS.find(c=>normalizeSearch(c)===normalizeSearch(value));
-  lead.comuna=match==='Estoy fuera de Chile'?'Fuera de Chile':(match||value);
-  lead.region=match==='Estoy fuera de Chile'?'Extranjero':(COMUNA_REGION[match]||'');
-  clearError('f-comuna');
+  const value=inComuna.value.trim(); const m=COMUNAS.find(c => norm(c)===norm(value));
+  lead.comuna = m==='Estoy fuera de Chile' ? 'Fuera de Chile' : (m || value);
+  lead.region = m==='Estoy fuera de Chile' ? 'Extranjero' : (COMUNA_REGION[m] || '');
+  good('f-comuna');
 }
-function selectComuna(value){
-  inComuna.value=value;
-  syncComuna();hideComunas();
-}
-function escapeHtml(value){
-  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function pickComuna(v){ inComuna.value=v; syncComuna(); hideComunas(); }
 function showComunas(){
-  const query=normalizeSearch(inComuna.value);
-  const matches=COMUNAS.filter(c=>normalizeSearch(c).includes(query));
-  comunaOptions.replaceChildren();
-  matches.forEach((comuna,index)=>{
-    const option=document.createElement('button');
-    option.type='button';option.className='comuna-option';option.id=`comuna-option-${index}`;
-    option.setAttribute('role','option');option.textContent=comuna;
-    option.addEventListener('mousedown',e=>e.preventDefault());
-    option.addEventListener('click',()=>selectComuna(comuna));
-    comunaOptions.appendChild(option);
-  });
-  comunaOptions.classList.toggle('visible',matches.length>0);
-  inComuna.setAttribute('aria-expanded',String(matches.length>0));
-  activeComunaIndex=-1;
+  const q=norm(inComuna.value); const ms=COMUNAS.filter(c => norm(c).includes(q)).slice(0,60);
+  cList.replaceChildren();
+  ms.forEach((c,i) => { const o=document.createElement('button'); o.type='button'; o.id='co-'+i; o.setAttribute('role','option'); o.textContent=c;
+    o.addEventListener('mousedown', e => e.preventDefault()); o.addEventListener('click', () => pickComuna(c)); cList.appendChild(o); });
+  cList.classList.toggle('on', ms.length>0); inComuna.setAttribute('aria-expanded', String(ms.length>0)); cIdx=-1;
 }
-inComuna.addEventListener('focus',showComunas);
-inComuna.addEventListener('input',()=>{
-  syncComuna();showComunas();
+inComuna.addEventListener('focus', showComunas);
+inComuna.addEventListener('input', () => { syncComuna(); showComunas(); });
+inComuna.addEventListener('keydown', e => {
+  const os=[...cList.children];
+  if (e.key==='Escape') { hideComunas(); return; }
+  if ((e.key==='ArrowDown'||e.key==='ArrowUp') && os.length) {
+    e.preventDefault(); cIdx=(cIdx+(e.key==='ArrowDown'?1:-1)+os.length)%os.length;
+    os.forEach((o,i)=>o.classList.toggle('act',i===cIdx)); inComuna.setAttribute('aria-activedescendant',os[cIdx].id); os[cIdx].scrollIntoView({block:'nearest'});
+  } else if (e.key==='Enter' && cIdx>=0) { e.preventDefault(); pickComuna(os[cIdx].textContent); }
 });
-inComuna.addEventListener('keydown',e=>{
-  const options=[...comunaOptions.children];
-  if(e.key==='Escape'){hideComunas();return;}
-  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&options.length){
-    e.preventDefault();
-    activeComunaIndex=(activeComunaIndex+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;
-    options.forEach((o,i)=>o.classList.toggle('active',i===activeComunaIndex));
-    inComuna.setAttribute('aria-activedescendant',options[activeComunaIndex].id);
-    options[activeComunaIndex].scrollIntoView({block:'nearest'});
-  }else if(e.key==='Enter'&&activeComunaIndex>=0){
-    e.preventDefault();selectComuna(options[activeComunaIndex].textContent);
-  }
-});
-inComuna.addEventListener('change',syncComuna);
-inComuna.addEventListener('blur',()=>{syncComuna();setTimeout(hideComunas,150);});
-document.querySelectorAll('[data-group="piscina"] .option-card').forEach(card=>{
-  card.addEventListener('click',()=>{
-    document.querySelectorAll('[data-group="piscina"] .option-card').forEach(c=>c.classList.remove('selected'));
-    card.classList.add('selected');lead.piscina=card.dataset.value==='si';clearError('f-piscina');
-  });
-});
-inNombre.addEventListener('input',()=>{lead.nombre=inNombre.value.trim();clearError('f-nombre');});
-function syncPhone(){lead.telefono=normalizePhone(inTel.value,inPrefix.value);clearError('f-tel');}
-inTel.addEventListener('input',syncPhone);
-inPrefix.addEventListener('change',syncPhone);
-inEmail.addEventListener('input',()=>{lead.email=inEmail.value.trim();clearError('f-email');});
+inComuna.addEventListener('blur', () => { syncComuna(); setTimeout(hideComunas,150); });
 
-function validateStep1(){
-  syncComuna();
-  let first=null;
-  const check=(cond,id)=>{if(!cond){setError(id);if(!first)first=id;}};
-  check(Number.isSafeInteger(lead.m2)&&lead.m2>0,'f-m2');
-  check(!!lead.comuna,'f-comuna');
-  check(lead.piscina!==null,'f-piscina');
-  if(first){document.getElementById(first).scrollIntoView({behavior:'smooth',block:'center'});return false;}
+document.querySelectorAll('[data-group="agua"] .opt').forEach(card => card.addEventListener('click', () => {
+  document.querySelectorAll('[data-group="agua"] .opt').forEach(c => c.classList.remove('on'));
+  card.classList.add('on'); lead.agua=card.dataset.value; good('f-agua');
+}));
+inNombre.addEventListener('input', () => { lead.nombre=inNombre.value.trim(); good('f-nombre'); });
+function syncPhone(){ lead.telefono=normalizePhone(inTel.value,inPrefix.value); good('f-tel'); $id('f-tel').classList.toggle('ok', !!lead.telefono); }
+inTel.addEventListener('input', syncPhone); inPrefix.addEventListener('change', syncPhone);
+inEmail.addEventListener('input', () => { lead.email=inEmail.value.trim(); good('f-email'); });
+
+function validate(checks){
+  let first=null; checks.forEach(([ok,id]) => { if(!ok){ bad(id); if(!first) first=id; } });
+  if (first) { $id(first).scrollIntoView({ behavior:'smooth', block:'center' }); return false; }
   return true;
 }
-
-function renderPartialResult(){
-  const box=document.getElementById('partialResult');
-  if(lead.m2>CONFIG.UMBRAL_DISENO_A_MEDIDA_M2){
-    box.innerHTML=`<strong>✓ Tu propiedad califica para un sistema AQUADEFENSA diseñado a medida.</strong><p>Un paso más para recibir tu estimación.</p>`;
+function validateStep1(){
+  // Una superficie vacía es válida como referencia; una entrada inválida no se convierte silenciosamente.
+  syncComuna(); lead.m2 = parseM2(inM2.value);
+  if (!lead.agua) lead.agua = 'nose';
+  ['f-m2','f-comuna','f-agua'].forEach(good);
+  return validate([[!inM2.value.trim() || lead.m2!==null,'f-m2']]);
+}
+function renderPartial(){
+  const box=$id('partialResult'); const est=calcEstimate();
+  if (est.aMedida) {
+    box.innerHTML = `<strong>Tu casa de ${num(lead.m2)} m²${lead.comuna ? ` en ${esc(lead.comuna)}` : ''} supera los ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m²: se cotiza a medida.</strong>
+      <ul><li><span>Como referencia, el sistema de techo con ${est.aspersores} aspersores parte desde <b>${clp(est.precio)}</b>.</span></li>
+      <li><span>En el siguiente paso ves qué incluye. Igual puedes seguir y conversar con Felipe.</span></li></ul>`;
     return;
   }
-  const sizing=calcSystemSizing();
-  const technical=(sizing.aspersores&&sizing.reservaM3)
-    ? `~${sizing.aspersores} aspersores de techo y muros · ~${sizing.reservaM3} m³ de reserva${lead.piscina?' (piscina)':''} · Energía independiente de la red eléctrica`
-    : 'Energía independiente de la red eléctrica';
-  box.innerHTML=`<strong>✓ Tu propiedad califica para un sistema AQUADEFENSA.</strong><p>Para tus ${lead.m2.toLocaleString('es-CL')} m² en ${escapeHtml(lead.comuna)} calculamos:</p><p>${technical}</p><p class="partial-final">Un paso más para ver tu inversión estimada.</p>`;
+  if (est.sinM2) {
+    box.innerHTML = '<strong>Superficie por confirmar</strong><ul><li><span>Te mostramos como referencia el sistema base de 3 aspersores con motobomba. Confirmaremos la cantidad según tu techo.</span></li></ul>';
+    return;
+  }
+  const raro = lead.m2 < 60;
+  box.innerHTML = `<strong>${lead.m2 ? `Tu casa de ${num(lead.m2)} m²` : 'Tu casa'}${lead.comuna ? ` en ${esc(lead.comuna)}` : ''} lleva un sistema de techo con ${est.aspersores} aspersores.</strong>
+    <ul>${raro ? `<li><span>${lead.m2 ? `¿Son ${num(lead.m2)} m²? Puedes editarlo o seguir;` : 'No anotaste los m²;'} igual lo confirmamos en la visita.</span></li>` : ''}
+    <li><span>Motobomba a gasolina: <b>funciona sin luz</b>.</span></li>
+    <li><span>En el siguiente paso ves qué incluye y su precio.</span></li></ul>`;
 }
-
-document.getElementById('btnContinuar').addEventListener('click',()=>{
-  if(!validateStep1()) return;
-  renderPartialResult();setStep(2);track('cotizador_paso1_ok',{m2:lead.m2,comuna:lead.comuna,piscina:lead.piscina});
-  document.getElementById('quoteBox').scrollIntoView({behavior:'smooth',block:'start'});
+$id('btnContinuar').addEventListener('click', () => {
+  if (!validateStep1()) return;
+  renderPartial(); setStep(2); track('cotizador_paso1_ok', { m2:lead.m2, comuna:lead.comuna, agua:lead.agua }); toBox();
 });
-document.getElementById('btnEditarDatos').addEventListener('click',()=>{setStep(1);});
+$id('btnEditarDatos').addEventListener('click', () => setStep(1));
+$id('empresaCtaTop')?.addEventListener('click', () => track('cta_empresa_click', { ubicacion:'inicio' }));
 
 function syncFormFromLead(){
-  inM2.value=lead.m2?String(lead.m2):'';
-  inComuna.value=lead.region==='Extranjero'?'Estoy fuera de Chile':lead.comuna||'';
-  inNombre.value=lead.nombre||'';
-  inEmail.value=lead.email||'';
-  if(lead.telefono){
-    const digits=lead.telefono.replace(/\D/g,'');
-    const option=[...inPrefix.options].find(o=>digits.startsWith(o.value.replace(/\D/g,'')));
-    if(option){
-      inPrefix.value=option.value;
-      const pd=option.value.replace(/\D/g,'');
-      inTel.value=digits.slice(pd.length);
-    }
+  inM2.value = lead.m2 ? String(lead.m2).replace('.',',') : '';
+  inComuna.value = lead.region==='Extranjero' ? 'Estoy fuera de Chile' : (lead.comuna || '');
+  inNombre.value = lead.nombre || ''; inEmail.value = lead.email || '';
+  if (lead.telefono) {
+    const d=lead.telefono.replace(/\D/g,''); const o=[...inPrefix.options].find(o => d.startsWith(o.value.replace(/\D/g,'')));
+    if (o) { inPrefix.value=o.value; inTel.value=d.slice(o.value.replace(/\D/g,'').length); }
   }
-  document.querySelectorAll('[data-group="piscina"] .option-card').forEach(card=>{
-    card.classList.toggle('selected',lead.piscina!==null && (card.dataset.value==='si')===lead.piscina);
-  });
+  document.querySelectorAll('[data-group="agua"] .opt').forEach(c => c.classList.toggle('on', c.dataset.value===lead.agua));
   syncChips();
 }
 function returnToStep1(){
-  syncFormFromLead();
-  showView('form');setStep(1);
-  setTimeout(()=>document.getElementById('quoteBox').scrollIntoView({behavior:'smooth',block:'start'}),20);
-}
-window.returnToStep1=returnToStep1;
+  try { sessionStorage.removeItem(QKEY); history.replaceState(null,'',location.pathname+location.search); } catch(_) {}
+  syncFormFromLead(); showView('form'); setStep(1); }
 
-document.getElementById('empresaCtaTop').addEventListener('click',()=>track('cta_empresa_click',{ubicacion:'inicio'}));
-
-document.getElementById('btnVerEstimacion').addEventListener('click',()=>{
-  if(!validateStep1()){setStep(1);return;}
-  lead.nombre=inNombre.value.trim();
-  lead.email=inEmail.value.trim();
-  lead.telefono=normalizePhone(inTel.value,inPrefix.value);
-  let first=null;
-  const check=(cond,id)=>{if(!cond){setError(id);if(!first)first=id;}};
-  check(lead.nombre.length>=2,'f-nombre');
-  check(!!lead.telefono,'f-tel');
-  const emailOk=lead.email===""||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
-  check(emailOk,'f-email');
-  if(first){document.getElementById(first).scrollIntoView({behavior:'smooth',block:'center'});return;}
-
-  const est=calcEstimate();
-  lead.estimacionManual=est.estado==='OK'?est.netoAsistida:null;
-  lead.estimacionAutonoma=est.estado==='OK'?est.netoAutonoma:null;
-  lead.codigoReferencia=nextReferenceCode();
-  submitLead(lead);
-  track('cotizador_paso2_ok',{m2:lead.m2,comuna:lead.comuna});
-  showView('calc');
-  const fill=document.getElementById('gaugeFill');
-  requestAnimationFrame(()=>fill.setAttribute('stroke-dashoffset',0));
-  setTimeout(()=>{document.getElementById('calcTitle').textContent=`¡Listo, ${lead.nombre}!`;},700);
-  setTimeout(()=>buildResults(est),1150);
+let sending=false, crmSent=false, quoteCreatedAt=0;
+$id('btnVerEstimacion').addEventListener('click', async () => {
+  if (sending) return;
+  if (!validateStep1()) { setStep(1); return; }
+  lead.nombre=inNombre.value.trim(); lead.email=inEmail.value.trim(); lead.telefono=normalizePhone(inTel.value,inPrefix.value);
+  const emailOk = lead.email==="" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
+  if (!validate([[lead.nombre.length>=2,'f-nombre'],[!!lead.telefono,'f-tel'],[emailOk,'f-email']])) return;
+  const est=calcEstimate(); if (est.estado!=='OK') return;
+  lead.estTecho=Math.round(est.precio/IVA); lead.estFull=null; lead.codigoReferencia=nextReferenceCode();
+  sending=true; crmSent=false; quoteCreatedAt=Date.now(); $id('btnVerEstimacion').disabled=true;
+  sel.estanque=false; sel.extras=false; sel.remota=false;
+  track('cotizador_paso2_ok', { m2:lead.m2, comuna:lead.comuna });
+  showView('calc'); progressBar.style.width='92%';
+  const fill=$id('gaugeFill'), sub=$id('calcSub');
+  fill.setAttribute('stroke-dashoffset', 276.500); requestAnimationFrame(() => fill.setAttribute('stroke-dashoffset', 0));
+  $id('calcTitle').textContent='Preparando tu estimación…';
+  sub.textContent='Seleccionando el tramo y guardando tus datos…';
+  try {
+    const [ok]=await Promise.all([submitLead(lead,est),new Promise(resolve=>setTimeout(resolve,900))]);
+    crmSent=ok; buildResults(est);
+  } finally { sending=false; $id('btnVerEstimacion').disabled=false; }
 });
 
-function buildResults(est){
-  if(!est||est.estado!=='OK') return;
-  showView('resultado');
-  progressBar.style.width='100%';
-  track('cotizador_result_view',{diseno_medida:est.disenoMedida});
-  document.getElementById('waFloat').classList.add('visible');
-  document.getElementById('resultTitle').textContent=`${lead.nombre}, esta es la estimación para tu propiedad`;
-
-  const body=document.getElementById('resultsBody');
-  const fuente=lead.piscina?'Con piscina':'Con estanque de reserva';
-  const sizing=calcSystemSizing();
-  const sizingLine=(!est.disenoMedida&&sizing.aspersores&&sizing.reservaM3)
-    ? `<div class="result-sizing">~${sizing.aspersores} aspersores · ~${sizing.reservaM3} m³ de reserva</div>`:'';
-
-  const fuenteBanner=lead.piscina
-    ? `<div class="fuente-banner ok">${DROP}<div><b>Consideramos tu piscina como reserva de agua.</b> Confirmamos en la visita técnica que sea apta.</div></div>`
-    : `<div class="fuente-banner">${DROP}<div><b>Tu sistema incluye estanque de reserva.</b> El volumen y la ubicación se confirman en la visita técnica.</div></div>`;
-
-  const sourceItem=lead.piscina?'Adaptación de tu piscina como reserva':'Estanque de reserva';
-  const suffix=lead.piscina?'con piscina':'con estanque';
-  const msgDatos=`• ${lead.m2} m² de techo • ${lead.comuna} • ${suffix}`;
-  const msgAsistida=`Hola Felipe, soy ${lead.nombre}, hice mi estimación en aquadefensa.cl, te dejo los datos:\n${msgDatos}\nQuisiera revisar la opción de Activación asistida (${clp(est.netoAsistida)} + IVA). ¿Cuál es el siguiente paso?`;
-  const msgDistancia=`Hola Felipe, soy ${lead.nombre}, hice mi estimación en aquadefensa.cl, te dejo los datos:\n${msgDatos}\nQuisiera revisar la opción de Activación a distancia (${clp(est.netoAutonoma)} + IVA). ¿Cuál es el siguiente paso?`;
-  const msgMedida=`Hola Felipe, soy ${lead.nombre}. Hice mi estimación en aquadefensa.cl, te dejo los datos:\n${msgDatos}\nQuisiera una evaluación personalizada. ¿Cuál es el siguiente paso?`;
-
-  const plans=est.disenoMedida
-    ? `<div class="custom-project">
-         <h3>Tu propiedad requiere un diseño a medida.</h3>
-         <p>Sobre 300 m² calculamos cada proyecto de forma individual. Como referencia, los sistemas para viviendas de este tamaño parten desde:</p>
-         <div class="reference-price">${clp(est.referencia300)} <span>+ IVA</span></div>
-         <a class="btn btn-primary wa-action plan-wa-cta" target="_blank" rel="noopener" href="${waLink(msgMedida)}" onclick="track('cta_diseno_medida_click')"><span class="wa-icon-wrap"><span class="wa-icon">${WA_ICON}</span></span><span>REVISAR MI PROYECTO POR WHATSAPP</span></a>
-       </div>`
-    : `<div class="included-block">
-         <h3>Ambas alternativas incluyen</h3>
-         <ul class="plan-benefits">
-           <li>${CHECK}<span>Diseño hidráulico calculado para tu propiedad</span></li>
-           <li>${CHECK}<span>Equipo de impulsión de alta presión, independiente de la red eléctrica</span></li>
-           <li>${CHECK}<span>Red completa: tuberías, conexiones y aspersores de techo y muros</span></li>
-           <li>${CHECK}<span>${sourceItem}</span></li>
-           <li>${CHECK}<span>Instalación, pruebas y puesta en marcha</span></li>
-         </ul>
-       </div>
-       <div class="plan-grid">
-         <div class="plan-card">
-           <span class="situation-tag">Ideal si vives en la propiedad</span>
-           <div class="plan-name">Activación asistida · ${lead.piscina?'con piscina':'con estanque'}</div>
-           <div class="plan-desde">Llave en mano</div>
-           <div class="plan-price-row"><div class="plan-price">${clp(est.netoAsistida)}</div><span class="plus-iva">+ IVA</span></div>
-           <div class="prelim-note">Estimación preliminar</div>
-           <div class="plan-headline">Se activa en el lugar, en segundos.</div>
-           <div class="plan-desc">Enciendes la motobomba y el sistema cubre techo y muros.</div>
-           <ul class="plan-difference"><li><span class="tick">✓</span><span>Motobomba de alta presión con encendido en el lugar</span></li></ul>
-           <a class="btn btn-primary plan-cta wa-action plan-wa-cta" target="_blank" rel="noopener" href="${waLink(msgAsistida)}" onclick="track('cta_asistida_click')"><span class="wa-icon-wrap"><span class="wa-icon">${WA_ICON}</span></span><span>REVISAR MI PROYECTO POR WHATSAPP</span></a>
-         </div>
-         <div class="plan-card">
-           <span class="situation-tag">Ideal si pasas tiempo fuera</span>
-           <div class="plan-name">Activación a distancia · ${lead.piscina?'con piscina':'con estanque'}</div>
-           <div class="plan-desde">Llave en mano</div>
-           <div class="plan-price-row"><div class="plan-price">${clp(est.netoAutonoma)}</div><span class="plus-iva">+ IVA</span></div>
-           <div class="prelim-note">Estimación preliminar</div>
-           <div class="plan-headline">Lo activas desde tu celular, estés donde estés.</div>
-           
-           <ul class="plan-difference"><li><span class="tick">✓</span><span>Sistema completo de encendido a distancia: tablero de control, generador y bomba dedicados</span></li></ul>
-           <a class="btn btn-primary plan-cta wa-action plan-wa-cta" target="_blank" rel="noopener" href="${waLink(msgDistancia)}" onclick="track('cta_distancia_click')"><span class="wa-icon-wrap"><span class="wa-icon">${WA_ICON}</span></span><span>REVISAR MI PROYECTO POR WHATSAPP</span></a>
-         </div>
-       </div>`;
-
-  const shareMsg=est.disenoMedida
-    ? `Mira la evaluación de AQUADEFENSA para nuestra casa: ${lead.m2} m² de techo en ${lead.comuna}. Sistemas desde ${clp(est.referencia300)} + IVA. Calcula la tuya en aquadefensa.cl/cotizador`
-    : `Mira la estimación de AQUADEFENSA para nuestra casa: ${lead.m2} m² de techo en ${lead.comuna}. Activación asistida: ${clp(est.netoAsistida)} + IVA. Activación a distancia: ${clp(est.netoAutonoma)} + IVA. Puedes calcular la tuya en aquadefensa.cl/cotizador`;
-
-  body.innerHTML=`
-    <div class="result-summary"><span>${lead.m2.toLocaleString('es-CL')} m² de techo</span><span>·</span><span>${escapeHtml(lead.comuna)}</span><span>·</span><span>${fuente}</span><button type="button" class="edit-data" onclick="returnToStep1()">Editar datos</button></div>
-    ${sizingLine}
-    ${fuenteBanner}
-
-    <div id="result-explainer-slot"></div>
-
-    <div class="value-pillars">
-      <div class="value-pillar"><span class="pillar-icon">${ENGINEERING_ICON}</span><div class="pillar-copy"><strong>Ingeniería a medida</strong><span>Presión, caudal y cobertura calculados para tu propiedad.</span></div></div>
-      <div class="value-pillar"><span class="pillar-icon">${POWER_ICON}</span><div class="pillar-copy"><strong>Independiente de la red eléctrica</strong><span>Funciona aunque se corte la luz.</span></div></div>
-      <div class="value-pillar"><span class="pillar-icon">${TEST_ICON}</span><div class="pillar-copy"><strong>Instalado y probado</strong><span>Te lo entregamos funcionando, con prueba real.</span></div></div>
-    </div>
-
-    ${plans}
-
-    <section class="extra-protection">
-      <details>
-        <summary><span class="extra-summary-left"><span class="extra-summary-icon">${PLUS_ICON}</span><span>Opciones para ampliar la protección</span></span><span class="extra-chevron" aria-hidden="true">⌄</span></summary>
-        <div class="extra-list">
-          <div class="extra-item"><span class="extra-item-icon">${SPRINKLER_ICON}</span><div><strong>Aspersores perimetrales</strong><span>Mantienen húmeda la vegetación alrededor de la casa.</span></div></div>
-          <div class="extra-item"><span class="extra-item-icon">${FIRE_SHIELD_ICON}</span><div><strong>Retardante de fuego Clase A</strong><span>Una capa protectora adicional sobre las superficies.</span></div></div>
-          <div class="extra-item"><span class="extra-item-icon">${HOSE_ICON}</span><div><strong>Carrete de manguera contra incendios</strong><span>Para defender puntos específicos.</span></div></div>
-          <p class="extra-note">Se cotizan en la evaluación técnica según tu propiedad.</p>
-        </div>
-      </details>
-    </section>
-
-    <section class="next-section">
-      <span class="eyebrow">Siguiente paso</span>
-      <h3>¿Qué pasa después?</h3>
-      <div class="next-steps">
-        <div class="next-step"><span class="next-num">1</span><div class="next-copy"><strong>Conversamos por WhatsApp.</strong><span>Resolvemos tus dudas y coordinamos una llamada corta con Felipe.</span></div></div>
-        <div class="next-step"><span class="next-num">2</span><div class="next-copy"><strong>Visita técnica.</strong><span>Medimos distancias, desniveles, fuente de agua y señal (si eliges activación a distancia).</span></div></div>
-        <div class="next-step"><span class="next-num">3</span><div class="next-copy"><strong>Propuesta definitiva en 48 horas.</strong><span>Precio cerrado y plano del sistema.</span></div></div>
-        <div class="next-step"><span class="next-num">4</span><div class="next-copy"><strong>Instalación y prueba.</strong><span>Tu sistema queda funcionando y lo probamos contigo.</span></div></div>
-      </div>
-    </section>
-
-    <!-- VIDEO PILOTO -->
-    <section class="trust-section">
-      <span class="eyebrow">Confianza</span>
-      <h3>¿Por qué confiar en este sistema?</h3>
-      <div class="trust-grid">
-        <div class="trust-item"><span class="trust-big">188/188</span><p>viviendas con aspersores exteriores sobrevivieron intactas al incendio de Ham Lake.</p><small>USDA Forest Service</small></div>
-        <div class="trust-item"><span class="trust-big">EPANET</span><p>Diseño hidráulico verificado con el software estándar de la industria.</p></div>
-        <div class="trust-item"><span class="trust-big">+30 años</span><p>de experiencia de nuestro equipo constructor en instalación.</p></div>
-      </div>
-    </section>
-
-    <div class="share-block">
-      <p>¿Lo decides en <span>familia</span>?</p>
-      <a class="btn btn-ghost btn-whatsapp-outline wa-action" target="_blank" rel="noopener" href="${shareWaLink(shareMsg)}" onclick="track('compartir_click')"><span class="wa-icon">${WA_ICON}</span><span>Enviar esta estimación por WhatsApp →</span></a>
-    </div>
-
-    <section class="learn-more" aria-labelledby="learn-more-title">
-      <span class="eyebrow">Conoce Aquadefensa</span>
-      <h3 id="learn-more-title">¿Prefieres conocer mejor el <span>sistema</span>?</h3>
-      <p>Explora sus componentes, cómo se activa y cómo distribuye el agua en techo y muros.</p>
-      <a class="btn btn-ghost btn-orange-outline learn-more-cta" target="_blank" rel="noopener" href="/como-funciona?desde=cotizador" onclick="track('cotizador_como_funciona_click')"><span>Ver cómo funciona en detalle</span><span class="action-arrow" aria-hidden="true">→</span></a>
-    </section>
-
-    <div class="trust-line">${SHIELD}<span>Te responde Felipe, ingeniero a cargo — no un call center.</span></div>
-
-    <div class="disclaimer">Valores netos, más IVA. El valor final se confirma en la visita técnica y puede variar según distancias, desniveles, red hidráulica, fuente de agua y condiciones de instalación.</div>
-
-    <div class="industry-close">
-      <strong>¿Necesitas proteger una empresa o instalación industrial?</strong>
-      <a class="btn btn-ghost btn-orange-outline wa-action" target="_blank" rel="noopener"
-         href="https://wa.me/56988154096?text=Hola%20Felipe%2C%20quiero%20cotizar%20protecci%C3%B3n%20contra%20incendios%20para%20una%20empresa%20o%20instalaci%C3%B3n."
-         onclick="track('cta_empresa_click',{ubicacion:'cierre'})"><span class="wa-icon">${WA_ICON}</span><span>Hablar por WhatsApp</span></a>
-    </div>
-  `;
-
-  if(window.aqdMountExplainer) window.aqdMountExplainer();
-  if(window.aqdSaveQuote) window.aqdSaveQuote(lead);
+/* ---------- resultado ---------- */
+let EST=null;
+function mensajeWA(est){
+  const l=[`Hola Felipe, soy ${lead.nombre}. Me interesa esta cotización y quiero avanzar (ref. ${lead.codigoReferencia}):`,
+    `• ${lead.m2 ? num(lead.m2)+' m² de techo' : 'm² de techo por confirmar'}, ${comunaTxt()}${lead.region && lead.region!=='Extranjero' ? ' ('+lead.region+')' : ''}`,
+    `• Agua: ${AGUA_TXT[lead.agua]}`,
+    est.extranjero ? '• Estoy fuera de Chile y quiero consultar por asesoría de diseño.' : est.sinM2 ? `• Aún no conozco la superficie: vi la referencia desde ${clp(est.precio)} IVA incluido.` : est.aMedida ? `• Mi casa supera los ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m²: vi la referencia desde ${clp(est.precio)} IVA incluido y quiero una cotización a medida`
+      : `• Sistema de techo con ${est.aspersores} aspersores y motobomba: ${clp(est.precio)} IVA incluido${est.promo ? ' (promoción)' : ''}`];
+  return l.join('\n');
+}
+function mensajeCompartir(est){
+  if (est.aMedida) return `Mira esto: AQUADEFENSA instala sistemas de aspersores de techo contra incendios forestales, desde ${clp(est.precio)} IVA incluido. Para casas grandes como la nuestra se cotiza a medida. Puedes ver la tuya en aquadefensa.cl/cotizador`;
+  return `Mira la estimación de AQUADEFENSA para proteger nuestra casa de un incendio forestal (${m2Txt()}, ${comunaTxt()}): sistema de ${est.aspersores} aspersores de techo con motobomba, ${clp(est.precio)} IVA incluido, instalado y probado. Puedes ver la tuya en aquadefensa.cl/cotizador`;
 }
 
-if(window.aqdRestoreQuote) window.aqdRestoreQuote(lead,calcEstimate,buildResults);
+function buildResults(est){
+  if (!est || est.estado!=='OK') return;
+  EST=est; showView('resultado'); progressBar.style.width='100%';
+  track('cotizador_result_view', { aspersores:est.aspersores, promo:est.promo, fuera_zona:fueraDeZona() });
+  const body=$id('resultsBody');
+  const zona = lead.region==='Extranjero'
+    ? `<div class="aq-ban zona">${IC.pin}<div><b>Fuera de Chile trabajamos como asesoría de diseño.</b> Entregamos planos, dimensionamiento y especificaciones para que instales con un equipo local. Los valores de instalación de esta página no aplican.</div></div>`
+    : fueraDeZona()
+      ? `<div class="aq-ban zona">${IC.pin}<div><b>Instalamos directamente en la región del Biobío.</b> Para otras regiones conversemos por WhatsApp: el traslado puede cambiar el valor.</div></div>`
+      : '';
+  const aguaBan = {
+    piscina:`<b>Usamos tu piscina como reserva de agua.</b> En la visita confirmamos que sea apta; si lo es, no necesitas estanque.`,
+    estanque:`<b>Usamos tu estanque como reserva.</b> En la visita verificamos que su volumen alcance.`,
+    ninguna:`<b>Tu sistema necesita una reserva de agua.</b> El estanque se cotiza aparte, según el tamaño que necesites. Te lo explico por WhatsApp.`,
+    nose:`<b>La fuente de agua la definimos juntos.</b> Si necesitas estanque, se cotiza aparte.`
+  }[lead.agua];
+  const head = `<div class="aq-rhead"><div class="eyebrow">${est.desde || est.extranjero?'Estimación referencial':'Tu estimación está lista'}</div>
+      <h2>${esc(lead.nombre)}, así se defiende tu casa</h2>
+      <div class="aq-sum"><span>${lead.m2 ? num(lead.m2)+' m² de techo' : 'm² por confirmar'}</span><span>·</span><span>${esc(comunaTxt())}</span><span>·</span><span>${AGUA_TXT[lead.agua]}</span><button type="button" class="linkbtn" id="btnEdit2">Editar</button></div></div>${zona}`;
+
+  body.innerHTML = head + `
+    <div class="aq-ban">${IC.drop}<div>${aguaBan}</div></div>
+    <div class="aq-ban zona" id="crmNotice" role="status" ${crmSent?'hidden':''}>${IC.pin}<div><b>No pudimos confirmar el envío de tus datos.</b> Tu estimación sigue disponible. Puedes reintentar el registro o avanzar por WhatsApp. <button type="button" class="linkbtn" id="retryLead">Reintentar envío</button></div></div>
+
+    ${est.sinM2 ? `<div class="aq-custom aq-custom-top"><h3>Superficie por confirmar</h3><p>Te mostramos el sistema base de 3 aspersores como referencia. La cantidad y el precio definitivos dependen de los m² y la evaluación técnica.</p></div>` : ''}
+    ${est.aMedida ? `<div class="aq-custom aq-custom-top"><h3>Tu casa supera los ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m²</h3><p>Por su tamaño necesita una evaluación y una cotización aparte. Abajo ves el precio del sistema de ${est.aspersores} aspersores como referencia: tu proyecto parte desde ahí.</p></div>` : ''}
+    <div class="aq-h"><span class="eyebrow">Tu sistema</span><h3>Sistema de techo ${est.desde ? 'referencial con' : 'con'} ${est.aspersores} aspersores</h3><p>Humecta el techo, los aleros y las canaletas, donde pueden caer pavesas. No reemplaza la evacuación oportuna.</p></div>
+    <div class="aq-inc"><h4>Qué incluye</h4><ul>
+      <li>${est.aspersores} aspersores de impacto en el techo${est.desde?' (referencia)':''}</li>
+      <li>Motobomba a gasolina de alta presión: funciona sin luz</li>
+      <li>Red de tuberías de acero galvanizado y conexiones</li>
+      <li>Conexión a una fuente de agua apta; estanque no incluido</li>
+      <li>Diseño hidráulico, instalación y prueba real contigo</li>
+      <li>Garantía de ${CONFIG.CONDICIONES.garantia}</li></ul></div>
+    <a href="#totalCard" class="aq-down" id="goPrice">Ver tu precio <span aria-hidden="true">↓</span></a>
+
+
+    <div class="aq-total" id="totalCard">
+      <h3>${est.extranjero?'Referencia de instalación en Chile (CLP)':est.desde?'Precio de referencia':'Tu precio'}</h3>
+      ${est.promo ? `<div class="aq-antes">Antes <s>${clp(est.antes)}</s></div>` : ''}
+      <div class="aq-tt"><span>${est.desde ? (est.promo ? 'Ahora desde' : 'Desde') : (est.promo ? 'Ahora' : 'Precio')}</span><b id="tNeto">${clp(est.precio)}</b></div>
+      <div class="aq-iva">IVA e instalación incluidos${est.extranjero?' en Chile · no aplica a tu proyecto':''}${est.promo ? ' · ' + CONFIG.PROMO.texto : ''}</div>
+      ${est.promo ? `<div class="aq-ahorro">${est.desde || est.extranjero?'Descuento del sistema de referencia:':'Ahorras'} ${clp(est.antes - est.precio)}</div>` : ''}
+      <div class="aq-ref">Precio estándar del sistema de techo: ${est.aspersores} aspersores con motobomba ${lead.agua==='piscina'?'conectada a tu piscina':lead.agua==='estanque'?'conectada a tu estanque':'conectada a una reserva de agua por definir (estanque aparte)'}, sujeto a visita técnica</div>
+      ${est.aMedida ? `<div class="aq-ref aq-ref-medida">Sobre ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m² se cotiza aparte, tras la evaluación</div>` : ''}
+      <ul class="aq-lines" id="tLines"></ul>
+      <ul class="aq-cond">
+        <li>${IC.ok}<span><b>Precio estándar sujeto a visita técnica:</b> si tu casa no es estándar o requiere más trabajo, ese trabajo se cotiza aparte.</span></li>
+      </ul>
+      <a class="btn btn-primary" id="ctaMain" target="_blank" rel="noopener">${IC.wa}<span>ME INTERESA, QUIERO AVANZAR POR WHATSAPP</span></a>
+      <p class="aq-micro">Te responde Felipe, el ingeniero a cargo. Sin compromiso de compra.</p>
+    </div>
+
+    <div class="aq-h"><span class="eyebrow">Mira cómo funciona</span><h3>Así funciona tu sistema</h3></div>
+    <details class="aq-3d" id="det3d">
+      <summary><i aria-hidden="true">▶</i><span>Animación referencial<small>Ábrela para girar la casa y explorar cada componente</small></span></summary>
+      <iframe id="frame3d" title="Modelo 3D interactivo del sistema AQUADEFENSA" loading="lazy" sandbox="allow-scripts"></iframe>
+    </details>
+
+    ` + cierre();
+  wire(); update();
+  saveQuote();
+}
+function cierre(){
+  return `
+    <div class="aq-h"><span class="eyebrow">Siguiente paso</span><h3>¿Qué pasa después?</h3></div>
+    <div class="aq-steps">
+      <div><i>1</i><strong>Conversamos por WhatsApp</strong><span>Resolvemos tus dudas y coordinamos una llamada corta.</span></div>
+      <div><i>2</i><strong>Visita técnica</strong><span>Medimos distancias, desniveles y fuente de agua.</span></div>
+      <div><i>3</i><strong>Propuesta definitiva</strong><span>Precio cerrado y plano del sistema.</span></div>
+      <div><i>4</i><strong>Instalación y prueba</strong><span>Queda funcionando y lo probamos contigo.</span></div>
+    </div>
+    <div class="aq-disc">Valores con IVA e instalación incluidos, hasta 50 km desde Concepción; para distancias mayores se cotiza el traslado. Precio estándar del sistema de techo, sujeto a visita técnica: el valor final se confirma en la visita y puede variar según distancias, desniveles, fuente de agua y condiciones de instalación. Aspersores de muro y terraza y estanque se cotizan aparte. Ningún sistema garantiza protección total ante un incendio forestal.</div>`;
+}
+
+function wire(){
+  $id('btnEdit2').addEventListener('click', returnToStep1);
+  const retry=$id('retryLead');
+  if (retry) retry.addEventListener('click',async()=>{
+    if (sending || crmSent) return;
+    sending=true; retry.disabled=true; retry.textContent='Enviando…';
+    try { crmSent=await submitLead(lead,EST); saveQuote(); if(crmSent) $id('crmNotice').hidden=true; }
+    finally { sending=false; retry.disabled=false; retry.textContent='Reintentar envío'; }
+  });
+  [['togEstanque','estanque','cotizador_estanque'],['togExtras','extras','cotizador_extras']].forEach(([id,k,ev]) => {
+    const b=$id(id); if (b) b.addEventListener('click', () => { sel[k]=!sel[k]; track(ev, { on:sel[k] }); update(); saveQuote(); });
+  });
+  const gp=$id('goPrice'); if (gp) gp.addEventListener('click', e => { e.preventDefault(); const t=$id('totalCard'); if (t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+  const cm=$id('ctaMain'); if (cm) cm.addEventListener('click', () => track('cta_evaluacion_click', { estanque:sel.estanque, extras:sel.extras, remota:sel.remota, ubicacion:'resumen' }));
+  const cc=$id('ctaComo'); if (cc) cc.addEventListener('click', () => track('cotizador_como_funciona_click'));
+  const d3=$id('det3d'); if (d3) d3.addEventListener('toggle', () => { if (d3.open) { track('cotizador_3d_open'); load3d(); } });
+}
+function load3d(){
+  const f=$id('frame3d'), d=$id('det3d'); if (!f || !d || !d.open) return;
+  // plan=techo: el modelo muestra solo los aspersores de techo, que es lo que incluye el precio
+  const src=`${CONFIG.SISTEMA_3D}?fuente=${lead.agua==='piscina'?'piscina':'estanque'}&plan=techo&aspersores=${EST.aspersores}`;
+  if (f.getAttribute('src')!==src) f.setAttribute('src', src);
+}
+function update(){
+  const est=EST; if (!est) return;
+  const link=waLink(mensajeWA(est));
+  const cm=$id('ctaMain'); if (cm) cm.href=link;
+  $id('barCta').href=link;
+  [['togEstanque',sel.estanque],['togExtras',sel.extras]].forEach(([id,on]) => {
+    const b=$id(id); if (b) { b.classList.toggle('on',on); b.setAttribute('aria-checked',String(on)); }
+  });
+  if ($id('tkDesc')) $id('tkDesc').textContent = lead.agua==='piscina' ? 'Con una piscina apta no lo necesitas.'
+    : lead.agua==='estanque' ? 'Solo si tu estanque actual no alcanza.'
+    : 'Sin reserva propia, el sistema no tiene de dónde tomar agua.';
+  const lines=[[`Sistema de techo, ${est.aspersores} aspersores, con motobomba`, (est.desde ? 'Desde ' : '') + clp(est.precio)]];
+  if (est.aMedida) lines.push([`Casa sobre ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m²`,'Se cotiza aparte']);
+  $id('tLines').innerHTML=lines.map(([a,b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('');
+  $id('barLabel').textContent = est.extranjero ? 'Referencia Chile · CLP' : est.sinM2 ? 'Superficie por confirmar' : est.aMedida ? `Sobre ${CONFIG.COTIZAR_A_MEDIDA_SOBRE_M2} m² · cotización a medida` : `Sistema de techo · ${est.aspersores} aspersores`;
+  $id('barTotal').innerHTML=`${est.desde ? 'Desde ' : ''}${clp(est.precio)} <em>IVA incl. · referencial</em>`;
+  load3d();
+}
+$id('barCta').addEventListener('click', () => track('cta_evaluacion_click', { estanque:sel.estanque, extras:sel.extras, remota:sel.remota, ubicacion:'barra' }));
+
+/* ---------- volver a la estimación (misma pestaña, 30 min, sin datos en la URL) ---------- */
+const QKEY='aqd:estimacion:v4', QTTL=30*60*1000;
+function saveQuote(){ try { sessionStorage.setItem(QKEY, JSON.stringify({ at:quoteCreatedAt, lead, sel, crmSent })); history.replaceState(null,'',location.pathname+location.search+'#mi-estimacion'); } catch(_) {} }
+(function restoreQuote(){
+  if (location.hash!=='#mi-estimacion') return;
+  try {
+    const s=JSON.parse(sessionStorage.getItem(QKEY)); if (!s || !s.lead || Date.now()-s.at>QTTL || s.at>Date.now()) return;
+    const l=s.lead;
+    if ((l.m2!==null && (!Number.isFinite(l.m2) || l.m2<=0 || l.m2>Number.MAX_SAFE_INTEGER)) || !AGUA_TXT[l.agua] || !['nombre','telefono','email','comuna','region','codigoReferencia'].every(k => typeof l[k]==='string' && l[k].length<=200)) return;
+    Object.assign(lead, l); quoteCreatedAt=s.at; crmSent=s.crmSent===true;
+    sel.estanque=!!(s.sel&&s.sel.estanque); sel.extras=!!(s.sel&&s.sel.extras); sel.remota=!!(s.sel&&s.sel.remota);
+    const est=calcEstimate(); lead.estTecho=Math.round(est.precio/IVA); if (est.estado==='OK') buildResults(est);   // se restaura sin reenviar el lead
+  } catch(_) {}
+})();
 </script>
 </body>
 </html>

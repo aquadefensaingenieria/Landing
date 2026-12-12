@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sistema Techo y Muro BIM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: modelo BIM a pantalla completa; marca arriba a la izquierda, componentes a la derecha, herramientas abajo */
+:root{
+  --bg:#F2F3F4;
+  --panel:#FFFFFF;
+  --ink:#15171A;
+  --muted:#5D656D;
+  --line:#DADDE1;
+  --accent:#E84C22;
+  --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;display:grid;place-items:center;
+  font:600 12px/1 var(--mono);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(20,24,28,.3);cursor:pointer;pointer-events:auto;transition:opacity .2s;padding:0}
+.tag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ui{position:fixed;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:12px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{grid-column:1;grid-row:1;pointer-events:auto;align-self:start;justify-self:start}
+.logo{font:700 14px/1 var(--display);letter-spacing:.18em;display:flex;align-items:center;gap:8px}
+.logo b{width:9px;height:9px;background:var(--accent);display:inline-block}
+h1{margin:8px 0 0;font:700 clamp(24px,3vw,36px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;max-width:16ch;text-wrap:balance}
+.hint{margin:6px 0 0;color:var(--muted);font:500 11px/1.4 var(--mono)}
+.side{grid-column:2;grid-row:1 / span 3;pointer-events:auto;width:330px;align-self:stretch;display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 14px rgba(20,24,28,.06)}
+.list{padding:8px;display:grid;align-content:start;gap:2px;overflow:auto;min-height:0}
+.list h2{margin:6px 8px 6px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.item{appearance:none;background:none;border:1px solid transparent;border-radius:8px;padding:9px 10px;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:24px 1fr;gap:2px 10px;align-items:center;color:var(--ink);font:inherit}
+.item:hover{background:#F6F7F8}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.item[aria-pressed="true"]{border-color:var(--line);background:#F6F7F8}
+.num{grid-row:1 / span 2;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--mono);color:#fff;font-style:normal}
+.item strong{font:600 13.5px/1.25 var(--body)}
+.item span{font-size:12px;line-height:1.35;color:var(--muted);min-width:0}
+.detail{padding:14px 16px;display:grid;gap:6px}
+.detail .eyebrow{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.detail h3{margin:0;font:700 22px/1.05 var(--display);text-transform:uppercase}
+.detail p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.tools{grid-column:1;grid-row:3;pointer-events:auto;justify-self:start;align-self:end;display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 12px;max-width:100%}
+.grp{display:grid;gap:6px;min-width:0}
+.lbl{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;font:500 12px/1 var(--mono);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:#B9BEC4}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.note{grid-column:1;grid-row:2;align-self:end;justify-self:start;font-size:11px;color:var(--muted);max-width:44ch;pointer-events:none}
+@media (max-width:820px){
+  .ui{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}
+  h1{font-size:22px}
+  .hint{display:none}.note{display:block;font-size:10px;line-height:1.2;margin:0}
+  .side{grid-column:1;grid-row:4;width:auto;max-height:30vh}
+  .detail{display:none}
+  .tools{grid-row:3;padding:7px 8px;gap:6px}
+  .tools .lbl,.tools .grp:first-child{display:none}
+  .brand h1{font-size:19px;margin-top:5px}
+  .side{max-height:27vh}
+  .chip{padding:7px 10px;font-size:11px}
+  .item{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="labels"></div>
+
+<div class="ui">
+  <header class="brand">
+    <div class="logo"><b></b>AQUADEFENSA</div>
+    <h1 id="ttl">Sistema de techo y muro</h1>
+    <p class="hint">Toca un componente para aislarlo · arrastra para girar</p>
+  </header>
+  <p class="note">Esquema ilustrativo. Cantidades, ubicaciones y diámetros se definen en el diseño de cada propiedad.</p>
+
+  <div class="tools panel">
+    <div class="grp"><span class="lbl">Fuente de agua</span>
+      <div class="row">
+        <button class="chip" data-src="estanque" aria-pressed="true">Estanque</button>
+        <button class="chip" data-src="piscina" aria-pressed="false">Piscina</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">Zonas protegidas</span>
+      <div class="row">
+        <button class="chip" id="t-dome" aria-pressed="true"><i class="sw" style="background:#E84C22"></i>Cúpula del techo</button>
+        <button class="chip" id="t-curt" aria-pressed="true"><i class="sw" style="background:#16A08F"></i>Cortina de muros</button>
+      </div>
+    </div>
+    <div class="grp"><span class="lbl">Ver</span>
+      <div class="row">
+        <button class="chip" id="t-run" aria-pressed="true">Funcionamiento</button>
+        <button class="chip" id="t-xray" aria-pressed="false">Casa transparente</button>
+        <button class="chip" id="t-all">Ver todo</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="panel detail">
+      <div class="eyebrow" id="d-eye">Sistema completo</div>
+      <h3 id="d-h">Del estanque al aspersor</h3>
+      <p id="d-p"></p>
+    </div>
+    <nav class="panel list" id="list" aria-label="Componentes del sistema"><h2>Componentes</h2></nav>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+let renderer;
+try {
+  if (!window.THREE || !THREE.OrbitControls) throw new Error('Bibliotecas 3D no disponibles');
+  renderer=new THREE.WebGLRenderer({antialias:true});
+} catch(err) {
+  stage.style.cssText='display:grid;place-items:center;text-align:center;padding:24px';
+  stage.textContent='El modelo 3D no está disponible en este dispositivo. Tu cotización sigue disponible; puedes consultar por WhatsApp.';
+  document.querySelector('.ui').hidden=true;
+  document.querySelector('.ui').style.display='none';
+  return;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xF2F3F4);
+scene.fog=new THREE.Fog(0xF2F3F4,55,120);
+const camera=new THREE.PerspectiveCamera(42,1,.1,300);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.5;controls.minDistance=2.5;controls.maxDistance=80;
+scene.add(new THREE.HemisphereLight(0xffffff,0xd9dcdf,.85));
+const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(-12,26,18);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,far:90});
+scene.add(sun);
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const UP=V3(0,1,0);
+
+/* ---------- fuente de agua (estanque o piscina) ---------- */
+const params=new URLSearchParams(location.search);
+let source=(location.hash==='#piscina'||params.get('fuente')==='piscina')?'piscina':'estanque';
+const SOLO_TECHO=params.get('plan')==='techo';
+const count = Number(params.get('aspersores'));
+const IMPACT_X = count===4 ? [-4.8,-1.6,1.6,4.8] : count===3 ? [-4.6,0,4.6] : [-3,3];
+
+/* ---------- componentes ---------- */
+const ORDER=['est','bomba','imp','red','techo','muro','terr'];
+const LISTA=SOLO_TECHO?['est','bomba','imp','red','techo']:ORDER;
+const INFO={
+  est:{n:1,color:'#2B8CC4'},
+  bomba:{n:2,color:'#B8381A',name:'Motobomba',short:'Impulsa el agua a la red',
+    long:'Motor a combustión: funciona aunque se corte la luz, algo común durante un incendio. Toma el agua de la fuente y le da la presión para llegar a todos los aspersores.',
+    view:[[-5.6,2,-3.6],[-8.7,.45,-6.6]],tag:[-8.6,1.05,-6.4]},
+  imp:{n:3,color:'#2E2E2E',name:'Línea de impulsión',short:'De la bomba a la cumbrera',
+    long:'Tramo flexible de conexión a la motobomba y conducción hasta la vivienda. La red fija sobre la cubierta es de acero galvanizado; los materiales y recorrido se confirman en el diseño.',
+    view:[[-1,5,-2],[-7.2,1.6,-5]],tag:[-7.3,.45,-6.4]},
+  red:{n:4,color:'#2E2E2E',name:'Red en espina de pescado',short:'Cumbrera y ramales hacia los lados',
+    long:'Una línea principal recorre la cumbrera y de ella bajan ramales por el techo hacia cada aspersor de muro y de terraza. Toda la distribución va por arriba, sin intervenir el interior de la casa.',
+    view:[[13,13,12],[0,3.2,0]],tag:[-4.5,3.75,-2.2]},
+  techo:{n:5,color:'#E84C22',name:'Aspersores de impacto',short:'Cumbrera · alcance ilustrativo',
+    long:'Van sobre la cumbrera y giran por pasos. Su alcance depende de la presión, el viento y la boquilla; el radio de 10 m se muestra solo como referencia ilustrativa.',
+    view:[[17,12,17],[0,3,0]],tag:[3,5.8,0]},
+  muro:{n:6,color:'#16A08F',name:'Giratorios de muro',short:'Verticales · por fuera del alero',
+    long:'Montados en vertical por fuera del borde del alero. Cada uno lanza agua en un círculo de 3 m de radio paralelo a la fachada, también hacia arriba: moja el muro, el alero y el borde del techo como una pared de agua continua.',
+    view:[[10,3,-14],[1,2,-4.8]],tag:[0,2.75,-4.85]},
+  terr:{n:7,color:'#E0A21B',name:'Giratorios de terraza',short:'Horizontales · bajo techo',
+    long:'Instalados en horizontal bajo el techo de la terraza. Mojan deck, vigas, pilares y muebles de madera que el aspersor de techo no alcanza porque el mismo techo los tapa.',
+    view:[[5.5,2.2,12.5],[0,1.3,5.6]],tag:[0,1.85,5.7]}
+};
+const SRC={
+  estanque:{name:'Estanque de reserva',short:'Agua dedicada al sistema',
+    long:'Guarda el agua que usa el sistema durante el incendio. Su volumen se calcula según la superficie a proteger y el tiempo de operación.',
+    view:[[-2.5,4.5,0],[-10.2,1.1,-7]],tag:[-11,2.75,-7.5],detail:'Del estanque al aspersor'},
+  piscina:{name:'Piscina como fuente',short:'La piscina alimenta el sistema',
+    long:'La motobomba toma el agua directamente de la piscina. Cuando su volumen alcanza para el tiempo de operación, no hace falta un estanque adicional.',
+    view:[[-3,6,6],[-11.5,0,-2]],tag:[-12,.7,-1.5],detail:'De la piscina al aspersor'}
+};
+
+const ARCH={mats:[],lines:[]};const C={};
+function regMat(g,m){m.userData.op=m.opacity;g.mats.push(m);return m;}
+function regLine(g,m){g.lines.push(m);return m;}
+ORDER.forEach(id=>{const col=new THREE.Color(INFO[id].color);C[id]={mats:[],lines:[]};
+  C[id].m=regMat(C[id],new THREE.MeshStandardMaterial({color:col,roughness:.55}));
+  C[id].e=regLine(C[id],new THREE.LineBasicMaterial({color:col.clone().multiplyScalar(.55)}));});
+const archLine=regLine(ARCH,new THREE.LineBasicMaterial({color:0x8A939B}));
+const archMat=(c,o)=>regMat(ARCH,new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.95},o||{})));
+const whiteM=archMat(0xF7F7F5,{side:THREE.DoubleSide}),roofM=archMat(0xE4E6E8),glassM=archMat(0xCCD6DD),woodM=archMat(0xEDE5DA),padM=archMat(0xE0E2E4);
+function edge(m,lm){m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,30),lm));return m;}
+function arch(geo,mat,x,y,z,parent){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;edge(m,archLine);(parent||scene).add(m);return m;}
+function cmesh(id,geo,x,y,z,mat,parent){const m=new THREE.Mesh(geo,mat||C[id].m);m.position.set(x,y,z);m.castShadow=true;edge(m,C[id].e);m.userData.comp=id;(parent||scene).add(m);return m;}
+
+/* ---------- terreno ---------- */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xEBECEE,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(80,80,0xD6D9DD,0xE0E3E6);grid.position.y=.004;scene.add(grid);
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+for(let i=0;i<18;i++){const a=rnd()*Math.PI*2,r=18+rnd()*14,x=Math.cos(a)*r,z=Math.sin(a)*r;if(z>9&&Math.abs(x)<12)continue;
+  const h=4+rnd()*4;arch(new THREE.ConeGeometry(h*.25,h,7),whiteM,x,.9+h/2,z);arch(new THREE.CylinderGeometry(.12,.15,.9,6),whiteM,x,.45,z);}
+
+/* ---------- casa ---------- */
+arch(new THREE.BoxGeometry(12,2.75,8),whiteM,0,1.375,0);
+[6,-6].forEach(x=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([x,2.75,-4,x,2.75,4,x,4.3,0],3));g.computeVertexNormals();arch(g,whiteM,0,0,0);});
+const slope=Math.atan(1.8/4.5),slen=Math.hypot(4.5,1.8);
+arch(new THREE.BoxGeometry(12.8,.12,slen),roofM,0,3.5,-2.25).rotation.x=-slope;
+arch(new THREE.BoxGeometry(12.8,.12,slen),roofM,0,3.5,2.25).rotation.x=slope;
+[-3.5,.5,3.5].forEach(x=>arch(new THREE.BoxGeometry(1.4,1.1,.06),glassM,x,1.6,-4.02));
+[-1.8,1.8].forEach(z=>{arch(new THREE.BoxGeometry(.06,1.1,1.3),glassM,6.02,1.6,z);arch(new THREE.BoxGeometry(.06,1.1,1.3),glassM,-6.02,1.6,z);});
+arch(new THREE.BoxGeometry(1,2.1,.06),glassM,1.2,1.05,4.02);
+arch(new THREE.BoxGeometry(2,1.1,.06),glassM,-2,1.6,4.02);
+arch(new THREE.BoxGeometry(8.4,.2,3.2),woodM,0,.1,5.6);
+arch(new THREE.BoxGeometry(8.8,.1,3.5),roofM,0,2.42,5.75);
+[-4.1,0,4.1].forEach(x=>arch(new THREE.BoxGeometry(.16,2.2,.16),woodM,x,1.27,7.25));
+arch(new THREE.BoxGeometry(8.6,.2,.18),woodM,0,2.27,7.25);
+arch(new THREE.BoxGeometry(1.5,.08,1),padM,-8.6,.04,-6.4);
+
+/* ---------- cañerías ---------- */
+function pipe(id,a,b,r,parent){const A=V3(...a),B=V3(...b),d=new THREE.Vector3().subVectors(B,A),L=d.length();
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),C[id].m);m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UP,d.normalize());
+  m.castShadow=true;m.userData.comp=id;(parent||scene).add(m);}
+function path(id,pts,r,parent){for(let i=0;i<pts.length-1;i++)pipe(id,pts[i],pts[i+1],r,parent);}
+
+/* 1a estanque */
+const gTank=new THREE.Group(),gPool=new THREE.Group();scene.add(gTank,gPool);
+arch(new THREE.BoxGeometry(3.4,.12,3.4),padM,-11,.06,-7.5,gTank);
+const shell=regMat(C.est,new THREE.MeshStandardMaterial({color:0x2B8CC4,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));
+const waterM=regMat(C.est,new THREE.MeshStandardMaterial({color:0x5FB0DC,transparent:true,opacity:.85,roughness:.3}));
+cmesh('est',new THREE.CylinderGeometry(1.3,1.3,2.3,48,1,true),-11,1.27,-7.5,shell,gTank);
+cmesh('est',new THREE.CylinderGeometry(1.24,1.24,1.75,48),-11,1,-7.5,waterM,gTank);
+cmesh('est',new THREE.CylinderGeometry(1.33,1.33,.08,48),-11,2.44,-7.5,null,gTank);
+cmesh('est',new THREE.CylinderGeometry(1.33,1.33,.08,48),-11,.16,-7.5,null,gTank);
+/* 1b piscina */
+[[0,-5.8,4.8,.6],[0,2.8,4.8,.6],[-2.1,-1.5,.6,8],[2.1,-1.5,.6,8]].forEach(([dx,z,w,d])=>arch(new THREE.BoxGeometry(w,.1,d),padM,-12+dx,.05,z,gPool));
+cmesh('est',new THREE.BoxGeometry(3.6,.04,8),-12,.03,-1.5,waterM,gPool);
+
+const E=2.55,RY=4.58;
+const roofSurf=z=>4.4-.4*Math.abs(z)+.12;
+const P={
+  sucTank:[[-9.7,.32,-7.5],[-9.05,.32,-7.5],[-9.05,.32,-6.4]],
+  sucPool:[[-10.6,.05,-5.2],[-10.6,.32,-5.2],[-9.05,.32,-5.2],[-9.05,.32,-6.4]],
+  imp:[[-8.95,.42,-6.4],[-8.95,.8,-6.4],[-7.8,.8,-6.4],[-7.8,.1,-6.4],[-6.55,.1,-6.4],[-6.55,.1,-4.6],[-6.55,2.62,-4.6],[-6.55,RY,0]],
+  spine:[[-6.55,RY,0],[6.55,RY,0]]
+};
+path('imp',P.sucTank,.055,gTank);path('imp',P.sucPool,.055,gPool);path('imp',P.imp,.055);path('red',P.spine,.05);
+
+/* ---------- motobomba ---------- */
+(function(){const g=new THREE.Group();g.position.set(-8.6,.08,-6.4);scene.add(g);
+  const add=(geo,x,y,z,rz)=>{const m=new THREE.Mesh(geo,C.bomba.m);m.position.set(x,y,z);if(rz)m.rotation.z=rz;m.castShadow=true;edge(m,C.bomba.e);m.userData.comp='bomba';g.add(m);};
+  add(new THREE.BoxGeometry(1,.06,.6),-.1,.03,0);add(new THREE.CylinderGeometry(.17,.17,.16,24),-.35,.24,0,Math.PI/2);
+  add(new THREE.BoxGeometry(.5,.42,.48),.08,.28,0);add(new THREE.BoxGeometry(.32,.12,.32),.08,.55,0);
+  add(new THREE.CylinderGeometry(.03,.03,.1,10),.08,.66,0);add(new THREE.BoxGeometry(.06,.18,.3),.36,.28,0);})();
+
+/* ---------- aspersores de impacto ---------- */
+const impacts=IMPACT_X.map((x,i)=>{const g=new THREE.Group();g.position.set(x,RY,0);scene.add(g);
+  const mk=(geo,p,parent)=>{const m=new THREE.Mesh(geo,C.techo.m);m.position.set(...p);edge(m,C.techo.e);m.userData.comp='techo';(parent||g).add(m);return m;};
+  mk(new THREE.CylinderGeometry(.035,.035,.45,10),[0,.22,0]);
+  const head=new THREE.Group();head.position.y=.48;g.add(head);
+  mk(new THREE.CylinderGeometry(.06,.075,.15,14),[0,0,0],head);
+  const nz=mk(new THREE.CylinderGeometry(.02,.03,.28,8),[.14,.06,0],head);nz.rotation.z=-Math.PI/2+.38;
+  const arm=new THREE.Group();arm.position.y=.11;head.add(arm);mk(new THREE.BoxGeometry(.38,.025,.04),[.09,0,0],arm);
+  g.scale.setScalar(2);return {x,head,arm,h:i?Math.PI+.4:.4,t:0,acc:0};});
+
+/* ---------- giratorios y ramales (espina de pescado) ---------- */
+const spinners=[],ribs=[];
+function spinner(id,x,y,z,n){
+  const outer=new THREE.Group();outer.position.set(x,y,z);if(n)outer.quaternion.setFromUnitVectors(UP,n);scene.add(outer);
+  const g=new THREE.Group();outer.add(g);
+  const mk=(geo,parent)=>{const m=new THREE.Mesh(geo,C[id].m);edge(m,C[id].e);m.userData.comp=id;parent.add(m);return m;};
+  if(n){const st=mk(new THREE.CylinderGeometry(.022,.022,.1,8),outer);st.position.y=-.05;}
+  mk(new THREE.CylinderGeometry(.04,.04,.07,12),g);
+  for(let k=0;k<3;k++){const p=new THREE.Group();p.rotation.y=k*2*Math.PI/3;g.add(p);
+    const a=mk(new THREE.CylinderGeometry(.014,.014,.25,6),p);a.rotation.z=Math.PI/2;a.position.x=.125;
+    const t=mk(new THREE.CylinderGeometry(.014,.014,.08,6),p);t.rotation.x=Math.PI/2;t.position.set(.25,0,.03);}
+  outer.scale.setScalar(2);
+  const s={id,x,y,z,n:n||null,q:outer.quaternion.clone(),g,ang:Math.random()*6,acc:0};spinners.push(s);return s;}
+function rib(pts){path('red',pts,.035);ribs.push(pts);}
+if(!SOLO_TECHO){
+const WY=2.2;
+/* muros largos: radio 3 m, separación 4,5 m */
+const ZO=4.85,XO=6.75;
+[-4.5,0,4.5].forEach(x=>{rib([[x,RY,0],[x,roofSurf(4.55),-4.55],[x,roofSurf(4.55),-ZO],[x,WY+.12,-ZO]]);spinner('muro',x,WY,-ZO,V3(0,0,-1));});
+[-5.2,5.2].forEach(x=>{rib([[x,RY,0],[x,roofSurf(4.55),4.55],[x,roofSurf(4.55),ZO],[x,WY+.12,ZO]]);spinner('muro',x,WY,ZO,V3(0,0,1));});
+/* frontones: bajan por el borde del techo */
+[-1,1].forEach(sx=>[-2,2].forEach(z=>{const xe=6.55*sx;
+  rib([[xe,RY,0],[xe,roofSurf(z),z],[XO*sx,roofSurf(z),z],[XO*sx,WY+.12,z]]);spinner('muro',XO*sx,WY,z,V3(sx,0,0));}));
+/* terraza */
+rib([[0,RY,0],[0,roofSurf(4.55),4.55],[0,2.3,4.55],[0,2.3,5.7]]);
+rib([[0,2.3,5.7],[-2.2,2.3,5.7],[-2.2,2.2,5.7]]);rib([[0,2.3,5.7],[2.2,2.3,5.7],[2.2,2.2,5.7]]);
+[-2.2,2.2].forEach(x=>spinner('terr',x,2.08,5.7));
+
+}
+
+/* ---------- cúpula del techo ---------- */
+const DH=6;
+const domeGrp=new THREE.Group();scene.add(domeGrp);
+const domeFill=new THREE.MeshBasicMaterial({color:0xE84C22,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide});
+const domeLine=new THREE.LineBasicMaterial({color:0xE84C22,transparent:true,opacity:.45});
+IMPACT_X.forEach(cx=>{
+  const s=new THREE.Mesh(new THREE.SphereGeometry(10,64,24,0,Math.PI*2,0,Math.PI/2),domeFill);s.scale.y=DH/10;s.position.set(cx,RY+.98,0);s.renderOrder=4;domeGrp.add(s);
+  const pts=[];
+  [0,.35,.62,.82,.94].forEach(f=>{const r=10*Math.sqrt(1-f*f),y=RY+.98+DH*f;for(let i=0;i<72;i++){const a=i/72*Math.PI*2,b=(i+1)/72*Math.PI*2;
+    pts.push(V3(cx+Math.cos(a)*r,y+.02,Math.sin(a)*r),V3(cx+Math.cos(b)*r,y+.02,Math.sin(b)*r));}});
+  for(let k=0;k<16;k++){const ph=k/16*Math.PI*2;for(let j=0;j<16;j++){const t0=j/16*Math.PI/2,t1=(j+1)/16*Math.PI/2;
+    pts.push(V3(cx+10*Math.cos(t0)*Math.cos(ph),RY+.98+DH*Math.sin(t0),10*Math.cos(t0)*Math.sin(ph)),V3(cx+10*Math.cos(t1)*Math.cos(ph),RY+.98+DH*Math.sin(t1),10*Math.cos(t1)*Math.sin(ph)));}}
+  domeGrp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),domeLine));});
+
+/* ---------- cortina de muros (círculos de 3 m en el plano del muro) ---------- */
+const curtGrp=new THREE.Group();scene.add(curtGrp);
+const curtFill=new THREE.MeshBasicMaterial({color:0x16A08F,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide});
+const curtLine=new THREE.LineBasicMaterial({color:0x16A08F,transparent:true,opacity:.8});
+spinners.filter(s=>s.n).forEach(s=>{const R=3,lo=-s.y,hi=R,pts=[];
+  for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;pts.push(new THREE.Vector2(Math.cos(a)*R,Math.min(hi,Math.max(lo,Math.sin(a)*R))));}
+  const g=new THREE.Group();g.position.set(s.x+s.n.x*.02,s.y,s.z+s.n.z*.02);if(Math.abs(s.n.x)>.5)g.rotation.y=Math.PI/2;
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts)),curtFill);m.renderOrder=3;g.add(m);
+  g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(p=>V3(p.x,p.y,0))),curtLine));
+  curtGrp.add(g);});
+
+/* ---------- agua ---------- */
+function dotTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+const TEX=dotTex();
+class PS{constructor(n,size,color,op,collide){this.n=n;this.i=0;this.collide=collide;
+    this.p=new Float32Array(n*3);for(let k=0;k<n;k++)this.p[k*3+1]=-999;this.v=new Float32Array(n*3);this.l=new Float32Array(n);
+    const g=new THREE.BufferGeometry();this.attr=new THREE.BufferAttribute(this.p,3);g.setAttribute('position',this.attr);
+    this.pts=new THREE.Points(g,new THREE.PointsMaterial({size,map:TEX,color,transparent:true,opacity:op,depthWrite:false}));this.pts.frustumCulled=false;scene.add(this.pts);}
+  emit(x,y,z,vx,vy,vz,life){const i=this.i,j=i*3;this.i=(i+1)%this.n;this.p[j]=x;this.p[j+1]=y;this.p[j+2]=z;this.v[j]=vx;this.v[j+1]=vy;this.v[j+2]=vz;this.l[i]=life;}
+  clear(){for(let i=0;i<this.n;i++){this.l[i]=0;this.p[i*3+1]=-999;}this.attr.needsUpdate=true;}
+  update(dt){const p=this.p,v=this.v,l=this.l,dr=1-.12*dt;
+    for(let i=0;i<this.n;i++){if(l[i]<=0)continue;const j=i*3;l[i]-=dt;v[j+1]-=9.81*dt;v[j]*=dr;v[j+2]*=dr;
+      p[j]+=v[j]*dt;p[j+1]+=v[j+1]*dt;p[j+2]+=v[j+2]*dt;if(l[i]<=0||this.collide(p[j],p[j+1],p[j+2])){l[i]=0;p[j+1]=-999;}}
+    this.attr.needsUpdate=true;}}
+const roofY=(x,z)=>(Math.abs(x)<=6.4&&Math.abs(z)<=4.5)?4.4-.4*Math.abs(z):-1;
+const inTerrRoof=(x,z)=>Math.abs(x)<=4.4&&z>4.5&&z<=7.5;
+const stream=new PS(7000,.13,0x1F7DB8,.75,(x,y,z)=>{if(y<0)return true;const ry=roofY(x,z);if(ry>0&&y<=ry+.07)return true;if(inTerrRoof(x,z)&&y<=2.48)return true;return false;});
+const rain=new PS(14000,.12,0x1F7DB8,.85,(x,y,z)=>{if(y<0)return true;if(Math.abs(x)<=4.2&&z>=4&&z<=7.2&&y<=.2)return true;
+  if(Math.abs(x)<6&&Math.abs(z)<4&&y<2.75)return true;const ry=roofY(x,z);if(ry>0&&y>=2.5&&y<=ry+.07)return true;if(inTerrRoof(x,z)&&y>2.36&&y<2.5)return true;return false;});
+stream.pts.renderOrder=6;rain.pts.renderOrder=6;
+
+/* flujo dentro de cañerías */
+function mkFlow(pts){const v=pts.map(p=>V3(...p)),cum=[0];for(let i=1;i<v.length;i++)cum.push(cum[i-1]+v[i].distanceTo(v[i-1]));const len=cum[cum.length-1];return {v,cum,len,n:Math.max(1,Math.floor(len/.5))};}
+const flowBase=[P.imp,P.spine,...ribs].map(mkFlow);
+const flowSrc={estanque:mkFlow(P.sucTank),piscina:mkFlow(P.sucPool)};
+let FN=Math.max(flowSrc.estanque.n,flowSrc.piscina.n);flowBase.forEach(f=>FN+=f.n);
+const fpos=new Float32Array(FN*3).fill(-999);
+const fGeo=new THREE.BufferGeometry();fGeo.setAttribute('position',new THREE.BufferAttribute(fpos,3));
+const flow=new THREE.Points(fGeo,new THREE.PointsMaterial({size:.2,map:TEX,color:0x22A6E8,transparent:true,opacity:.95,depthWrite:false}));
+flow.frustumCulled=false;flow.renderOrder=5;scene.add(flow);
+const tmpV=new THREE.Vector3();
+function at(f,s){let i=1;while(i<f.cum.length-1&&f.cum[i]<s)i++;const t=(s-f.cum[i-1])/(f.cum[i]-f.cum[i-1]||1);return tmpV.lerpVectors(f.v[i-1],f.v[i],t);}
+
+/* ---------- etiquetas, lista y detalle ---------- */
+const layer=document.getElementById('labels'),list=document.getElementById('list'),items={};
+const tags=LISTA.map(id=>{const b=document.createElement('button');b.className='tag';b.textContent=INFO[id].n;b.style.background=INFO[id].color;
+  b.addEventListener('click',()=>select(id));layer.appendChild(b);return {id,el:b,p:new THREE.Vector3()};});
+LISTA.forEach(id=>{const it=INFO[id];const b=document.createElement('button');b.className='item';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<i class="num"></i><strong></strong><span></span>';b.querySelector('.num').textContent=it.n;b.querySelector('.num').style.background=it.color;
+  b.addEventListener('click',()=>select(sel===id?null:id));list.appendChild(b);items[id]=b;});
+const dEye=document.getElementById('d-eye'),dH=document.getElementById('d-h'),dP=document.getElementById('d-p');
+if(SOLO_TECHO){document.getElementById('ttl').textContent='Sistema de techo · '+IMPACT_X.length+' aspersores';document.getElementById('t-curt').style.display='none';
+  Object.assign(INFO.red,{name:'Línea de cumbrera',short:'Alimenta los aspersores de impacto',long:'Una línea de acero galvanizado recorre la cumbrera y alimenta los aspersores de impacto. Toda la distribución va por arriba, sin intervenir el interior de la casa.'});}
+const GENERAL_P=SOLO_TECHO?'La motobomba toma agua de la fuente y la sube por la línea de impulsión hasta la cumbrera. Desde ahí alimenta los aspersores de impacto, que forman una cúpula de agua sobre el techo, los aleros y el terreno inmediato.':'La motobomba toma agua de la fuente y la sube por la línea de impulsión hasta la cumbrera. Desde ahí, la red en espina de pescado alimenta los aspersores de impacto, que forman la cúpula, y los giratorios, que forman la cortina de los muros.';
+let sel=null,xray=false,tw=null,narrow=false,running=true;
+function info(id){return id==='est'?Object.assign({},INFO.est,SRC[source]):INFO[id];}
+function refreshTexts(){LISTA.forEach(id=>{const it=info(id);items[id].querySelector('strong').textContent=it.name;items[id].querySelector('span').textContent=it.short;
+    const t=tags.find(t=>t.id===id);t.el.setAttribute('aria-label',it.name);t.p.set(...it.tag);});
+  if(sel){const it=info(sel);dEye.textContent='Componente '+it.n;dH.textContent=it.name;dP.textContent=it.long;}
+  else{dEye.textContent='Sistema completo';dH.textContent=SRC[source].detail;dP.textContent=GENERAL_P;}}
+function setOp(g,f){g.mats.forEach(m=>{m.opacity=m.userData.op*f;m.transparent=m.opacity<.999;m.depthWrite=m.opacity>=.999;m.needsUpdate=true;});
+  g.lines.forEach(m=>{m.opacity=f;m.transparent=f<.999;});}
+function applyIso(){setOp(ARCH,sel?.18:(xray?.22:1));ORDER.forEach(id=>setOp(C[id],!sel||sel===id?1:.12));
+  tags.forEach(t=>t.el.style.opacity=(!sel||sel===t.id)?1:.25);Object.keys(items).forEach(id=>items[id].setAttribute('aria-pressed',String(sel===id)));}
+const GENERAL={p:V3(22,14,21),t:V3(-2,1.8,-1.5)};
+function scaled(p,t){return narrow?t.clone().add(p.clone().sub(t).multiplyScalar(1.5)):p.clone();}
+function fly(p,t,instant){const P1=scaled(p,t);if(instant){camera.position.copy(P1);controls.target.copy(t);controls.update();return;}
+  tw={k:0,p0:camera.position.clone(),t0:controls.target.clone(),p1:P1,t1:t.clone()};}
+const tDome=document.getElementById('t-dome'),tCurt=document.getElementById('t-curt');
+function setZones(d,c){domeGrp.visible=d;curtGrp.visible=c;tDome.setAttribute('aria-pressed',String(d));tCurt.setAttribute('aria-pressed',String(c));}
+function select(id){sel=id;applyIso();refreshTexts();
+  if(id==='techo')setZones(true,false);else if(id==='muro')setZones(false,true);
+  if(id){const it=info(id);fly(V3(...it.view[0]),V3(...it.view[1]));}else fly(GENERAL.p,GENERAL.t);}
+function setSource(s){source=s;gTank.visible=s==='estanque';gPool.visible=s==='piscina';
+  document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.src===s)));refreshTexts();}
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{setSource(b.dataset.src);try{history.replaceState(null,'','#'+b.dataset.src);}catch(e){}}));
+window.addEventListener('hashchange',()=>{if(location.hash==='#piscina'||location.hash==='#estanque')setSource(location.hash.slice(1));});
+
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+  const r=renderer.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.userData.comp&&h.object.visible);
+  if(hit)select(hit.object.userData.comp);});
+const tRun=document.getElementById('t-run'),tX=document.getElementById('t-xray');
+tRun.addEventListener('click',()=>{running=!running;tRun.setAttribute('aria-pressed',String(running));flow.visible=running;if(!running){stream.clear();rain.clear();}});
+tX.addEventListener('click',()=>{xray=!xray;tX.setAttribute('aria-pressed',String(xray));applyIso();});
+tDome.addEventListener('click',()=>setZones(!domeGrp.visible,curtGrp.visible));
+tCurt.addEventListener('click',()=>setZones(domeGrp.visible,!curtGrp.visible));
+document.getElementById('t-all').addEventListener('click',()=>{select(null);setZones(true,true);});
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();narrow=w/h<.9;}
+window.addEventListener('resize',resize);resize();setSource(source);fly(GENERAL.p,GENERAL.t,true);
+
+/* ---------- bucle ---------- */
+const clock=new THREE.Clock();let time=0;const tv=new THREE.Vector3(),tp=new THREE.Vector3();
+function loop(){
+  const dt=Math.min(clock.getDelta(),.05);time+=dt;
+  if(running){
+    impacts.forEach(it=>{it.t+=dt;while(it.t>.09){it.t-=.09;it.h+=.075;}it.head.rotation.y=-it.h;it.arm.rotation.y=Math.sin(time*22+it.x)*.45;
+      it.acc+=1100*dt;const n=it.acc|0;it.acc-=n;
+      for(let k=0;k<n;k++){const near=Math.random()<.22,s=near?1+Math.random()*3:2.8+5.5*Math.sqrt(Math.random());
+        const el=.36+(Math.random()-.5)*.08,az=it.h+(Math.random()-.5)*(near?.6:.05),c=Math.cos(az),sn=Math.sin(az),ce=Math.cos(el);
+        stream.emit(it.x+c*.3,RY+.98,sn*.3,c*s*ce,s*Math.sin(el),sn*s*ce,2.6);}});
+    spinners.forEach(sp=>{sp.ang+=9*dt;sp.g.rotation.y=-sp.ang;sp.acc+=(sp.n?900:500)*dt;const n=sp.acc|0;sp.acc-=n;
+      for(let k=0;k<n;k++){const a=sp.ang+((Math.random()*3)|0)*2.0944+(Math.random()-.5)*.4;tv.set(Math.cos(a),0,Math.sin(a)).applyQuaternion(sp.q);
+        const s=sp.n?3+Math.random()*3.4:2.4+Math.random()*2.2;
+        if(sp.n)rain.emit(sp.x+tv.x*.3,sp.y+tv.y*.3,sp.z+tv.z*.3,tv.x*s+sp.n.x*.12,tv.y*s,tv.z*s+sp.n.z*.12,2.2);
+        else rain.emit(sp.x+tv.x*.3,sp.y-.05,sp.z+tv.z*.3,tv.x*s,-.2+Math.random()*.5,tv.z*s,1.6);}});
+    let o=0;[flowSrc[source],...flowBase].forEach(f=>{for(let i=0;i<f.n;i++){tp.copy(at(f,(i*.5+time*1.6)%f.len));fpos[o++]=tp.x;fpos[o++]=tp.y;fpos[o++]=tp.z;}});
+    while(o<fpos.length){fpos[o++]=0;fpos[o++]=-999;fpos[o++]=0;}
+    fGeo.attributes.position.needsUpdate=true;
+  }
+  stream.update(dt);rain.update(dt);
+  if(tw){tw.k+=dt/1.2;const k=tw.k>=1?1:(tw.k<.5?2*tw.k*tw.k:1-Math.pow(-2*tw.k+2,2)/2);
+    camera.position.lerpVectors(tw.p0,tw.p1,k);controls.target.lerpVectors(tw.t0,tw.t1,k);if(tw.k>=1)tw=null;}
+  controls.update();renderer.render(scene,camera);
+  const w=stage.clientWidth,h=stage.clientHeight;
+  tags.forEach(t=>{tp.copy(t.p).project(camera);const vis=tp.z<1&&Math.abs(tp.x)<1.05&&Math.abs(tp.y)<1.05;t.el.hidden=!vis;
+    if(vis)t.el.style.transform=`translate(${((tp.x+1)/2*w).toFixed(1)}px,${((1-tp.y)/2*h).toFixed(1)}px)`;});
+  requestAnimationFrame(loop);
+}
+loop();
+})();
+</script>
+</body>
+</html>
