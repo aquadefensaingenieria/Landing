@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Sistema Techo y Muro BIM</title>
+<title>Sistema de techo BIM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -86,7 +86,7 @@ h1{margin:8px 0 0;font:700 clamp(24px,3vw,36px)/1 var(--display);text-transform:
 <div class="ui">
   <header class="brand">
     <div class="logo"><b></b>AQUADEFENSA</div>
-    <h1 id="ttl">Sistema de techo y muro</h1>
+    <h1 id="ttl">Sistema de techo</h1>
     <p class="hint">Toca un componente para aislarlo · arrastra para girar</p>
   </header>
   <p class="note">Esquema ilustrativo. Cantidades, ubicaciones y diámetros se definen en el diseño de cada propiedad.</p>
@@ -101,7 +101,7 @@ h1{margin:8px 0 0;font:700 clamp(24px,3vw,36px)/1 var(--display);text-transform:
     <div class="grp"><span class="lbl">Zonas protegidas</span>
       <div class="row">
         <button class="chip" id="t-dome" aria-pressed="true"><i class="sw" style="background:#E84C22"></i>Cúpula del techo</button>
-        <button class="chip" id="t-curt" aria-pressed="true"><i class="sw" style="background:#16A08F"></i>Cortina de muros</button>
+        <button class="chip" id="t-curt" aria-pressed="true"><i class="sw" style="background:#16A08F"></i>Cobertura adicional</button>
       </div>
     </div>
     <div class="grp"><span class="lbl">Ver</span>
@@ -158,33 +158,27 @@ const UP=V3(0,1,0);
 /* ---------- fuente de agua (estanque o piscina) ---------- */
 const params=new URLSearchParams(location.search);
 let source=(location.hash==='#piscina'||params.get('fuente')==='piscina')?'piscina':'estanque';
-const SOLO_TECHO=params.get('plan')==='techo';
+const SOLO_TECHO=true;
 const count = Number(params.get('aspersores'));
 const IMPACT_X = count===4 ? [-4.8,-1.6,1.6,4.8] : count===3 ? [-4.6,0,4.6] : [-3,3];
 
 /* ---------- componentes ---------- */
-const ORDER=['est','bomba','imp','red','techo','muro','terr'];
+const ORDER=['est','bomba','imp','red','techo'];
 const LISTA=SOLO_TECHO?['est','bomba','imp','red','techo']:ORDER;
 const INFO={
   est:{n:1,color:'#2B8CC4'},
   bomba:{n:2,color:'#B8381A',name:'Motobomba',short:'Impulsa el agua a la red',
-    long:'Motor a combustión: funciona aunque se corte la luz, algo común durante un incendio. Toma el agua de la fuente y le da la presión para llegar a todos los aspersores.',
+    long:'Motobomba a gasolina de alta presión, de partida manual e independiente de la red eléctrica. Toma el agua de la fuente y le da la presión para llegar a todos los aspersores.',
     view:[[-5.6,2,-3.6],[-8.7,.45,-6.6]],tag:[-8.6,1.05,-6.4]},
   imp:{n:3,color:'#2E2E2E',name:'Línea de impulsión',short:'De la bomba a la cumbrera',
     long:'Tramo flexible de conexión a la motobomba y conducción hasta la vivienda. La red fija sobre la cubierta es de acero galvanizado; los materiales y recorrido se confirman en el diseño.',
     view:[[-1,5,-2],[-7.2,1.6,-5]],tag:[-7.3,.45,-6.4]},
   red:{n:4,color:'#2E2E2E',name:'Red en espina de pescado',short:'Cumbrera y ramales hacia los lados',
-    long:'Una línea principal recorre la cumbrera y de ella bajan ramales por el techo hacia cada aspersor de muro y de terraza. Toda la distribución va por arriba, sin intervenir el interior de la casa.',
+    long:'Una línea de acero galvanizado alimenta los aspersores de techo.',
     view:[[13,13,12],[0,3.2,0]],tag:[-4.5,3.75,-2.2]},
   techo:{n:5,color:'#E84C22',name:'Aspersores de impacto',short:'Cumbrera · alcance ilustrativo',
     long:'Van sobre la cumbrera y giran por pasos. Su alcance depende de la presión, el viento y la boquilla; el radio de 10 m se muestra solo como referencia ilustrativa.',
-    view:[[17,12,17],[0,3,0]],tag:[3,5.8,0]},
-  muro:{n:6,color:'#16A08F',name:'Giratorios de muro',short:'Verticales · por fuera del alero',
-    long:'Montados en vertical por fuera del borde del alero. Cada uno lanza agua en un círculo de 3 m de radio paralelo a la fachada, también hacia arriba: moja el muro, el alero y el borde del techo como una pared de agua continua.',
-    view:[[10,3,-14],[1,2,-4.8]],tag:[0,2.75,-4.85]},
-  terr:{n:7,color:'#E0A21B',name:'Giratorios de terraza',short:'Horizontales · bajo techo',
-    long:'Instalados en horizontal bajo el techo de la terraza. Mojan deck, vigas, pilares y muebles de madera que el aspersor de techo no alcanza porque el mismo techo los tapa.',
-    view:[[5.5,2.2,12.5],[0,1.3,5.6]],tag:[0,1.85,5.7]}
+    view:[[17,12,17],[0,3,0]],tag:[3,5.8,0]}
 };
 const SRC={
   estanque:{name:'Estanque de reserva',short:'Agua dedicada al sistema',
@@ -377,7 +371,7 @@ LISTA.forEach(id=>{const it=INFO[id];const b=document.createElement('button');b.
 const dEye=document.getElementById('d-eye'),dH=document.getElementById('d-h'),dP=document.getElementById('d-p');
 if(SOLO_TECHO){document.getElementById('ttl').textContent='Sistema de techo · '+IMPACT_X.length+' aspersores';document.getElementById('t-curt').style.display='none';
   Object.assign(INFO.red,{name:'Línea de cumbrera',short:'Alimenta los aspersores de impacto',long:'Una línea de acero galvanizado recorre la cumbrera y alimenta los aspersores de impacto. Toda la distribución va por arriba, sin intervenir el interior de la casa.'});}
-const GENERAL_P=SOLO_TECHO?'La motobomba toma agua de la fuente y la sube por la línea de impulsión hasta la cumbrera. Desde ahí alimenta los aspersores de impacto, que forman una cúpula de agua sobre el techo, los aleros y el terreno inmediato.':'La motobomba toma agua de la fuente y la sube por la línea de impulsión hasta la cumbrera. Desde ahí, la red en espina de pescado alimenta los aspersores de impacto, que forman la cúpula, y los giratorios, que forman la cortina de los muros.';
+const GENERAL_P='La motobomba toma agua de la fuente y la sube por la línea de impulsión hasta la cumbrera. Desde ahí alimenta los aspersores de impacto, que humectan zonas del techo y su entorno inmediato según el alcance de diseño; la vista es ilustrativa.';
 let sel=null,xray=false,tw=null,narrow=false,running=true;
 function info(id){return id==='est'?Object.assign({},INFO.est,SRC[source]):INFO[id];}
 function refreshTexts(){LISTA.forEach(id=>{const it=info(id);items[id].querySelector('strong').textContent=it.name;items[id].querySelector('span').textContent=it.short;

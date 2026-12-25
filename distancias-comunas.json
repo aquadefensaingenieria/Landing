@@ -1,0 +1,1773 @@
+{
+  "meta": {
+    "origin": "Centro de Concepción, Plaza de la Independencia (-73.0498,-36.8270)",
+    "method": "Rutas OSRM / OpenStreetMap, distancias en metros de la ruta más rápida de conducción; destino edificio municipal SUBDERE. Redondeo al km más próximo; aproximación, no dirección exacta. Islas o comunas con logística especial pendientes de revisión. Para siete comunas de Osorno se utilizaron datos de matriz vial abierta (centro poblacional en vez de municipio) y se excluyeron rutas que incluyen transbordo. Cálculos interiores estimados, revisar sector exacto y casos cercanos a 50 km.",
+    "sources": [
+      "https://geoportal.cl/geoportal/catalog/35603/municipios",
+      "https://project-osrm.org/",
+      "https://www.openstreetmap.org/copyright",
+      "https://github.com/DavidSlva/matriz-distancias-comunales/releases/tag/v2026.09.02.2"
+    ],
+    "as_of": "2026-12-25",
+    "threshold_km": 50,
+    "attribution": "Municipios: SUBDERE / Geoportal de Chile. Rutas: OSRM, © colaboradores de OpenStreetMap (ODbL 1.0). Matriz vial complementaria: DavidSlva/matriz-distancias-comunales, contiene información BCN, WorldPop CC-BY 4.0 y OSM ODbL.",
+    "data_license": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "distances": {
+    "pozo almonte": 2325,
+    "pica": 2316,
+    "antofagasta": 1831,
+    "mejillones": 1901,
+    "calama": 2026,
+    "tocopilla": 2022,
+    "copiapo": 1302,
+    "chanaral": 1458,
+    "huasco": 1203,
+    "la serena": 968,
+    "coquimbo": 957,
+    "vicuna": 1029,
+    "illapel": 778,
+    "canela": 790,
+    "los vilos": 721,
+    "salamanca": 797,
+    "ovalle": 902,
+    "combarbala": 849,
+    "monte patria": 908,
+    "punitaqui": 907,
+    "valparaiso": 607,
+    "casablanca": 566,
+    "concon": 624,
+    "puchuncavi": 639,
+    "quintero": 656,
+    "vina del mar": 608,
+    "los andes": 576,
+    "calle larga": 572,
+    "la ligua": 648,
+    "cabildo": 668,
+    "papudo": 664,
+    "quillota": 622,
+    "calera": 612,
+    "hijuelas": 604,
+    "la cruz": 615,
+    "nogales": 613,
+    "san antonio": 507,
+    "algarrobo": 579,
+    "cartagena": 554,
+    "san felipe": 585,
+    "catemu": 595,
+    "panquehue": 604,
+    "santa maria": 590,
+    "quilpue": 608,
+    "olmue": 595,
+    "villa alemana": 605,
+    "peumo": 396,
+    "rengo": 386,
+    "requinoa": 399,
+    "san vicente": 386,
+    "pichilemu": 411,
+    "san fernando": 363,
+    "santa cruz": 364,
+    "talca": 249,
+    "constitucion": 307,
+    "cauquenes": 141,
+    "curico": 309,
+    "molina": 298,
+    "teno": 326,
+    "vichuquen": 343,
+    "linares": 201,
+    "longavi": 183,
+    "parral": 160,
+    "san javier": 228,
+    "concepcion": 0,
+    "coronel": 25,
+    "chiguayante": 12,
+    "florida": 50,
+    "hualqui": 24,
+    "lota": 39,
+    "penco": 12,
+    "san pedro de la paz": 6,
+    "talcahuano": 18,
+    "hualpen": 7,
+    "lebu": 142,
+    "arauco": 71,
+    "canete": 135,
+    "contulmo": 170,
+    "curanilahue": 93,
+    "los alamos": 116,
+    "los angeles": 129,
+    "cabrero": 73,
+    "laja": 100,
+    "mulchen": 161,
+    "nacimiento": 102,
+    "negrete": 156,
+    "santa barbara": 171,
+    "tucapel": 122,
+    "yumbel": 70,
+    "chillan": 99,
+    "bulnes": 97,
+    "chillan viejo": 95,
+    "el carmen": 130,
+    "pemuco": 111,
+    "quillon": 75,
+    "san carlos": 123,
+    "san ignacio": 124,
+    "yungay": 114,
+    "temuco": 294,
+    "cunco": 351,
+    "freire": 321,
+    "galvarino": 282,
+    "gorbea": 337,
+    "loncoche": 376,
+    "melipeuco": 384,
+    "nueva imperial": 335,
+    "padre las casas": 299,
+    "pitrufquen": 324,
+    "saavedra": 269,
+    "teodoro schmidt": 364,
+    "vilcun": 310,
+    "villarrica": 374,
+    "collipulli": 195,
+    "ercilla": 209,
+    "lonquimay": 352,
+    "los sauces": 207,
+    "lumaco": 231,
+    "renaico": 161,
+    "puerto montt": 647,
+    "calbuco": 696,
+    "fresia": 632,
+    "los muermos": 668,
+    "llanquihue": 621,
+    "puerto varas": 629,
+    "castro": null,
+    "ancud": null,
+    "quellon": null,
+    "quinchao": null,
+    "osorno": 542,
+    "purranque": 578,
+    "rio negro": 571,
+    "san pablo": 521,
+    "chaiten": null,
+    "punta arenas": null,
+    "cabo de hornos": null,
+    "porvenir": null,
+    "natales": null,
+    "cerrillos": 496,
+    "cerro navia": 503,
+    "conchali": 506,
+    "el bosque": 489,
+    "huechuraba": 515,
+    "independencia": 503,
+    "la florida": 498,
+    "la pintana": 491,
+    "las condes": 510,
+    "lo barnechea": 520,
+    "lo prado": 502,
+    "macul": 502,
+    "maipu": 495,
+    "nunoa": 507,
+    "penalolen": 506,
+    "providencia": 509,
+    "pudahuel": 501,
+    "quilicura": 513,
+    "quinta normal": 501,
+    "recoleta": 506,
+    "renca": 504,
+    "san joaquin": 497,
+    "san ramon": 496,
+    "puente alto": 489,
+    "pirque": 488,
+    "san jose de maipo": 516,
+    "lampa": 526,
+    "tiltil": 557,
+    "san bernardo": 482,
+    "buin": 466,
+    "calera de tango": 482,
+    "paine": 458,
+    "alhue": 472,
+    "maria pinto": 544,
+    "talagante": 485,
+    "el monte": 491,
+    "isla de maipo": 475,
+    "padre hurtado": 495,
+    "penaflor": 492,
+    "valdivia": 462,
+    "corral": null,
+    "lanco": 393,
+    "los lagos": 455,
+    "mariquina": 416,
+    "paillaco": 481,
+    "la union": 519,
+    "lago ranco": 533,
+    "rio bueno": 513,
+    "iquique": 2252,
+    "alto hospicio": 2262,
+    "camina": 2473,
+    "colchane": 2517,
+    "huara": 2357,
+    "sierra gorda": 1884,
+    "taltal": 1604,
+    "ollague": 2223,
+    "san pedro de atacama": 2122,
+    "maria elena": 2017,
+    "caldera": 1368,
+    "tierra amarilla": 1302,
+    "diego de almagro": 1444,
+    "vallenar": 1160,
+    "alto del carmen": 1192,
+    "freirina": 1186,
+    "andacollo": 976,
+    "la higuera": 1026,
+    "paiguano": 1054,
+    "rio hurtado": 941,
+    "juan fernandez": null,
+    "isla de pascua": null,
+    "rinconada": 573,
+    "san esteban": 580,
+    "petorca": 699,
+    "zapallar": 664,
+    "el quisco": 577,
+    "el tabo": 561,
+    "santo domingo": 503,
+    "llaillay": 584,
+    "putaendo": 599,
+    "limache": 615,
+    "rancagua": 417,
+    "codegua": 441,
+    "coinco": 412,
+    "coltauco": 410,
+    "donihue": 430,
+    "graneros": 428,
+    "las cabras": 414,
+    "machali": 422,
+    "malloa": 381,
+    "mostazal": 439,
+    "el olivar": 412,
+    "pichidegua": 411,
+    "quinta de tilcoco": 399,
+    "la estrella": 427,
+    "litueche": 441,
+    "marchihue": 402,
+    "navidad": 472,
+    "paredones": 367,
+    "chepica": 349,
+    "chimbarongo": 347,
+    "lolol": 348,
+    "nancagua": 359,
+    "palmilla": 368,
+    "peralillo": 386,
+    "placilla": 371,
+    "pumanque": 367,
+    "curepto": 321,
+    "empedrado": 202,
+    "maule": 237,
+    "pelarco": 270,
+    "pencahue": 263,
+    "rio claro": 294,
+    "san clemente": 260,
+    "san rafael": 264,
+    "chanco": 183,
+    "pelluhue": 177,
+    "hualane": 315,
+    "licanten": 334,
+    "rauco": 321,
+    "romeral": 319,
+    "sagrada familia": 312,
+    "colbun": 229,
+    "retiro": 170,
+    "villa alegre": 221,
+    "yerbas buenas": 213,
+    "santa juana": 51,
+    "tome": 29,
+    "tirua": 202,
+    "antuco": 187,
+    "quilaco": 175,
+    "quilleco": 163,
+    "san rosendo": 98,
+    "alto biobio": 219,
+    "cobquecura": 125,
+    "coelemu": 59,
+    "coihueco": 131,
+    "ninhue": 111,
+    "niquen": 144,
+    "pinto": 120,
+    "portezuelo": 88,
+    "quirihue": 91,
+    "ranquil": 67,
+    "san fabian": 165,
+    "san nicolas": 121,
+    "treguaco": 68,
+    "carahue": 356,
+    "curarrehue": 435,
+    "lautaro": 269,
+    "perquenco": 252,
+    "pucon": 399,
+    "tolten": 390,
+    "cholchol": 307,
+    "angol": 181,
+    "curacautin": 287,
+    "puren": 230,
+    "traiguen": 242,
+    "victoria": 232,
+    "cochamo": null,
+    "frutillar": 608,
+    "maullin": 713,
+    "chonchi": null,
+    "curaco de velez": null,
+    "dalcahue": null,
+    "puqueldon": null,
+    "queilen": null,
+    "quemchi": null,
+    "puerto octay": 595,
+    "puyehue": 582,
+    "san juan de la costa": 591,
+    "futaleufu": null,
+    "hualaihue": null,
+    "palena": null,
+    "coihayque": null,
+    "lago verde": null,
+    "aisen": null,
+    "cisnes": null,
+    "guaitecas": null,
+    "cochrane": null,
+    "o'higgins": null,
+    "tortel": null,
+    "chile chico": null,
+    "rio ibanez": null,
+    "laguna blanca": null,
+    "rio verde": null,
+    "san gregorio": null,
+    "primavera": null,
+    "timaukel": null,
+    "torres del paine": null,
+    "santiago": 502,
+    "estacion central": 497,
+    "la cisterna": 492,
+    "la granja": 495,
+    "la reina": 508,
+    "lo espejo": 490,
+    "pedro aguirre cerda": 495,
+    "san miguel": 496,
+    "vitacura": 512,
+    "colina": 528,
+    "melipilla": 514,
+    "curacavi": 538,
+    "san pedro": 468,
+    "mafil": 426,
+    "panguipulli": 440,
+    "futrono": 505,
+    "arica": 2590,
+    "camarones": 2485,
+    "putre": 2720,
+    "general lagos": 2841,
+    "antartica": null
+  },
+  "cut": {
+    "01401": {
+      "name": "Pozo Almonte",
+      "km": 2325
+    },
+    "01405": {
+      "name": "Pica",
+      "km": 2316
+    },
+    "02101": {
+      "name": "Antofagasta",
+      "km": 1831
+    },
+    "02102": {
+      "name": "Mejillones",
+      "km": 1901
+    },
+    "02201": {
+      "name": "Calama",
+      "km": 2026
+    },
+    "02301": {
+      "name": "Tocopilla",
+      "km": 2022
+    },
+    "03101": {
+      "name": "Copiapó",
+      "km": 1302
+    },
+    "03201": {
+      "name": "Chañaral",
+      "km": 1458
+    },
+    "03304": {
+      "name": "Huasco",
+      "km": 1203
+    },
+    "04101": {
+      "name": "La Serena",
+      "km": 968
+    },
+    "04102": {
+      "name": "Coquimbo",
+      "km": 957
+    },
+    "04106": {
+      "name": "Vicuña",
+      "km": 1029
+    },
+    "04201": {
+      "name": "Illapel",
+      "km": 778
+    },
+    "04202": {
+      "name": "Canela",
+      "km": 790
+    },
+    "04203": {
+      "name": "Los Vilos",
+      "km": 721
+    },
+    "04204": {
+      "name": "Salamanca",
+      "km": 797
+    },
+    "04301": {
+      "name": "Ovalle",
+      "km": 902
+    },
+    "04302": {
+      "name": "Combarbalá",
+      "km": 849
+    },
+    "04303": {
+      "name": "Monte Patria",
+      "km": 908
+    },
+    "04304": {
+      "name": "Punitaqui",
+      "km": 907
+    },
+    "05101": {
+      "name": "Valparaíso",
+      "km": 607
+    },
+    "05102": {
+      "name": "Casablanca",
+      "km": 566
+    },
+    "05103": {
+      "name": "Concón",
+      "km": 624
+    },
+    "05105": {
+      "name": "Puchuncaví",
+      "km": 639
+    },
+    "05107": {
+      "name": "Quintero",
+      "km": 656
+    },
+    "05109": {
+      "name": "Viña Del Mar",
+      "km": 608
+    },
+    "05301": {
+      "name": "Los Andes",
+      "km": 576
+    },
+    "05302": {
+      "name": "Calle Larga",
+      "km": 572
+    },
+    "05401": {
+      "name": "La Ligua",
+      "km": 648
+    },
+    "05402": {
+      "name": "Cabildo",
+      "km": 668
+    },
+    "05403": {
+      "name": "Papudo",
+      "km": 664
+    },
+    "05501": {
+      "name": "Quillota",
+      "km": 622
+    },
+    "05502": {
+      "name": "Calera",
+      "km": 612
+    },
+    "05503": {
+      "name": "Hijuelas",
+      "km": 604
+    },
+    "05504": {
+      "name": "La Cruz",
+      "km": 615
+    },
+    "05506": {
+      "name": "Nogales",
+      "km": 613
+    },
+    "05601": {
+      "name": "San Antonio",
+      "km": 507
+    },
+    "05602": {
+      "name": "Algarrobo",
+      "km": 579
+    },
+    "05603": {
+      "name": "Cartagena",
+      "km": 554
+    },
+    "05701": {
+      "name": "San Felipe",
+      "km": 585
+    },
+    "05702": {
+      "name": "Catemu",
+      "km": 595
+    },
+    "05704": {
+      "name": "Panquehue",
+      "km": 604
+    },
+    "05706": {
+      "name": "Santa María",
+      "km": 590
+    },
+    "05801": {
+      "name": "Quilpué",
+      "km": 608
+    },
+    "05803": {
+      "name": "Olmué",
+      "km": 595
+    },
+    "05804": {
+      "name": "Villa Alemana",
+      "km": 605
+    },
+    "06112": {
+      "name": "Peumo",
+      "km": 396
+    },
+    "06115": {
+      "name": "Rengo",
+      "km": 386
+    },
+    "06116": {
+      "name": "Requinoa",
+      "km": 399
+    },
+    "06117": {
+      "name": "San Vicente",
+      "km": 386
+    },
+    "06201": {
+      "name": "Pichilemu",
+      "km": 411
+    },
+    "06301": {
+      "name": "San Fernando",
+      "km": 363
+    },
+    "06310": {
+      "name": "Santa Cruz",
+      "km": 364
+    },
+    "07101": {
+      "name": "Talca",
+      "km": 249
+    },
+    "07102": {
+      "name": "Constitución",
+      "km": 307
+    },
+    "07201": {
+      "name": "Cauquenes",
+      "km": 141
+    },
+    "07301": {
+      "name": "Curicó",
+      "km": 309
+    },
+    "07304": {
+      "name": "Molina",
+      "km": 298
+    },
+    "07308": {
+      "name": "Teno",
+      "km": 326
+    },
+    "07309": {
+      "name": "Vichuquén",
+      "km": 343
+    },
+    "07401": {
+      "name": "Linares",
+      "km": 201
+    },
+    "07403": {
+      "name": "Longaví",
+      "km": 183
+    },
+    "07404": {
+      "name": "Parral",
+      "km": 160
+    },
+    "07406": {
+      "name": "San Javier",
+      "km": 228
+    },
+    "08101": {
+      "name": "Concepción",
+      "km": 0
+    },
+    "08102": {
+      "name": "Coronel",
+      "km": 25
+    },
+    "08103": {
+      "name": "Chiguayante",
+      "km": 12
+    },
+    "08104": {
+      "name": "Florida",
+      "km": 50
+    },
+    "08105": {
+      "name": "Hualqui",
+      "km": 24
+    },
+    "08106": {
+      "name": "Lota",
+      "km": 39
+    },
+    "08107": {
+      "name": "Penco",
+      "km": 12
+    },
+    "08108": {
+      "name": "San Pedro de la Paz",
+      "km": 6
+    },
+    "08110": {
+      "name": "Talcahuano",
+      "km": 18
+    },
+    "08112": {
+      "name": "Hualpén",
+      "km": 7
+    },
+    "08201": {
+      "name": "Lebu",
+      "km": 142
+    },
+    "08202": {
+      "name": "Arauco",
+      "km": 71
+    },
+    "08203": {
+      "name": "Cañete",
+      "km": 135
+    },
+    "08204": {
+      "name": "Contulmo",
+      "km": 170
+    },
+    "08205": {
+      "name": "Curanilahue",
+      "km": 93
+    },
+    "08206": {
+      "name": "Los Alamos",
+      "km": 116
+    },
+    "08301": {
+      "name": "Los Angeles",
+      "km": 129
+    },
+    "08303": {
+      "name": "Cabrero",
+      "km": 73
+    },
+    "08304": {
+      "name": "Laja",
+      "km": 100
+    },
+    "08305": {
+      "name": "Mulchén",
+      "km": 161
+    },
+    "08306": {
+      "name": "Nacimiento",
+      "km": 102
+    },
+    "08307": {
+      "name": "Negrete",
+      "km": 156
+    },
+    "08311": {
+      "name": "Santa Bárbara",
+      "km": 171
+    },
+    "08312": {
+      "name": "Tucapel",
+      "km": 122
+    },
+    "08313": {
+      "name": "Yumbel",
+      "km": 70
+    },
+    "16101": {
+      "name": "Chillán",
+      "km": 99
+    },
+    "16102": {
+      "name": "Bulnes",
+      "km": 97
+    },
+    "16103": {
+      "name": "Chillán Viejo",
+      "km": 95
+    },
+    "16104": {
+      "name": "El Carmen",
+      "km": 130
+    },
+    "16105": {
+      "name": "Pemuco",
+      "km": 111
+    },
+    "16107": {
+      "name": "Quillón",
+      "km": 75
+    },
+    "16301": {
+      "name": "San Carlos",
+      "km": 123
+    },
+    "16108": {
+      "name": "San Ignacio",
+      "km": 124
+    },
+    "16109": {
+      "name": "Yungay",
+      "km": 114
+    },
+    "09101": {
+      "name": "Temuco",
+      "km": 294
+    },
+    "09103": {
+      "name": "Cunco",
+      "km": 351
+    },
+    "09105": {
+      "name": "Freire",
+      "km": 321
+    },
+    "09106": {
+      "name": "Galvarino",
+      "km": 282
+    },
+    "09107": {
+      "name": "Gorbea",
+      "km": 337
+    },
+    "09109": {
+      "name": "Loncoche",
+      "km": 376
+    },
+    "09110": {
+      "name": "Melipeuco",
+      "km": 384
+    },
+    "09111": {
+      "name": "Nueva Imperial",
+      "km": 335
+    },
+    "09112": {
+      "name": "Padre Las Casas",
+      "km": 299
+    },
+    "09114": {
+      "name": "Pitrufquén",
+      "km": 324
+    },
+    "09116": {
+      "name": "Saavedra",
+      "km": 269
+    },
+    "09117": {
+      "name": "Teodoro Schmidt",
+      "km": 364
+    },
+    "09119": {
+      "name": "Vilcún",
+      "km": 310
+    },
+    "09120": {
+      "name": "Villarrica",
+      "km": 374
+    },
+    "09202": {
+      "name": "Collipulli",
+      "km": 195
+    },
+    "09204": {
+      "name": "Ercilla",
+      "km": 209
+    },
+    "09205": {
+      "name": "Lonquimay",
+      "km": 352
+    },
+    "09206": {
+      "name": "Los Sauces",
+      "km": 207
+    },
+    "09207": {
+      "name": "Lumaco",
+      "km": 231
+    },
+    "09209": {
+      "name": "Renaico",
+      "km": 161
+    },
+    "10101": {
+      "name": "Puerto Montt",
+      "km": 647
+    },
+    "10102": {
+      "name": "Calbuco",
+      "km": 696
+    },
+    "10104": {
+      "name": "Fresia",
+      "km": 632
+    },
+    "10106": {
+      "name": "Los Muermos",
+      "km": 668
+    },
+    "10107": {
+      "name": "Llanquihue",
+      "km": 621
+    },
+    "10109": {
+      "name": "Puerto Varas",
+      "km": 629
+    },
+    "10201": {
+      "name": "Castro",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10202": {
+      "name": "Ancud",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10208": {
+      "name": "Quellón",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10210": {
+      "name": "Quinchao",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10301": {
+      "name": "Osorno",
+      "km": 542,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10303": {
+      "name": "Purranque",
+      "km": 578,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10305": {
+      "name": "Río Negro",
+      "km": 571,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10307": {
+      "name": "San Pablo",
+      "km": 521,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10401": {
+      "name": "Chaitén",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "12101": {
+      "name": "Punta Arenas",
+      "km": null
+    },
+    "12201": {
+      "name": "Cabo de Hornos",
+      "km": null
+    },
+    "12301": {
+      "name": "Porvenir",
+      "km": null
+    },
+    "12401": {
+      "name": "Natales",
+      "km": null
+    },
+    "13102": {
+      "name": "Cerrillos",
+      "km": 496
+    },
+    "13103": {
+      "name": "Cerro Navia",
+      "km": 503
+    },
+    "13104": {
+      "name": "Conchalí",
+      "km": 506
+    },
+    "13105": {
+      "name": "El Bosque",
+      "km": 489
+    },
+    "13107": {
+      "name": "Huechuraba",
+      "km": 515
+    },
+    "13108": {
+      "name": "Independencia",
+      "km": 503
+    },
+    "13110": {
+      "name": "La Florida",
+      "km": 498
+    },
+    "13112": {
+      "name": "La Pintana",
+      "km": 491
+    },
+    "13114": {
+      "name": "Las Condes",
+      "km": 510
+    },
+    "13115": {
+      "name": "Lo Barnechea",
+      "km": 520
+    },
+    "13117": {
+      "name": "Lo Prado",
+      "km": 502
+    },
+    "13118": {
+      "name": "Macul",
+      "km": 502
+    },
+    "13119": {
+      "name": "Maipú",
+      "km": 495
+    },
+    "13120": {
+      "name": "Ñuñoa",
+      "km": 507
+    },
+    "13122": {
+      "name": "Peñalolén",
+      "km": 506
+    },
+    "13123": {
+      "name": "Providencia",
+      "km": 509
+    },
+    "13124": {
+      "name": "Pudahuel",
+      "km": 501
+    },
+    "13125": {
+      "name": "Quilicura",
+      "km": 513
+    },
+    "13126": {
+      "name": "Quinta Normal",
+      "km": 501
+    },
+    "13127": {
+      "name": "Recoleta",
+      "km": 506
+    },
+    "13128": {
+      "name": "Renca",
+      "km": 504
+    },
+    "13129": {
+      "name": "San Joaquín",
+      "km": 497
+    },
+    "13131": {
+      "name": "San Ramón",
+      "km": 496
+    },
+    "13201": {
+      "name": "Puente Alto",
+      "km": 489
+    },
+    "13202": {
+      "name": "Pirque",
+      "km": 488
+    },
+    "13203": {
+      "name": "San José De Maipo",
+      "km": 516
+    },
+    "13302": {
+      "name": "Lampa",
+      "km": 526
+    },
+    "13303": {
+      "name": "Tiltil",
+      "km": 557
+    },
+    "13401": {
+      "name": "San Bernardo",
+      "km": 482
+    },
+    "13402": {
+      "name": "Buin",
+      "km": 466
+    },
+    "13403": {
+      "name": "Calera De Tango",
+      "km": 482
+    },
+    "13404": {
+      "name": "Paine",
+      "km": 458
+    },
+    "13502": {
+      "name": "Alhué",
+      "km": 472
+    },
+    "13504": {
+      "name": "María Pinto",
+      "km": 544
+    },
+    "13601": {
+      "name": "Talagante",
+      "km": 485
+    },
+    "13602": {
+      "name": "El Monte",
+      "km": 491
+    },
+    "13603": {
+      "name": "Isla De Maipo",
+      "km": 475
+    },
+    "13604": {
+      "name": "Padre Hurtado",
+      "km": 495
+    },
+    "13605": {
+      "name": "Peñaflor",
+      "km": 492
+    },
+    "14101": {
+      "name": "Valdivia",
+      "km": 462
+    },
+    "14102": {
+      "name": "Corral",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "14103": {
+      "name": "Lanco",
+      "km": 393
+    },
+    "14104": {
+      "name": "Los Lagos",
+      "km": 455
+    },
+    "14106": {
+      "name": "Mariquina",
+      "km": 416
+    },
+    "14107": {
+      "name": "Paillaco",
+      "km": 481
+    },
+    "14201": {
+      "name": "La Unión",
+      "km": 519
+    },
+    "14203": {
+      "name": "Lago Ranco",
+      "km": 533
+    },
+    "14204": {
+      "name": "Río Bueno",
+      "km": 513
+    },
+    "01101": {
+      "name": "Iquique",
+      "km": 2252
+    },
+    "01107": {
+      "name": "Alto Hospicio",
+      "km": 2262
+    },
+    "01402": {
+      "name": "Camiña",
+      "km": 2473
+    },
+    "01403": {
+      "name": "Colchane",
+      "km": 2517
+    },
+    "01404": {
+      "name": "Huara",
+      "km": 2357
+    },
+    "02103": {
+      "name": "Sierra Gorda",
+      "km": 1884
+    },
+    "02104": {
+      "name": "Taltal",
+      "km": 1604
+    },
+    "02202": {
+      "name": "Ollague",
+      "km": 2223
+    },
+    "02203": {
+      "name": "San Pedro De Atacama",
+      "km": 2122
+    },
+    "02302": {
+      "name": "María Elena",
+      "km": 2017
+    },
+    "03102": {
+      "name": "Caldera",
+      "km": 1368
+    },
+    "03103": {
+      "name": "Tierra Amarilla",
+      "km": 1302
+    },
+    "03202": {
+      "name": "Diego De Almagro",
+      "km": 1444
+    },
+    "03301": {
+      "name": "Vallenar",
+      "km": 1160
+    },
+    "03302": {
+      "name": "Alto Del Carmen",
+      "km": 1192
+    },
+    "03303": {
+      "name": "Freirina",
+      "km": 1186
+    },
+    "04103": {
+      "name": "Andacollo",
+      "km": 976
+    },
+    "04104": {
+      "name": "La Higuera",
+      "km": 1026
+    },
+    "04105": {
+      "name": "Paiguano",
+      "km": 1054
+    },
+    "04305": {
+      "name": "Río Hurtado",
+      "km": 941
+    },
+    "05104": {
+      "name": "Juan Fernández",
+      "km": null
+    },
+    "05201": {
+      "name": "Isla De Pascua",
+      "km": null
+    },
+    "05303": {
+      "name": "Rinconada",
+      "km": 573
+    },
+    "05304": {
+      "name": "San Esteban",
+      "km": 580
+    },
+    "05404": {
+      "name": "Petorca",
+      "km": 699
+    },
+    "05405": {
+      "name": "Zapallar",
+      "km": 664
+    },
+    "05604": {
+      "name": "El Quisco",
+      "km": 577
+    },
+    "05605": {
+      "name": "El Tabo",
+      "km": 561
+    },
+    "05606": {
+      "name": "Santo Domingo",
+      "km": 503
+    },
+    "05703": {
+      "name": "Llaillay",
+      "km": 584
+    },
+    "05705": {
+      "name": "Putaendo",
+      "km": 599
+    },
+    "05802": {
+      "name": "Limache",
+      "km": 615
+    },
+    "06101": {
+      "name": "Rancagua",
+      "km": 417
+    },
+    "06102": {
+      "name": "Codegua",
+      "km": 441
+    },
+    "06103": {
+      "name": "Coinco",
+      "km": 412
+    },
+    "06104": {
+      "name": "Coltauco",
+      "km": 410
+    },
+    "06105": {
+      "name": "Doñihue",
+      "km": 430
+    },
+    "06106": {
+      "name": "Graneros",
+      "km": 428
+    },
+    "06107": {
+      "name": "Las Cabras",
+      "km": 414
+    },
+    "06108": {
+      "name": "Machali",
+      "km": 422
+    },
+    "06109": {
+      "name": "Malloa",
+      "km": 381
+    },
+    "06110": {
+      "name": "Mostazal",
+      "km": 439
+    },
+    "06111": {
+      "name": "El Olivar",
+      "km": 412
+    },
+    "06113": {
+      "name": "Pichidegua",
+      "km": 411
+    },
+    "06114": {
+      "name": "Quinta De Tilcoco",
+      "km": 399
+    },
+    "06202": {
+      "name": "La Estrella",
+      "km": 427
+    },
+    "06203": {
+      "name": "Litueche",
+      "km": 441
+    },
+    "06204": {
+      "name": "Marchihue",
+      "km": 402
+    },
+    "06205": {
+      "name": "Navidad",
+      "km": 472
+    },
+    "06206": {
+      "name": "Paredones",
+      "km": 367
+    },
+    "06302": {
+      "name": "Chépica",
+      "km": 349
+    },
+    "06303": {
+      "name": "Chimbarongo",
+      "km": 347
+    },
+    "06304": {
+      "name": "Lolol",
+      "km": 348
+    },
+    "06305": {
+      "name": "Nancagua",
+      "km": 359
+    },
+    "06306": {
+      "name": "Palmilla",
+      "km": 368
+    },
+    "06307": {
+      "name": "Peralillo",
+      "km": 386
+    },
+    "06308": {
+      "name": "Placilla",
+      "km": 371
+    },
+    "06309": {
+      "name": "Pumanque",
+      "km": 367
+    },
+    "07103": {
+      "name": "Curepto",
+      "km": 321
+    },
+    "07104": {
+      "name": "Empedrado",
+      "km": 202
+    },
+    "07105": {
+      "name": "Maule",
+      "km": 237
+    },
+    "07106": {
+      "name": "Pelarco",
+      "km": 270
+    },
+    "07107": {
+      "name": "Pencahue",
+      "km": 263
+    },
+    "07108": {
+      "name": "Río Claro",
+      "km": 294
+    },
+    "07109": {
+      "name": "San Clemente",
+      "km": 260
+    },
+    "07110": {
+      "name": "San Rafael",
+      "km": 264
+    },
+    "07202": {
+      "name": "Chanco",
+      "km": 183
+    },
+    "07203": {
+      "name": "Pelluhue",
+      "km": 177
+    },
+    "07302": {
+      "name": "Hualañe",
+      "km": 315
+    },
+    "07303": {
+      "name": "Licantén",
+      "km": 334
+    },
+    "07305": {
+      "name": "Rauco",
+      "km": 321
+    },
+    "07306": {
+      "name": "Romeral",
+      "km": 319
+    },
+    "07307": {
+      "name": "Sagrada Familia",
+      "km": 312
+    },
+    "07402": {
+      "name": "Colbún",
+      "km": 229
+    },
+    "07405": {
+      "name": "Retiro",
+      "km": 170
+    },
+    "07407": {
+      "name": "Villa Alegre",
+      "km": 221
+    },
+    "07408": {
+      "name": "Yerbas Buenas",
+      "km": 213
+    },
+    "08109": {
+      "name": "Santa Juana",
+      "km": 51
+    },
+    "08111": {
+      "name": "Tomé",
+      "km": 29
+    },
+    "08207": {
+      "name": "Tirua",
+      "km": 202
+    },
+    "08302": {
+      "name": "Antuco",
+      "km": 187
+    },
+    "08308": {
+      "name": "Quilaco",
+      "km": 175
+    },
+    "08309": {
+      "name": "Quilleco",
+      "km": 163
+    },
+    "08310": {
+      "name": "San Rosendo",
+      "km": 98
+    },
+    "08314": {
+      "name": "Alto Biobío",
+      "km": 219
+    },
+    "16202": {
+      "name": "Cobquecura",
+      "km": 125
+    },
+    "16203": {
+      "name": "Coelemu",
+      "km": 59
+    },
+    "16302": {
+      "name": "Coihueco",
+      "km": 131
+    },
+    "16204": {
+      "name": "Ninhue",
+      "km": 111
+    },
+    "16303": {
+      "name": "Ñiquén",
+      "km": 144
+    },
+    "16106": {
+      "name": "Pinto",
+      "km": 120
+    },
+    "16205": {
+      "name": "Portezuelo",
+      "km": 88
+    },
+    "16201": {
+      "name": "Quirihue",
+      "km": 91
+    },
+    "16206": {
+      "name": "Ranquil",
+      "km": 67
+    },
+    "16304": {
+      "name": "San Fabián",
+      "km": 165
+    },
+    "16305": {
+      "name": "San Nicolás",
+      "km": 121
+    },
+    "16207": {
+      "name": "Treguaco",
+      "km": 68
+    },
+    "09102": {
+      "name": "Carahue",
+      "km": 356
+    },
+    "09104": {
+      "name": "Curarrehue",
+      "km": 435
+    },
+    "09108": {
+      "name": "Lautaro",
+      "km": 269
+    },
+    "09113": {
+      "name": "Perquenco",
+      "km": 252
+    },
+    "09115": {
+      "name": "Pucón",
+      "km": 399
+    },
+    "09118": {
+      "name": "Toltén",
+      "km": 390
+    },
+    "09121": {
+      "name": "Cholchol",
+      "km": 307
+    },
+    "09201": {
+      "name": "Angol",
+      "km": 181
+    },
+    "09203": {
+      "name": "Curacautín",
+      "km": 287
+    },
+    "09208": {
+      "name": "Puren",
+      "km": 230
+    },
+    "09210": {
+      "name": "Traiguén",
+      "km": 242
+    },
+    "09211": {
+      "name": "Victoria",
+      "km": 232
+    },
+    "10103": {
+      "name": "Cochamó",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10105": {
+      "name": "Frutillar",
+      "km": 608
+    },
+    "10108": {
+      "name": "Maullín",
+      "km": 713
+    },
+    "10203": {
+      "name": "Chonchi",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10204": {
+      "name": "Curaco de Velez",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10205": {
+      "name": "Dalcahue",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10206": {
+      "name": "Puqueldón",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10207": {
+      "name": "Queilén",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10209": {
+      "name": "Quemchi",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10302": {
+      "name": "Puerto Octay",
+      "km": 595,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10304": {
+      "name": "Puyehue",
+      "km": 582,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10306": {
+      "name": "San Juan de la Costa",
+      "km": 591,
+      "source": "matriz vial población ponderada, validación referencial"
+    },
+    "10402": {
+      "name": "Futaleufú",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10403": {
+      "name": "Hualaihue",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "10404": {
+      "name": "Palena",
+      "km": null,
+      "reason": "requiere transbordo/logística por confirmar"
+    },
+    "11101": {
+      "name": "Coihayque",
+      "km": null
+    },
+    "11102": {
+      "name": "Lago Verde",
+      "km": null
+    },
+    "11201": {
+      "name": "Aisén",
+      "km": null
+    },
+    "11202": {
+      "name": "Cisnes",
+      "km": null
+    },
+    "11203": {
+      "name": "Guaitecas",
+      "km": null
+    },
+    "11301": {
+      "name": "Cochrane",
+      "km": null
+    },
+    "11302": {
+      "name": "O'Higgins",
+      "km": null
+    },
+    "11303": {
+      "name": "Tortel",
+      "km": null
+    },
+    "11401": {
+      "name": "Chile Chico",
+      "km": null
+    },
+    "11402": {
+      "name": "Río Ibáñez",
+      "km": null
+    },
+    "12102": {
+      "name": "Laguna Blanca",
+      "km": null
+    },
+    "12103": {
+      "name": "Río Verde",
+      "km": null
+    },
+    "12104": {
+      "name": "San Gregorio",
+      "km": null
+    },
+    "12302": {
+      "name": "Primavera",
+      "km": null
+    },
+    "12303": {
+      "name": "Timaukel",
+      "km": null
+    },
+    "12402": {
+      "name": "Torres del Paine",
+      "km": null
+    },
+    "13101": {
+      "name": "Santiago",
+      "km": 502
+    },
+    "13106": {
+      "name": "Estación Central",
+      "km": 497
+    },
+    "13109": {
+      "name": "La Cisterna",
+      "km": 492
+    },
+    "13111": {
+      "name": "La Granja",
+      "km": 495
+    },
+    "13113": {
+      "name": "La Reina",
+      "km": 508
+    },
+    "13116": {
+      "name": "Lo Espejo",
+      "km": 490
+    },
+    "13121": {
+      "name": "Pedro Aguirre Cerda",
+      "km": 495
+    },
+    "13130": {
+      "name": "San Miguel",
+      "km": 496
+    },
+    "13132": {
+      "name": "Vitacura",
+      "km": 512
+    },
+    "13301": {
+      "name": "Colina",
+      "km": 528
+    },
+    "13501": {
+      "name": "Melipilla",
+      "km": 514
+    },
+    "13503": {
+      "name": "Curacaví",
+      "km": 538
+    },
+    "13505": {
+      "name": "San Pedro",
+      "km": 468
+    },
+    "14105": {
+      "name": "Máfil",
+      "km": 426
+    },
+    "14108": {
+      "name": "Panguipulli",
+      "km": 440
+    },
+    "14202": {
+      "name": "Futrono",
+      "km": 505
+    },
+    "15101": {
+      "name": "Arica",
+      "km": 2590
+    },
+    "15102": {
+      "name": "Camarones",
+      "km": 2485
+    },
+    "15201": {
+      "name": "Putre",
+      "km": 2720
+    },
+    "15202": {
+      "name": "General Lagos",
+      "km": 2841
+    },
+    "12202": {
+      "name": "Antártica",
+      "km": null
+    }
+  }
+}
