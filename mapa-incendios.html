@@ -333,13 +333,14 @@ const status=document.getElementById('fire-status'), dateSelect=document.getElem
 function message(kind,headline,body){status.dataset.state=kind;status.replaceChildren();const b=document.createElement('strong');b.textContent=headline;status.append(b,document.createTextNode(' '+body));}
 function dayUTC(offset){const d=new Date();d.setUTCDate(d.getUTCDate()-offset);return d.toISOString().slice(0,10);}
 function formatDay(s){return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);}
-function populateDates(){const old=dateSelect.value;dateSelect.replaceChildren();for(let i=0;i<7;i++){const d=dayUTC(i),o=document.createElement('option');o.value=d;o.textContent=(i===0?'Hoy UTC · ':'')+formatDay(d);dateSelect.append(o);}if([...dateSelect.options].some(o=>o.value===old))dateSelect.value=old;}
+function populateDates(){const old=dateSelect.value;dateSelect.replaceChildren();for(let i=0;i<7;i++){const d=dayUTC(i),o=document.createElement('option');o.value=d;o.textContent=(i===0?'Hoy UTC · ':i===1?'Último día UTC completo · ':'')+formatDay(d);dateSelect.append(o);}if([...dateSelect.options].some(o=>o.value===old))dateSelect.value=old;}
 populateDates();
+dateSelect.value=dayUTC(1);
 if(!window.L){message('error','No se pudo iniciar el mapa.','Consulta los enlaces a las fuentes oficiales.');refresh.disabled=true;return;}
 const centers={arica:[-18.49,-69.85,7],tarapaca:[-20.35,-69.65,7],antofagasta:[-23.65,-69.5,6],atacama:[-27.35,-70.1,7],coquimbo:[-30.1,-71,7],valparaiso:[-32.8,-71.15,8],rm:[-33.47,-70.65,9],ohiggins:[-34.42,-71.0,8],maule:[-35.45,-71.55,8],nuble:[-36.60,-72.08,9],biobio:[-37.03,-72.63,8],araucania:[-38.72,-72.32,8],rios:[-39.9,-72.6,8],lagos:[-41.48,-73,7],aysen:[-45.5,-73.1,6],magallanes:[-52.4,-71.8,6],rapanui:[-27.12,-109.35,10],jf:[-33.64,-78.86,10]};
 const map=L.map('fire-map',{scrollWheelZoom:false,minZoom:3,maxZoom:14,maxBounds:[[-65,-125],[-5,-52]],maxBoundsViscosity:.85,zoomControl:true}).setView(centers.biobio.slice(0,2),centers.biobio[2]);
 const base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-let overlay=null,seq=0,baseError=false,lastDate='',autoToday=true;
+let overlay=null,seq=0,baseError=false,lastDate='',autoLatest=true;
 base.on('tileerror',()=>{baseError=true;message('warning','Mapa base parcialmente no disponible.','Reintenta o consulta directamente las fuentes oficiales.');});
 function render(){
  const token=++seq,d=dateSelect.value;let loaded=0,failed=0;
@@ -360,10 +361,10 @@ function render(){
  window.setTimeout(()=>{if(token===seq&&!loaded)message('warning','No se ha confirmado la respuesta de NASA.','El mapa podría estar incompleto. Consulta las fuentes oficiales o recarga.');},20000);
 }
 region.addEventListener('change',()=>{if(region.value==='chile')map.fitBounds([[-56,-76],[-17,-66]],{padding:[10,10]});else{const c=centers[region.value];if(c)map.setView(c.slice(0,2),c[2]);}});
-dateSelect.addEventListener('change',()=>{autoToday=dateSelect.value===dayUTC(0);render();});
-refresh.addEventListener('click',()=>{baseError=false;populateDates();if(autoToday)dateSelect.value=dayUTC(0);render();});
-setInterval(()=>{if(document.visibilityState!=='visible')return;populateDates();if(autoToday)dateSelect.value=dayUTC(0);render();},30*60*1000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&autoToday&&lastDate!==dayUTC(0)){populateDates();dateSelect.value=dayUTC(0);render();}});
+dateSelect.addEventListener('change',()=>{autoLatest=dateSelect.value===dayUTC(1);render();});
+refresh.addEventListener('click',()=>{baseError=false;populateDates();if(autoLatest)dateSelect.value=dayUTC(1);render();});
+setInterval(()=>{if(document.visibilityState!=='visible')return;populateDates();if(autoLatest)dateSelect.value=dayUTC(1);render();},30*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&autoLatest&&lastDate!==dayUTC(1)){populateDates();dateSelect.value=dayUTC(1);render();}});
 render();
 })();
 </script>
