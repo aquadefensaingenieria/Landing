@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa de incendios y focos de calor en Chile (beta) | AquaDefensa</title>
+<meta name="description" content="Visor experimental de focos de calor satelitales en Chile con datos de NASA y enlaces a los reportes oficiales.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://aquadefensa.cl/mapa-incendios">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<style>
+.fire-head{border-bottom:1px solid var(--line);padding:15px 0;background:#08090a}
+.fire-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.fire-head .logo{display:flex;align-items:center;gap:8px}.fire-head .logo-mark{width:36px;height:36px}.fire-head a:not(.logo){font-size:.85rem;font-weight:700;color:var(--ink-dim)}.fire-head nav{display:flex;gap:20px;align-items:center}
+.fire-wrap{max-width:1200px;margin:auto;padding:32px clamp(16px,4vw,48px) 55px}.fire-intro{margin-bottom:22px}.fire-tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-transform:uppercase;font-size:.75rem;letter-spacing:.11em;color:var(--amber-glow)}.fire-tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber-glow)}
+.fire-intro h1{font-size:clamp(1.85rem,4.8vw,3.4rem);line-height:1.13;max-width:880px;margin:10px 0 12px}.fire-intro p{max-width:850px;font-size:1rem;line-height:1.6}
+.fire-warning{background:#271e15;border:1px solid #775328;border-left:4px solid #efb45d;border-radius:11px;padding:14px 17px;margin-bottom:18px;color:#fff4df;font-size:.92rem;line-height:1.55}.fire-warning strong{display:block;color:#f9c982;margin-bottom:4px}.fire-warning p{color:#f5e3c7}.fire-warning a{text-decoration:underline;color:#fff}
+.fire-panel{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden}.fire-controls{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;border-bottom:1px solid var(--line)}
+.fire-controls label{display:block;color:var(--ink-dim);font-size:.75rem;font-weight:700;margin-bottom:5px}.fire-controls select,.fire-button{min-height:44px;background:#23262b;color:#f6f4f0;border:1px solid #565a60;border-radius:8px;padding:8px 12px;font:inherit;font-size:.88rem;width:100%;cursor:pointer}.fire-button{font-weight:700;white-space:nowrap}.fire-button:hover{border-color:var(--teal-glow)}.fire-controls :focus-visible,.fire-head a:focus-visible{outline:2px solid #72d5e0;outline-offset:3px}
+.fire-map-shell{position:relative}#fire-map{height:clamp(350px,56vh,650px);width:100%;background:#d9e6e8;isolation:isolate;z-index:0}.leaflet-container{font-family:var(--font-body);color:#17191c}.leaflet-container a{color:#14547c}.leaflet-control-attribution{font-size:10px}.leaflet-container img{max-width:none!important}.leaflet-container svg{max-width:none!important}.leaflet-top,.leaflet-bottom{z-index:500}.fire-legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 18px;font-size:.82rem;border-top:1px solid var(--line)}.fire-legend span{display:inline-flex;align-items:center;gap:8px}.fire-legend i{display:block;width:12px;height:12px;border-radius:2px;background:#ea392b;border:1px solid #ffaf80}.fire-status{padding:12px 18px;background:#101113;font-size:.81rem;color:var(--ink-dim);line-height:1.55;min-height:52px}.fire-status strong{color:var(--teal-glow)}.fire-status[data-state="warning"] strong{color:var(--amber-glow)}.fire-status[data-state="error"] strong{color:#ff957b}
+.fire-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}.fire-source{display:flex;flex-direction:column;gap:9px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg-card)}.fire-source h2{font-size:1rem}.fire-source p{font-size:.86rem;line-height:1.5;flex:1}.fire-source a{color:var(--teal-glow);font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}.fire-notes{font-size:.85rem;line-height:1.65;color:var(--ink-dim);max-width:900px}.fire-notes a{color:var(--teal-glow);text-decoration:underline}.fire-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:24px;background:var(--bg-soft)}.fire-cta h2{font-size:1.12rem}.fire-cta p{font-size:.85rem;margin-top:5px}
+@media(max-width:700px){.fire-head .wrap{padding-left:16px;padding-right:16px}.fire-head nav{gap:10px}.fire-head .logo-text{font-size:.95rem}.fire-head .logo-mark{width:30px}.fire-head nav a:first-child{display:none}.fire-wrap{padding-top:22px}.fire-controls{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.fire-controls>button{grid-column:1/-1}.fire-controls select{padding:8px;max-width:100%}.fire-sources{grid-template-columns:1fr}.fire-cta{align-items:flex-start;flex-direction:column}.fire-map-shell #fire-map{height:420px}.fire-intro p{font-size:.91rem}.fire-warning{font-size:.83rem}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="flameClip" clipPathUnits="userSpaceOnUse">
+      <path d="M24 3C24 3 12 17 12 28.5C12 36.5 17.4 42 24 42C30.6 42 36 36.5 36 28.5C36 17 24 3 24 3Z"/>
+    </clipPath>
+    <symbol id="logo-mark-symbol" viewBox="0 0 48 48">
+      <g clip-path="url(#flameClip)">
+        <circle cx="6" cy="3" r="1.05" fill="#E76E2E"/>
+      <circle cx="8.6" cy="3" r="1.05" fill="#E5742B"/>
+      <circle cx="11.2" cy="3" r="1.05" fill="#E27A28"/>
+      <circle cx="13.8" cy="3" r="1.05" fill="#E08026"/>
+      <circle cx="16.4" cy="3" r="1.05" fill="#DE8623"/>
+      <circle cx="19.0" cy="3" r="1.05" fill="#DC8C20"/>
+      <circle cx="21.6" cy="3" r="1.05" fill="#D9921D"/>
+      <circle cx="24.2" cy="3" r="1.05" fill="#D7981B"/>
+      <circle cx="26.8" cy="3" r="1.05" fill="#D59E18"/>
+      <circle cx="29.4" cy="3" r="1.05" fill="#CAA01E"/>
+      <circle cx="32.0" cy="3" r="1.05" fill="#BCA027"/>
+      <circle cx="34.6" cy="3" r="1.05" fill="#AEA031"/>
+      <circle cx="37.2" cy="3" r="1.05" fill="#9FA13A"/>
+      <circle cx="39.8" cy="3" r="1.05" fill="#91A143"/>
+      <circle cx="7.3" cy="5.26" r="1.05" fill="#E4762A"/>
+      <circle cx="9.9" cy="5.26" r="1.05" fill="#E27C27"/>
+      <circle cx="12.5" cy="5.26" r="1.05" fill="#DF8225"/>
+      <circle cx="15.1" cy="5.26" r="1.05" fill="#DD8822"/>
+      <circle cx="17.7" cy="5.26" r="1.05" fill="#DB8E1F"/>
+      <circle cx="20.3" cy="5.26" r="1.05" fill="#D8941C"/>
+      <circle cx="22.9" cy="5.26" r="1.05" fill="#D69A1A"/>
+      <circle cx="25.5" cy="5.26" r="1.05" fill="#D3A018"/>
+      <circle cx="28.1" cy="5.26" r="1.05" fill="#C5A021"/>
+      <circle cx="30.7" cy="5.26" r="1.05" fill="#B6A02B"/>
+      <circle cx="33.3" cy="5.26" r="1.05" fill="#A8A034"/>
+      <circle cx="35.9" cy="5.26" r="1.05" fill="#9AA13D"/>
+      <circle cx="38.5" cy="5.26" r="1.05" fill="#8CA147"/>
+      <circle cx="41.1" cy="5.26" r="1.05" fill="#7EA150"/>
+      <circle cx="6" cy="7.52" r="1.05" fill="#E37829"/>
+      <circle cx="8.6" cy="7.52" r="1.05" fill="#E17F26"/>
+      <circle cx="11.2" cy="7.52" r="1.05" fill="#DE8524"/>
+      <circle cx="13.8" cy="7.52" r="1.05" fill="#DC8B21"/>
+      <circle cx="16.4" cy="7.52" r="1.05" fill="#DA911E"/>
+      <circle cx="19.0" cy="7.52" r="1.05" fill="#D8971B"/>
+      <circle cx="21.6" cy="7.52" r="1.05" fill="#D59D19"/>
+      <circle cx="24.2" cy="7.52" r="1.05" fill="#CEA01B"/>
+      <circle cx="26.8" cy="7.52" r="1.05" fill="#BFA025"/>
+      <circle cx="29.4" cy="7.52" r="1.05" fill="#B1A02E"/>
+      <circle cx="32.0" cy="7.52" r="1.05" fill="#A3A037"/>
+      <circle cx="34.6" cy="7.52" r="1.05" fill="#95A141"/>
+      <circle cx="37.2" cy="7.52" r="1.05" fill="#87A14A"/>
+      <circle cx="39.8" cy="7.52" r="1.05" fill="#78A154"/>
+      <circle cx="7.3" cy="9.79" r="1.05" fill="#E08125"/>
+      <circle cx="9.9" cy="9.79" r="1.05" fill="#DE8723"/>
+      <circle cx="12.5" cy="9.79" r="1.05" fill="#DB8D20"/>
+      <circle cx="15.1" cy="9.79" r="1.05" fill="#D9931D"/>
+      <circle cx="17.7" cy="9.79" r="1.05" fill="#D7991A"/>
+      <circle cx="20.3" cy="9.79" r="1.05" fill="#D49F18"/>
+      <circle cx="22.9" cy="9.79" r="1.05" fill="#C8A01F"/>
+      <circle cx="25.5" cy="9.79" r="1.05" fill="#BAA028"/>
+      <circle cx="28.1" cy="9.79" r="1.05" fill="#ACA032"/>
+      <circle cx="30.7" cy="9.79" r="1.05" fill="#9EA13B"/>
+      <circle cx="33.3" cy="9.79" r="1.05" fill="#90A144"/>
+      <circle cx="35.9" cy="9.79" r="1.05" fill="#81A14E"/>
+      <circle cx="38.5" cy="9.79" r="1.05" fill="#73A157"/>
+      <circle cx="41.1" cy="9.79" r="1.05" fill="#6AA263"/>
+      <circle cx="6" cy="12.05" r="1.05" fill="#DF8324"/>
+      <circle cx="8.6" cy="12.05" r="1.05" fill="#DD8922"/>
+      <circle cx="11.2" cy="12.05" r="1.05" fill="#DA8F1F"/>
+      <circle cx="13.8" cy="12.05" r="1.05" fill="#D8951C"/>
+      <circle cx="16.4" cy="12.05" r="1.05" fill="#D69B19"/>
+      <circle cx="19.0" cy="12.05" r="1.05" fill="#D1A019"/>
+      <circle cx="21.6" cy="12.05" r="1.05" fill="#C3A022"/>
+      <circle cx="24.2" cy="12.05" r="1.05" fill="#B5A02C"/>
+      <circle cx="26.8" cy="12.05" r="1.05" fill="#A7A035"/>
+      <circle cx="29.4" cy="12.05" r="1.05" fill="#98A13E"/>
+      <circle cx="32.0" cy="12.05" r="1.05" fill="#8AA148"/>
+      <circle cx="34.6" cy="12.05" r="1.05" fill="#7CA151"/>
+      <circle cx="37.2" cy="12.05" r="1.05" fill="#6EA15B"/>
+      <circle cx="39.8" cy="12.05" r="1.05" fill="#68A268"/>
+      <circle cx="7.3" cy="14.31" r="1.05" fill="#DC8B21"/>
+      <circle cx="9.9" cy="14.31" r="1.05" fill="#DA911E"/>
+      <circle cx="12.5" cy="14.31" r="1.05" fill="#D7971B"/>
+      <circle cx="15.1" cy="14.31" r="1.05" fill="#D59D18"/>
+      <circle cx="17.7" cy="14.31" r="1.05" fill="#CCA01C"/>
+      <circle cx="20.3" cy="14.31" r="1.05" fill="#BEA026"/>
+      <circle cx="22.9" cy="14.31" r="1.05" fill="#B0A02F"/>
+      <circle cx="25.5" cy="14.31" r="1.05" fill="#A1A139"/>
+      <circle cx="28.1" cy="14.31" r="1.05" fill="#93A142"/>
+      <circle cx="30.7" cy="14.31" r="1.05" fill="#85A14B"/>
+      <circle cx="33.3" cy="14.31" r="1.05" fill="#77A155"/>
+      <circle cx="35.9" cy="14.31" r="1.05" fill="#6CA160"/>
+      <circle cx="38.5" cy="14.31" r="1.05" fill="#65A26D"/>
+      <circle cx="41.1" cy="14.31" r="1.05" fill="#5EA37A"/>
+      <circle cx="6" cy="16.57" r="1.05" fill="#DB8D20"/>
+      <circle cx="8.6" cy="16.57" r="1.05" fill="#D9941D"/>
+      <circle cx="11.2" cy="16.57" r="1.05" fill="#D69A1A"/>
+      <circle cx="13.8" cy="16.57" r="1.05" fill="#D4A017"/>
+      <circle cx="16.4" cy="16.57" r="1.05" fill="#C7A020"/>
+      <circle cx="19.0" cy="16.57" r="1.05" fill="#B9A029"/>
+      <circle cx="21.6" cy="16.57" r="1.05" fill="#AAA033"/>
+      <circle cx="24.2" cy="16.57" r="1.05" fill="#9CA13C"/>
+      <circle cx="26.8" cy="16.57" r="1.05" fill="#8EA145"/>
+      <circle cx="29.4" cy="16.57" r="1.05" fill="#80A14F"/>
+      <circle cx="32.0" cy="16.57" r="1.05" fill="#72A158"/>
+      <circle cx="34.6" cy="16.57" r="1.05" fill="#69A265"/>
+      <circle cx="37.2" cy="16.57" r="1.05" fill="#63A372"/>
+      <circle cx="39.8" cy="16.57" r="1.05" fill="#5CA37F"/>
+      <circle cx="7.3" cy="18.83" r="1.05" fill="#D8961C"/>
+      <circle cx="9.9" cy="18.83" r="1.05" fill="#D69C19"/>
+      <circle cx="12.5" cy="18.83" r="1.05" fill="#D0A01A"/>
+      <circle cx="15.1" cy="18.83" r="1.05" fill="#C2A023"/>
+      <circle cx="17.7" cy="18.83" r="1.05" fill="#B3A02D"/>
+      <circle cx="20.3" cy="18.83" r="1.05" fill="#A5A036"/>
+      <circle cx="22.9" cy="18.83" r="1.05" fill="#97A140"/>
+      <circle cx="25.5" cy="18.83" r="1.05" fill="#89A149"/>
+      <circle cx="28.1" cy="18.83" r="1.05" fill="#7BA152"/>
+      <circle cx="30.7" cy="18.83" r="1.05" fill="#6EA15C"/>
+      <circle cx="33.3" cy="18.83" r="1.05" fill="#67A26A"/>
+      <circle cx="35.9" cy="18.83" r="1.05" fill="#60A377"/>
+      <circle cx="38.5" cy="18.83" r="1.05" fill="#59A484"/>
+      <circle cx="41.1" cy="18.83" r="1.05" fill="#53A591"/>
+      <circle cx="6" cy="21.1" r="1.05" fill="#D7981B"/>
+      <circle cx="8.6" cy="21.1" r="1.05" fill="#D59E18"/>
+      <circle cx="11.2" cy="21.1" r="1.05" fill="#CBA01D"/>
+      <circle cx="13.8" cy="21.1" r="1.05" fill="#BCA027"/>
+      <circle cx="16.4" cy="21.1" r="1.05" fill="#AEA030"/>
+      <circle cx="19.0" cy="21.1" r="1.05" fill="#A0A13A"/>
+      <circle cx="21.6" cy="21.1" r="1.05" fill="#92A143"/>
+      <circle cx="24.2" cy="21.1" r="1.05" fill="#83A14C"/>
+      <circle cx="26.8" cy="21.1" r="1.05" fill="#75A156"/>
+      <circle cx="29.4" cy="21.1" r="1.05" fill="#6BA161"/>
+      <circle cx="32.0" cy="21.1" r="1.05" fill="#64A26E"/>
+      <circle cx="34.6" cy="21.1" r="1.05" fill="#5EA37B"/>
+      <circle cx="37.2" cy="21.1" r="1.05" fill="#57A489"/>
+      <circle cx="39.8" cy="21.1" r="1.05" fill="#50A596"/>
+      <circle cx="7.3" cy="23.36" r="1.05" fill="#D3A017"/>
+      <circle cx="9.9" cy="23.36" r="1.05" fill="#C5A021"/>
+      <circle cx="12.5" cy="23.36" r="1.05" fill="#B7A02A"/>
+      <circle cx="15.1" cy="23.36" r="1.05" fill="#A9A034"/>
+      <circle cx="17.7" cy="23.36" r="1.05" fill="#9BA13D"/>
+      <circle cx="20.3" cy="23.36" r="1.05" fill="#8CA146"/>
+      <circle cx="22.9" cy="23.36" r="1.05" fill="#7EA150"/>
+      <circle cx="25.5" cy="23.36" r="1.05" fill="#70A159"/>
+      <circle cx="28.1" cy="23.36" r="1.05" fill="#69A266"/>
+      <circle cx="30.7" cy="23.36" r="1.05" fill="#62A373"/>
+      <circle cx="33.3" cy="23.36" r="1.05" fill="#5BA380"/>
+      <circle cx="35.9" cy="23.36" r="1.05" fill="#54A48D"/>
+      <circle cx="38.5" cy="23.36" r="1.05" fill="#4EA59B"/>
+      <circle cx="41.1" cy="23.36" r="1.05" fill="#47A6A8"/>
+      <circle cx="6" cy="25.62" r="1.05" fill="#CEA01B"/>
+      <circle cx="8.6" cy="25.62" r="1.05" fill="#C0A024"/>
+      <circle cx="11.2" cy="25.62" r="1.05" fill="#B2A02E"/>
+      <circle cx="13.8" cy="25.62" r="1.05" fill="#A4A037"/>
+      <circle cx="16.4" cy="25.62" r="1.05" fill="#95A141"/>
+      <circle cx="19.0" cy="25.62" r="1.05" fill="#87A14A"/>
+      <circle cx="21.6" cy="25.62" r="1.05" fill="#79A153"/>
+      <circle cx="24.2" cy="25.62" r="1.05" fill="#6DA15E"/>
+      <circle cx="26.8" cy="25.62" r="1.05" fill="#66A26B"/>
+      <circle cx="29.4" cy="25.62" r="1.05" fill="#5FA378"/>
+      <circle cx="32.0" cy="25.62" r="1.05" fill="#59A485"/>
+      <circle cx="34.6" cy="25.62" r="1.05" fill="#52A592"/>
+      <circle cx="37.2" cy="25.62" r="1.05" fill="#4BA59F"/>
+      <circle cx="39.8" cy="25.62" r="1.05" fill="#44A6AC"/>
+      <circle cx="7.3" cy="27.88" r="1.05" fill="#BBA028"/>
+      <circle cx="9.9" cy="27.88" r="1.05" fill="#ADA031"/>
+      <circle cx="12.5" cy="27.88" r="1.05" fill="#9EA13B"/>
+      <circle cx="15.1" cy="27.88" r="1.05" fill="#90A144"/>
+      <circle cx="17.7" cy="27.88" r="1.05" fill="#82A14D"/>
+      <circle cx="20.3" cy="27.88" r="1.05" fill="#74A157"/>
+      <circle cx="22.9" cy="27.88" r="1.05" fill="#6AA263"/>
+      <circle cx="25.5" cy="27.88" r="1.05" fill="#64A270"/>
+      <circle cx="28.1" cy="27.88" r="1.05" fill="#5DA37D"/>
+      <circle cx="30.7" cy="27.88" r="1.05" fill="#56A48A"/>
+      <circle cx="33.3" cy="27.88" r="1.05" fill="#4FA597"/>
+      <circle cx="35.9" cy="27.88" r="1.05" fill="#49A6A4"/>
+      <circle cx="38.5" cy="27.88" r="1.05" fill="#42A7B1"/>
+      <circle cx="41.1" cy="27.88" r="1.05" fill="#3DA2B6"/>
+      <circle cx="6" cy="30.14" r="1.05" fill="#B5A02B"/>
+      <circle cx="8.6" cy="30.14" r="1.05" fill="#A7A035"/>
+      <circle cx="11.2" cy="30.14" r="1.05" fill="#99A13E"/>
+      <circle cx="13.8" cy="30.14" r="1.05" fill="#8BA148"/>
+      <circle cx="16.4" cy="30.14" r="1.05" fill="#7DA151"/>
+      <circle cx="19.0" cy="30.14" r="1.05" fill="#6FA15B"/>
+      <circle cx="21.6" cy="30.14" r="1.05" fill="#68A268"/>
+      <circle cx="24.2" cy="30.14" r="1.05" fill="#61A375"/>
+      <circle cx="26.8" cy="30.14" r="1.05" fill="#5AA482"/>
+      <circle cx="29.4" cy="30.14" r="1.05" fill="#54A48F"/>
+      <circle cx="32.0" cy="30.14" r="1.05" fill="#4DA59C"/>
+      <circle cx="34.6" cy="30.14" r="1.05" fill="#46A6A9"/>
+      <circle cx="37.2" cy="30.14" r="1.05" fill="#3FA7B6"/>
+      <circle cx="39.8" cy="30.14" r="1.05" fill="#3C9FB5"/>
+      <circle cx="7.3" cy="32.41" r="1.05" fill="#A2A038"/>
+      <circle cx="9.9" cy="32.41" r="1.05" fill="#94A142"/>
+      <circle cx="12.5" cy="32.41" r="1.05" fill="#86A14B"/>
+      <circle cx="15.1" cy="32.41" r="1.05" fill="#77A154"/>
+      <circle cx="17.7" cy="32.41" r="1.05" fill="#6CA15F"/>
+      <circle cx="20.3" cy="32.41" r="1.05" fill="#65A26C"/>
+      <circle cx="22.9" cy="32.41" r="1.05" fill="#5FA37A"/>
+      <circle cx="25.5" cy="32.41" r="1.05" fill="#58A487"/>
+      <circle cx="28.1" cy="32.41" r="1.05" fill="#51A594"/>
+      <circle cx="30.7" cy="32.41" r="1.05" fill="#4AA6A1"/>
+      <circle cx="33.3" cy="32.41" r="1.05" fill="#44A6AE"/>
+      <circle cx="35.9" cy="32.41" r="1.05" fill="#3EA4B6"/>
+      <circle cx="38.5" cy="32.41" r="1.05" fill="#3A9BB4"/>
+      <circle cx="41.1" cy="32.41" r="1.05" fill="#3792B2"/>
+      <circle cx="6" cy="34.67" r="1.05" fill="#9DA13C"/>
+      <circle cx="8.6" cy="34.67" r="1.05" fill="#8FA145"/>
+      <circle cx="11.2" cy="34.67" r="1.05" fill="#80A14E"/>
+      <circle cx="13.8" cy="34.67" r="1.05" fill="#72A158"/>
+      <circle cx="16.4" cy="34.67" r="1.05" fill="#6AA264"/>
+      <circle cx="19.0" cy="34.67" r="1.05" fill="#63A371"/>
+      <circle cx="21.6" cy="34.67" r="1.05" fill="#5CA37E"/>
+      <circle cx="24.2" cy="34.67" r="1.05" fill="#55A48B"/>
+      <circle cx="26.8" cy="34.67" r="1.05" fill="#4FA599"/>
+      <circle cx="29.4" cy="34.67" r="1.05" fill="#48A6A6"/>
+      <circle cx="32.0" cy="34.67" r="1.05" fill="#41A7B3"/>
+      <circle cx="34.6" cy="34.67" r="1.05" fill="#3DA1B6"/>
+      <circle cx="37.2" cy="34.67" r="1.05" fill="#3998B3"/>
+      <circle cx="39.8" cy="34.67" r="1.05" fill="#368FB1"/>
+      <circle cx="7.3" cy="36.93" r="1.05" fill="#89A149"/>
+      <circle cx="9.9" cy="36.93" r="1.05" fill="#7BA152"/>
+      <circle cx="12.5" cy="36.93" r="1.05" fill="#6EA15C"/>
+      <circle cx="15.1" cy="36.93" r="1.05" fill="#67A269"/>
+      <circle cx="17.7" cy="36.93" r="1.05" fill="#60A376"/>
+      <circle cx="20.3" cy="36.93" r="1.05" fill="#5AA483"/>
+      <circle cx="22.9" cy="36.93" r="1.05" fill="#53A590"/>
+      <circle cx="25.5" cy="36.93" r="1.05" fill="#4CA59D"/>
+      <circle cx="28.1" cy="36.93" r="1.05" fill="#45A6AA"/>
+      <circle cx="30.7" cy="36.93" r="1.05" fill="#3FA7B7"/>
+      <circle cx="33.3" cy="36.93" r="1.05" fill="#3B9EB5"/>
+      <circle cx="35.9" cy="36.93" r="1.05" fill="#3895B3"/>
+      <circle cx="38.5" cy="36.93" r="1.05" fill="#348CB1"/>
+      <circle cx="41.1" cy="36.93" r="1.05" fill="#3183AE"/>
+      <circle cx="6" cy="39.19" r="1.05" fill="#84A14C"/>
+      <circle cx="8.6" cy="39.19" r="1.05" fill="#76A155"/>
+      <circle cx="11.2" cy="39.19" r="1.05" fill="#6BA161"/>
+      <circle cx="13.8" cy="39.19" r="1.05" fill="#65A26E"/>
+      <circle cx="16.4" cy="39.19" r="1.05" fill="#5EA37B"/>
+      <circle cx="19.0" cy="39.19" r="1.05" fill="#57A488"/>
+      <circle cx="21.6" cy="39.19" r="1.05" fill="#50A595"/>
+      <circle cx="24.2" cy="39.19" r="1.05" fill="#4AA6A2"/>
+      <circle cx="26.8" cy="39.19" r="1.05" fill="#43A7AF"/>
+      <circle cx="29.4" cy="39.19" r="1.05" fill="#3EA3B6"/>
+      <circle cx="32.0" cy="39.19" r="1.05" fill="#3A9AB4"/>
+      <circle cx="34.6" cy="39.19" r="1.05" fill="#3791B2"/>
+      <circle cx="37.2" cy="39.19" r="1.05" fill="#3388B0"/>
+      <circle cx="39.8" cy="39.19" r="1.05" fill="#2F7FAE"/>
+      <circle cx="7.3" cy="41.45" r="1.05" fill="#71A159"/>
+      <circle cx="9.9" cy="41.45" r="1.05" fill="#69A266"/>
+      <circle cx="12.5" cy="41.45" r="1.05" fill="#62A373"/>
+      <circle cx="15.1" cy="41.45" r="1.05" fill="#5BA380"/>
+      <circle cx="17.7" cy="41.45" r="1.05" fill="#55A48D"/>
+      <circle cx="20.3" cy="41.45" r="1.05" fill="#4EA59A"/>
+      <circle cx="22.9" cy="41.45" r="1.05" fill="#47A6A7"/>
+      <circle cx="25.5" cy="41.45" r="1.05" fill="#40A7B4"/>
+      <circle cx="28.1" cy="41.45" r="1.05" fill="#3CA0B5"/>
+      <circle cx="30.7" cy="41.45" r="1.05" fill="#3997B3"/>
+      <circle cx="33.3" cy="41.45" r="1.05" fill="#358EB1"/>
+      <circle cx="35.9" cy="41.45" r="1.05" fill="#3285AF"/>
+      <circle cx="38.5" cy="41.45" r="1.05" fill="#2E7CAD"/>
+      <circle cx="41.1" cy="41.45" r="1.05" fill="#2B73AB"/>
+      <circle cx="6" cy="43.72" r="1.05" fill="#6DA15D"/>
+      <circle cx="8.6" cy="43.72" r="1.05" fill="#66A26A"/>
+      <circle cx="11.2" cy="43.72" r="1.05" fill="#60A378"/>
+      <circle cx="13.8" cy="43.72" r="1.05" fill="#59A485"/>
+      <circle cx="16.4" cy="43.72" r="1.05" fill="#52A592"/>
+      <circle cx="19.0" cy="43.72" r="1.05" fill="#4BA59F"/>
+      <circle cx="21.6" cy="43.72" r="1.05" fill="#45A6AC"/>
+      <circle cx="24.2" cy="43.72" r="1.05" fill="#3EA6B7"/>
+      <circle cx="26.8" cy="43.72" r="1.05" fill="#3B9DB5"/>
+      <circle cx="29.4" cy="43.72" r="1.05" fill="#3794B2"/>
+      <circle cx="32.0" cy="43.72" r="1.05" fill="#348BB0"/>
+      <circle cx="34.6" cy="43.72" r="1.05" fill="#3082AE"/>
+      <circle cx="37.2" cy="43.72" r="1.05" fill="#2D79AC"/>
+      <circle cx="39.8" cy="43.72" r="1.05" fill="#2970AA"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<header class="fire-head"><div class="wrap"><a href="/" class="logo" aria-label="AquaDefensa, inicio"><svg class="logo-mark" viewBox="0 0 48 48"><use href="#logo-mark-symbol"/></svg><span class="logo-text">AQUA<span class="tail">DEFENSA</span></span></a><nav aria-label="Navegación"><a href="/">Inicio</a><a href="/cotizador">Cotizador</a></nav></div></header>
+<main class="fire-wrap">
+<section class="fire-intro"><span class="fire-tag">Visor experimental · Beta</span><h1>Mapa de incendios y focos de calor en Chile</h1><p>Explora las detecciones térmicas satelitales por fecha y región. La visualización reúne una capa de NASA con acceso a la información oficial de CONAF y SENAPRED.</p></section>
+<aside class="fire-warning" aria-label="Advertencia importante"><strong>Estamos trabajando para validar la actualización de los datos.</strong><p>Esta versión está en pruebas y puede presentar información incompleta o atrasada. No es un sistema de alerta ni debe utilizarse para decidir cuándo evacuar, ni para determinar si una zona es segura. Ante una emergencia sigue las instrucciones de <a href="https://senapred.cl/alertas/" target="_blank" rel="noopener">SENAPRED</a> y las autoridades.</p></aside>
+<section class="fire-panel" aria-label="Mapa interactivo">
+<div class="fire-controls">
+<div><label for="fire-region">Ir a una región</label><select id="fire-region"><option value="chile">Chile continental</option><option value="arica">Arica y Parinacota</option><option value="tarapaca">Tarapacá</option><option value="antofagasta">Antofagasta</option><option value="atacama">Atacama</option><option value="coquimbo">Coquimbo</option><option value="valparaiso">Valparaíso</option><option value="rm">Metropolitana</option><option value="ohiggins">O’Higgins</option><option value="maule">Maule</option><option value="nuble">Ñuble</option><option value="biobio" selected>Biobío</option><option value="araucania">La Araucanía</option><option value="rios">Los Ríos</option><option value="lagos">Los Lagos</option><option value="aysen">Aysén</option><option value="magallanes">Magallanes</option><option value="rapanui">Rapa Nui</option><option value="jf">Juan Fernández</option></select></div>
+<div><label for="fire-date">Fecha de observación (UTC)</label><select id="fire-date" aria-label="Fecha de observación"></select></div>
+<button type="button" id="fire-refresh" class="fire-button">↻ Recargar capa</button>
+</div>
+<div class="fire-map-shell"><div id="fire-map" role="region" aria-label="Mapa de anomalías térmicas satelitales"></div></div>
+<div class="fire-legend"><span><i aria-hidden="true"></i> Focos de calor / anomalías térmicas · VIIRS NOAA-20 y NOAA-21</span><span>Resolución nominal: 375 m</span></div>
+<div class="fire-status" id="fire-status" data-state="warning" aria-live="polite"><strong>Consultando la capa satelital…</strong> La fecha es referencial en UTC, no una actualización en tiempo real.</div>
+<noscript><p class="fire-status">Activa JavaScript para visualizar el mapa. Puedes consultar las fuentes oficiales a continuación.</p></noscript>
+</section>
+<section class="fire-sources" aria-label="Fuentes de información">
+<article class="fire-source"><h2>NASA · Focos satelitales</h2><p>Detecciones térmicas, no un inventario de incendios confirmados. Para explorar detalles y horas de detección, accede al visor de NASA.</p><a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">Abrir NASA FIRMS ↗</a></article>
+<article class="fire-source"><h2>CONAF · Estado oficial</h2><p>Consulta el reporte nacional con incendios en combate, controlados y extinguidos. La integración automática de este reporte está pendiente.</p><a href="https://www.conaf.cl/mapas-incendios-forestales/ocurrencia-nacional.htm" target="_blank" rel="noopener">Abrir reporte CONAF ↗</a></article>
+<article class="fire-source"><h2>SENAPRED · Alertas</h2><p>Consulta las alertas y las instrucciones oficiales. Ante una orden de evacuación, evacúa de inmediato.</p><a href="https://senapred.cl/alertas/" target="_blank" rel="noopener">Ver alertas vigentes ↗</a></article>
+</section>
+<p class="fire-notes"><strong>Cómo interpretar el mapa:</strong> la capa diaria proviene de <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA GIBS</a> (VIIRS NOAA-20 y NOAA-21). Las manchas térmicas pueden tener causas distintas de un incendio forestal y las nubes pueden ocultar detecciones. No representan perímetros quemados, el avance del fuego ni el estado de extinción. Los datos se consultan directamente al abrir el visor y se solicita una recarga cada 30 minutos mientras está abierto; esto no garantiza que los satélites hayan observado nuevamente la zona. El filtro por fecha UTC muestra un día de observación, no un intervalo móvil de 24 horas. Mapa base: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+<section class="fire-cta"><div><h2>Prepara tu vivienda con anticipación</h2><p>Conoce nuestro sistema complementario de humectación preventiva, antes de una emergencia.</p></div><a href="/cotizador" class="btn btn-primary" id="mapa-cotizador">Cotizar mi vivienda</a></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script>
+(function(){
+'use strict';
+const status=document.getElementById('fire-status'), dateSelect=document.getElementById('fire-date'), region=document.getElementById('fire-region'), refresh=document.getElementById('fire-refresh');
+function message(kind,headline,body){status.dataset.state=kind;status.replaceChildren();const b=document.createElement('strong');b.textContent=headline;status.append(b,document.createTextNode(' '+body));}
+function dayUTC(offset){const d=new Date();d.setUTCDate(d.getUTCDate()-offset);return d.toISOString().slice(0,10);}
+function formatDay(s){return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);}
+function populateDates(){const old=dateSelect.value;dateSelect.replaceChildren();for(let i=0;i<7;i++){const d=dayUTC(i),o=document.createElement('option');o.value=d;o.textContent=(i===0?'Hoy UTC · ':'')+formatDay(d);dateSelect.append(o);}if([...dateSelect.options].some(o=>o.value===old))dateSelect.value=old;}
+populateDates();
+if(!window.L){message('error','No se pudo iniciar el mapa.','Consulta los enlaces a las fuentes oficiales.');refresh.disabled=true;return;}
+const centers={arica:[-18.49,-69.85,7],tarapaca:[-20.35,-69.65,7],antofagasta:[-23.65,-69.5,6],atacama:[-27.35,-70.1,7],coquimbo:[-30.1,-71,7],valparaiso:[-32.8,-71.15,8],rm:[-33.47,-70.65,9],ohiggins:[-34.42,-71.0,8],maule:[-35.45,-71.55,8],nuble:[-36.60,-72.08,9],biobio:[-37.03,-72.63,8],araucania:[-38.72,-72.32,8],rios:[-39.9,-72.6,8],lagos:[-41.48,-73,7],aysen:[-45.5,-73.1,6],magallanes:[-52.4,-71.8,6],rapanui:[-27.12,-109.35,10],jf:[-33.64,-78.86,10]};
+const map=L.map('fire-map',{scrollWheelZoom:false,minZoom:3,maxZoom:14,maxBounds:[[-65,-125],[-5,-52]],maxBoundsViscosity:.85,zoomControl:true}).setView(centers.biobio.slice(0,2),centers.biobio[2]);
+const base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+let overlay=null,seq=0,baseError=false,lastDate='',autoToday=true;
+base.on('tileerror',()=>{baseError=true;message('warning','Mapa base parcialmente no disponible.','Reintenta o consulta directamente las fuentes oficiales.');});
+function render(){
+ const token=++seq,d=dateSelect.value;let loaded=0,failed=0;
+ if(overlay)map.removeLayer(overlay);
+ message('warning','Consultando NASA para '+formatDay(d)+' (UTC)…','La versión continúa en pruebas.');
+ overlay=L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',{
+  layers:'VIIRS_NOAA20_Thermal_Anomalies_375m_All,VIIRS_NOAA21_Thermal_Anomalies_375m_All',format:'image/png',transparent:true,version:'1.1.1',time:d,opacity:1,maxZoom:14,attribution:'NASA GIBS · VIIRS NOAA-20/21'
+ });
+ overlay.on('loading',()=>{if(token===seq){loaded=0;failed=0;message('warning','Cargando capa para '+formatDay(d)+' (UTC)…','La cobertura puede ser incompleta.');}});
+ overlay.on('tileload',()=>{if(token===seq)loaded++;});
+ overlay.on('tileerror',()=>{if(token===seq)failed++;});
+ overlay.on('load',()=>{if(token!==seq)return;
+  const hora=new Date().toLocaleString('es-CL',{timeZone:'America/Santiago',dateStyle:'short',timeStyle:'short'});
+  if(failed||baseError||!loaded)message('warning','Carga incompleta o no verificable.','Algunas imágenes no pudieron cargarse. Reintenta o consulta las fuentes oficiales.');
+  else message('ok','Capa recibida para '+formatDay(d)+' (UTC).','Consulta: '+hora+' (Chile continental). No certifica vigencia ni ausencia de incendios.');
+ });
+ overlay.addTo(map);lastDate=d;
+ window.setTimeout(()=>{if(token===seq&&!loaded)message('warning','No se ha confirmado la respuesta de NASA.','El mapa podría estar incompleto. Consulta las fuentes oficiales o recarga.');},20000);
+}
+region.addEventListener('change',()=>{if(region.value==='chile')map.fitBounds([[-56,-76],[-17,-66]],{padding:[10,10]});else{const c=centers[region.value];if(c)map.setView(c.slice(0,2),c[2]);}});
+dateSelect.addEventListener('change',()=>{autoToday=dateSelect.value===dayUTC(0);render();});
+refresh.addEventListener('click',()=>{baseError=false;populateDates();if(autoToday)dateSelect.value=dayUTC(0);render();});
+setInterval(()=>{if(document.visibilityState!=='visible')return;populateDates();if(autoToday)dateSelect.value=dayUTC(0);render();},30*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&autoToday&&lastDate!==dayUTC(0)){populateDates();dateSelect.value=dayUTC(0);render();}});
+render();
+})();
+</script>
+<script type="text/javascript" id="hs-script-loader" async defer src="https://js.hs-scripts.com/51195038.js"></script>
+<script src="/main.js"></script>
+</body></html>
